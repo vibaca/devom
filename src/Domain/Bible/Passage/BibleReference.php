@@ -4,25 +4,25 @@ namespace Appto\Domain\Bible\Passage;
 
 use Appto\Domain\Bible\BookName;
 use Appto\Domain\Bible\ChapterNumber;
-use Appto\Domain\Bible\Translation;
+use Appto\Domain\Bible\VersionId;
 
 class BibleReference
 {
     private $bookName;
     private $chapterNumber;
     private $verseReference;
-    private $translation;
+    private $versionId;
 
     public function __construct(
         BookName $bookName,
         ChapterNumber $chapterNumber,
         VerseReference $verseReference,
-        Translation $translation
+        VersionId $versionId
     ) {
         $this->bookName = $bookName;
         $this->chapterNumber = $chapterNumber;
         $this->verseReference = $verseReference;
-        $this->translation = $translation;
+        $this->versionId = $versionId;
     }
 
     public function bookName() : BookName
@@ -40,8 +40,8 @@ class BibleReference
         return $this->verseReference;
     }
 
-    public function translation() : Translation
+    public function versionId() : VersionId
     {
-        return $this->translation;
+        return $this->versionId;
     }
 }
