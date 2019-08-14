@@ -16,15 +16,19 @@ class Devotional
     private $content;
     private $authorId;
     private $publisherId;
-    private $topicId;
+    private $topicIds;
+    private $status;
 
+    /**
+     * @var TopicId[] $topicIds
+     */
     public function __construct(
         DevotionalId $id,
         Title $title,
         Content $content,
         AuthorId $authorId,
         PublisherId $publisherId,
-        TopicId $topicId,
+        array $topicIds,
         ?Passage $passage
     ) {
         $this->id = $id;
@@ -32,8 +36,25 @@ class Devotional
         $this->authorId = $authorId;
         $this->publisherId = $publisherId;
         $this->content = $content;
-        $this->topicId = $topicId;
+        $this->topicIds = $topicIds;
         $this->passage = $passage;
+        $this->status = DevotionalStatus::created();
+    }
+
+    public function publish() : void
+    {
+        if (!$this->status->isApproved()){
+            return;
+        }
+
+        $this->status = DevotionalStatus::published();
+
+        //WIP record DevotionalPublished
+    }
+
+    public function isPublished() : bool
+    {
+        return $this->status->isPublished();
     }
 
     public function id() : DevotionalId
@@ -46,7 +67,7 @@ class Devotional
         return $this->title;
     }
 
-    public function passage() : Passage
+    public function passage() : ?Passage
     {
         return $this->passage;
     }
@@ -66,8 +87,11 @@ class Devotional
         return $this->content;
     }
 
-    public function topicId() : TopicId
+    /**
+     * @return TopicId[]
+     */
+    public function topicIds() : Array
     {
-        return $this->topicId;
+        return $this->topicIds;
     }
 }
