@@ -39,6 +39,9 @@ class Devotional
         $this->topicIds = $topicIds;
         $this->passage = $passage;
         $this->status = DevotionalStatus::created();
+
+        //WIP record DevotionalCreated
+
     }
 
     public function publish() : void
