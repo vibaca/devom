@@ -22,7 +22,8 @@
     },
     "autoload": {
         "psr-4": {
-            "Appto\\": "src/"
+            "Appto\\": "src/Context/",
+            "Appto\\Shared\\": "src/Shared/"
         }
     },
     "autoload-dev": {
