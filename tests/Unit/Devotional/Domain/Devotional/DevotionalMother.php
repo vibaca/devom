@@ -1,0 +1,81 @@
+<?php
+
+namespace Appto\Tests\Unit\Devotional\Domain\Devotional;
+
+use Appto\Devotional\Domain\Bible\BookName;
+use Appto\Devotional\Domain\Bible\ChapterNumber;
+use Appto\Devotional\Domain\Bible\VerseNumber;
+use Appto\Devotional\Domain\Devotional\Content;
+use Appto\Devotional\Domain\Devotional\Devotional;
+use Appto\Devotional\Domain\Devotional\DevotionalId;
+use Appto\Devotional\Domain\Passage\BibleReference;
+use Appto\Devotional\Domain\Passage\Passage;
+use Appto\Devotional\Domain\Publisher\AuthorId;
+use Appto\Devotional\Domain\Publisher\PublisherId;
+use Appto\Devotional\Domain\Topic\TopicId;
+use Appto\Shared\Domain\Entry\Title;
+use Appto\Tests\Unit\Mother;
+
+class DevotionalMother extends Mother
+{
+    public static function create(
+        string $id,
+        string $title,
+        string $content,
+        string $authorId,
+        string $publisherId,
+        array $topicIds,
+        ?Passage $passage
+    ) : Devotional {
+        return new Devotional(
+            new DevotionalId($id),
+            new Title($title),
+            new Content($content),
+            new AuthorId($authorId),
+            new PublisherId($publisherId),
+            array_map(
+                function (string $uuid) {
+                    return new TopicId($uuid);
+                },
+                $topicIds
+            ),
+            $passage
+        );
+    }
+
+    public static function random() : Devotional
+    {
+        return self::create(
+            self::faker()->uuid,
+            self::faker()->title,
+            self::faker()->paragraph,
+            self::faker()->uuid,
+            self::faker()->uuid,
+            [
+                self::faker()->unique()->uuid,
+                self::faker()->unique()->uuid,
+                self::faker()->unique()->uuid,
+                self::faker()->unique()->uuid,
+            ],
+            null
+        );
+    }
+
+    public static function randomWithPassage(Passage $passage) : Devotional
+    {
+        return self::create(
+            self::faker()->uuid,
+            self::faker()->title,
+            self::faker()->paragraph,
+            self::faker()->uuid,
+            self::faker()->uuid,
+            [
+                self::faker()->unique()->uuid,
+                self::faker()->unique()->uuid,
+                self::faker()->unique()->uuid,
+                self::faker()->unique()->uuid,
+            ],
+            $passage
+        );
+    }
+}
