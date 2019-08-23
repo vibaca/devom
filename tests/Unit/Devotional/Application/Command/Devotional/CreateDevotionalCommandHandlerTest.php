@@ -52,19 +52,20 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
         $this->handle($command);
     }
 
-    public function testCreateDevotionalSuccessWithSinglePassage() : void
+    public function testCreateDevotionalSuccessWithPassage() : void
     {
-        $devotional = DevotionalMother::randomWithPassage(
-            new Passage(
-                new BibleReference(
-                    new BookName($this->faker->word),
-                    new ChapterNumber($this->faker->randomNumber()),
-                    new VerseNumber($this->faker->randomNumber()),
-                    new VersionId($this->faker->word)
-                ),
-                new PassageText($this->faker->text)
-            )
-        );
+//        $devotional = DevotionalMother::randomWithPassage(
+//            new Passage(
+//                new BibleReference(
+//                    new BookName($this->faker->word),
+//                    new ChapterNumber($this->faker->randomNumber()),
+//                    new VerseNumber($this->faker->randomNumber()),
+//                    new VersionId($this->faker->word)
+//                ),
+//                new PassageText($this->faker->text)
+//            )
+//        );
+        $devotional = DevotionalMother::randomWithPassage();
 
         $command = new CreateDevotionalCommand(
             $devotional->id(),
