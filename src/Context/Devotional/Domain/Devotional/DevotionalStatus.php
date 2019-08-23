@@ -2,20 +2,15 @@
 
 namespace Appto\Devotional\Domain\Devotional;
 
-use Appto\Shared\Domain\StringValueObject;
+use Appto\Shared\Domain\Number\NaturalNumber;
 
-class DevotionalStatus extends StringValueObject
+class DevotionalStatus extends NaturalNumber
 {
     private const CREATED = 100;
     private const PENDING_REVIEW = 110;
     private const APPROVED = 200;
     private const PUBLISHED = 300;
     private const REMOVED = 400;
-
-    protected function guard(string $value) : void
-    {
-        // WIP: Implement guard() method.
-    }
 
     public function isPublished() : bool
     {

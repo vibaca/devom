@@ -1,6 +1,6 @@
 <?php
 
-namespace Appto\Devotional\Command\Devotional;
+namespace Appto\Devotional\Application\Command\Devotional;
 
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;

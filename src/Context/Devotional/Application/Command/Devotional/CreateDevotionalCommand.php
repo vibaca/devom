@@ -1,15 +1,17 @@
 <?php
 
-namespace Appto\Devotional\Command\Devotional;
+namespace Appto\Devotional\Application\Command\Devotional;
 
+use Appto\Devotional\Domain\Devotional\Content;
 use Appto\Devotional\Domain\Passage\Passage;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
 use Appto\Devotional\Domain\Topic\TopicId;
+use Appto\Shared\Application\Command;
 use Appto\Shared\Domain\Entry\Title;
 
-class CreateDevotionalCommand
+class CreateDevotionalCommand implements Command
 {
     private $devotionalId;
     private $title;

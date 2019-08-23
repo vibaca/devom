@@ -4,7 +4,7 @@ namespace Appto\Shared\Domain\Number;
 
 class NaturalNumber
 {
-    private $value;
+    protected $value;
 
     public function __construct(int $value)
     {

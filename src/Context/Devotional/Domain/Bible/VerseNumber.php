@@ -2,6 +2,7 @@
 
 namespace Appto\Devotional\Domain\Bible;
 
+use Appto\Devotional\Domain\Bible\Exception\InvalidVerseNumberException;
 use Appto\Devotional\Domain\Passage\VerseReference;
 use Appto\Shared\Domain\Number\NaturalNumber;
 
@@ -16,6 +17,6 @@ class VerseNumber extends NaturalNumber implements VerseReference
 
     public function __toString() : string
     {
-        return $this->value();
+        return (string)$this->value();
     }
 }
