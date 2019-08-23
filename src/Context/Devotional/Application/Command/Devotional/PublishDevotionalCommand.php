@@ -1,6 +1,6 @@
 <?php
 
-namespace Appto\Devotional\Comand\Devotional;
+namespace Appto\Devotional\Application\Command\Devotional;
 
 use Appto\Devotional\Domain\Devotional\DevotionalId;
 
