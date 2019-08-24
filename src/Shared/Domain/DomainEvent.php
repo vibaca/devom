@@ -6,6 +6,6 @@ use DateTimeInterface;
 
 interface DomainEvent
 {
-    public function eventVersion(): int;
+    public function eventVersion(): string;
     public function occurredOn(): DateTimeInterface;
 }

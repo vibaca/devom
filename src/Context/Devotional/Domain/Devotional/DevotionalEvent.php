@@ -4,24 +4,26 @@ namespace Appto\Devotional\Domain\Devotional;
 
 use Appto\Devotional\Domain\Publisher\PublisherId;
 use Appto\Shared\Domain\DomainEvent;
+use DateTime;
 use DateTimeInterface;
 
 abstract class DevotionalEvent implements DomainEvent
 {
     private $devotionalId;
     private $publisherId;
-    private $ocurredOn;
+    /** @var DateTimeInterface */
+    private $occurredOn;
     private $eventVersion;
 
     public function __construct(DevotionalId $devotionalId, PublisherId $publisherId)
     {
         $this->devotionalId = $devotionalId;
         $this->publisherId = $publisherId;
-        $this->ocurredOn = new \DateTime('now');
+        $this->occurredOn = new DateTime('now');
         $this->eventVersion = '1';
     }
 
-    public function eventVersion() : int
+    public function eventVersion() : string
     {
         return $this->eventVersion;
     }
