@@ -36,9 +36,9 @@ test:
 
 run-tests:
 	mkdir -p build/test_results/phpunit
-	./vendor/bin/phpstan analyse -l 7 -c etc/phpstan/phpstan.neon applications/mooc_backend/src
+	./vendor/bin/phpstan analyse -l 7 -c etc/phpstan/phpstan.neon src
 	./vendor/bin/phpunit --exclude-group='disabled' --log-junit build/test_results/phpunit/junit.xml tests
-	#./vendor/bin/behat -p mooc_backend --format=progress -v
+	#./vendor/bin/behat -p devom_api --format=progress -v
 
 # 🐳 Docker Compose
 

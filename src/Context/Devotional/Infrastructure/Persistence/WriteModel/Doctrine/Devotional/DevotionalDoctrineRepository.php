@@ -1,11 +1,11 @@
 <?php
 
-namespace Appto\Devotional\Infrastructure\Persistence\Doctrine\WriteModel\Devotional;
+namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional;
 
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
-use Appto\Devotional\Infrastructure\Persistence\Doctrine\WriteModel\Devotional\Entity\DevotionalDoctrineEntityRepository;
+use Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Entity\DevotionalDoctrineEntityRepository;
 
 class DevotionalDoctrineRepository implements DevotionalRepository
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Appto\Devotional\Infrastructure\Persistence\Doctrine\WriteModel\Devotional\Entity;
+namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Entity;
 
 class DevotionalDoctrineEntityRepository
 {

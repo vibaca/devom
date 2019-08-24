@@ -61,6 +61,6 @@ services:
 #        env_file:
 #            - .env
 
-    volumes:
-        db-data:
-            driver: local
+volumes:
+    db-data:
+        driver: local

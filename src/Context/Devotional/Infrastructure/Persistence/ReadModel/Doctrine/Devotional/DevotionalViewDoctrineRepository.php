@@ -1,8 +1,8 @@
 <?php
 
-namespace Appto\Devotional\Infrastructure\Persistence\Doctrine\ReadModel\Devotional;
+namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional;
 
-use Appto\Devotional\Infrastructure\Persistence\Doctrine\WriteModel\Devotional\Entity\DevotionalDoctrineEntityRepository;
+use Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Entity\DevotionalDoctrineEntityRepository;
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Devotional\DevotionalViewRepository;
 use Appto\Devotional\View\Devotional\PaginatedDevotionalView;
