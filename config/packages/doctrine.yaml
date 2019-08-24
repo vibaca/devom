@@ -1,12 +1,15 @@
 doctrine:
     dbal:
         # configure these for your database server
-        driver: 'pdo_mysql'
-        server_version: '5.7'
-        charset: utf8mb4
-        default_table_options:
-            charset: utf8mb4
-            collate: utf8mb4_unicode_ci
+        #        driver: 'pdo_mysql'
+        #        server_version: '5.7'
+        #        charset: utf8mb4
+        #        default_table_options:
+        #            charset: utf8mb4
+        #            collate: utf8mb4_unicode_ci
+        driver: 'pdo_pgsql'
+        charset: utf8
+#        server_version: '5.7'
 
         url: '%env(resolve:DATABASE_URL)%'
     orm:
@@ -14,9 +17,15 @@ doctrine:
         naming_strategy: doctrine.orm.naming_strategy.underscore
         auto_mapping: true
         mappings:
-            App:
-                is_bundle: false
-                type: annotation
-                dir: '%kernel.project_dir%/src/Entity'
-                prefix: 'App\Entity'
-                alias: App
+        #            App:
+        #                is_bundle: false
+        #                type: annotation
+        #                dir: '%kernel.project_dir%/src/Entity'
+        #                prefix: 'App\Entity'
+        #                alias: App
+
+#            devotional:
+#                type: yml
+#                dir: "%kernel.root_dir%/../../../Context/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/Entity/Mapping"
+#                prefix: Nektria\Module\Shift\Infrastructure\Persistence\ReadModel\Doctrine\Entity
+#                is_bundle: false
