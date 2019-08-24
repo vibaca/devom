@@ -1,8 +1,10 @@
 <?php
 
-namespace Appto\Devotional\Query\Devotional;
+namespace Appto\Devotional\Application\Query\Devotional;
 
-class GetDevotionalQuery
+use Appto\Shared\Application\Query\Query;
+
+class GetDevotionalQuery implements Query
 {
     private $devotionalId;
 
