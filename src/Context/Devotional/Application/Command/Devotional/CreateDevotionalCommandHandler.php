@@ -4,8 +4,10 @@ namespace Appto\Devotional\Application\Command\Devotional;
 
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
+use Appto\Shared\Application\Command\AbstractCommandHandler;
+use Appto\Shared\Application\Command\Command;
 
-class CreateDevotionalCommandHandler
+class CreateDevotionalCommandHandler extends AbstractCommandHandler
 {
     private $devotionalRepository;
 
@@ -14,7 +16,10 @@ class CreateDevotionalCommandHandler
         $this->devotionalRepository = $devotionalRepository;
     }
 
-    public function handle(CreateDevotionalCommand $command) : void
+    /**
+     * @param CreateDevotionalCommand $command
+     */
+    public function handle(Command $command) : void
     {
         $this->devotionalRepository->save(
             new Devotional(

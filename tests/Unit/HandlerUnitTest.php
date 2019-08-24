@@ -2,7 +2,7 @@
 
 namespace Appto\Tests\Unit;
 
-use Appto\Shared\Application\Command;
+use Appto\Shared\Application\Command\Command;
 
 abstract class HandlerUnitTest extends UnitTest
 {
