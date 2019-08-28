@@ -6,8 +6,6 @@ RUN apk --update upgrade \
     && pecl install amqp-1.9.4 \
     && pecl install apcu-5.1.17 \
     && pecl install xdebug-2.7.0RC2 \
-    #&& docker-php-ext-configure pgsql --with-pgsql=/usr/local/pgsql \
-#    && docker-php-ext-install pgsql pdo_pgsql \
     && docker-php-ext-install -j$(nproc) \
         bcmath \
         opcache \
@@ -18,8 +16,6 @@ RUN apk --update upgrade \
     && docker-php-ext-enable \
         amqp \
         apcu \
-#        pdo_pgsql \
-#        pgsql \
         opcache
 
 COPY etc/infrastructure/php/ /usr/local/etc/php/
