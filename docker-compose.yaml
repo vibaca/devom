@@ -15,6 +15,7 @@ services:
 
     php:
         container_name: devom-php
+        image: php-fpm
         build:
             context: .
             dockerfile: Dockerfile
