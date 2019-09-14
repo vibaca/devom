@@ -4,12 +4,12 @@ namespace Appto\Tests\Unit\Devotional\Application\Command\Devotional;
 
 use Appto\Devotional\Application\Command\Devotional\CreateDevotionalCommand;
 use Appto\Devotional\Application\Command\Devotional\CreateDevotionalCommandHandler;
-use Appto\Devotional\Domain\Bible\BookName;
-use Appto\Devotional\Domain\Bible\ChapterNumber;
-use Appto\Devotional\Domain\Bible\VerseNumber;
-use Appto\Devotional\Domain\Bible\VersionId;
+use Appto\Bible\Domain\Bible\BookName;
+use Appto\Bible\Domain\Bible\ChapterNumber;
+use Appto\Bible\Domain\Bible\VerseNumber;
+use Appto\Bible\Domain\Bible\VersionId;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
-use Appto\Devotional\Domain\Passage\BibleReference;
+use Appto\Devotional\Domain\Passage\PassageReference;
 use Appto\Devotional\Domain\Passage\Passage;
 use Appto\Devotional\Domain\Passage\PassageText;
 use Appto\Tests\Unit\Devotional\Domain\Devotional\DevotionalMother;

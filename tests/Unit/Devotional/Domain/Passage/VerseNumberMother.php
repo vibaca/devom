@@ -2,7 +2,7 @@
 
 namespace Appto\Tests\Unit\Devotional\Domain\Passage;
 
-use Appto\Devotional\Domain\Bible\VerseNumber;
+use Appto\Devotional\Domain\BibleReference\VerseNumber;
 use Appto\Tests\Unit\Mother;
 
 class VerseNumberMother extends Mother

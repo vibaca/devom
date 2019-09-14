@@ -1,6 +1,6 @@
 <?php
 
-namespace Appto\Shared\Domain\Entry;
+namespace Appto\Devotional\Domain\Devotional\Exception;
 
 use Appto\Shared\Domain\Exception\DomainException;
 

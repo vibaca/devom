@@ -2,7 +2,7 @@
 
 namespace Appto\Devotional\Domain\Passage;
 
-use Appto\Devotional\Domain\Bible\VerseNumber;
+use Appto\Bible\Domain\Bible\VerseNumber;
 use Appto\Devotional\Domain\Passage\Exception\InvalidVerseNumberCollectionException;
 
 class VerseNumberCollection implements VerseReference
@@ -15,7 +15,7 @@ class VerseNumberCollection implements VerseReference
     public function __construct(array $objects)
     {
         foreach ($objects as $object) {
-            if( ! $object instanceof VerseNumber ){
+            if( ! $object instanceof VerseNumberReference ){
                 throw new InvalidVerseNumberCollectionException();
             }
             $this->objects[] = $objects;
@@ -24,7 +24,7 @@ class VerseNumberCollection implements VerseReference
 
     public function className(): string
     {
-        return VerseNumber::class;
+        return VerseNumberReference::class;
     }
 
     public function __toString() : string

@@ -1,6 +1,6 @@
 <?php
 
-namespace Appto\Devotional\Domain\Bible\Exception;
+namespace Appto\Devotional\Domain\BibleReference\Exception;
 
 use Appto\Shared\Domain\Exception\DomainException;
 

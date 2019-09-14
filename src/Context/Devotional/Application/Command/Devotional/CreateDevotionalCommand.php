@@ -3,13 +3,13 @@
 namespace Appto\Devotional\Application\Command\Devotional;
 
 use Appto\Devotional\Domain\Devotional\Content;
+use Appto\Devotional\Domain\Devotional\Title;
 use Appto\Devotional\Domain\Passage\Passage;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
 use Appto\Devotional\Domain\Topic\TopicId;
 use Appto\Shared\Application\Command\Command;
-use Appto\Shared\Domain\Entry\Title;
 
 class CreateDevotionalCommand implements Command
 {

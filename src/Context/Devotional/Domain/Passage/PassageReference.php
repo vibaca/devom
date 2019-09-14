@@ -2,11 +2,12 @@
 
 namespace Appto\Devotional\Domain\Passage;
 
-use Appto\Devotional\Domain\Bible\BookName;
-use Appto\Devotional\Domain\Bible\ChapterNumber;
-use Appto\Devotional\Domain\Bible\VersionId;
 
-class BibleReference
+use Appto\Devotional\Domain\Bible\BookName;
+use Appto\Devotional\Domain\Bible\VersionId;
+use Appto\Devotional\Domain\BibleReference\ChapterNumber;
+
+class PassageReference
 {
     private $bookName;
     private $chapterNumber;

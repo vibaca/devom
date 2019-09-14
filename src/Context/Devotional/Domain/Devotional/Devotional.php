@@ -6,7 +6,6 @@ use Appto\Devotional\Domain\Passage\Passage;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
 use Appto\Devotional\Domain\Topic\TopicId;
-use Appto\Shared\Domain\Entry\Title;
 
 class Devotional
 {
@@ -36,9 +35,11 @@ class Devotional
         $this->authorId = $authorId;
         $this->publisherId = $publisherId;
         $this->content = $content;
-        $this->topicIds = $topicIds;
         $this->passage = $passage;
         $this->status = DevotionalStatus::created();
+
+        //WIP: validate TopicId
+        $this->topicIds = $topicIds;
 
         //WIP record DevotionalCreated
 

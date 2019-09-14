@@ -7,13 +7,16 @@ class Passage
     private $reference;
     private $text;
 
-    public function __construct(BibleReference $reference, PassageText $text)
+    private $verseNumberReference;
+    private $rangeOfVerseNumbersReference;
+
+    public function __construct(PassageReference $reference, PassageText $text)
     {
         $this->reference = $reference;
         $this->text = $text;
     }
 
-    public function reference() : BibleReference
+    public function reference() : PassageReference
     {
         return $this->reference;
     }

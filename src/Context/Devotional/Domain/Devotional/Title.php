@@ -1,8 +1,9 @@
 <?php
 
 
-namespace Appto\Shared\Domain\Entry;
+namespace Appto\Devotional\Domain\Devotional;
 
+use Appto\Devotional\Domain\Devotional\Exception\InvalidTitleException;
 use Appto\Shared\Domain\StringValueObject;
 
 class Title extends StringValueObject
