@@ -1,0 +1,16 @@
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                          https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <entity name="Appto\Devotional\Domain\Devotional\Devotional" table="dev_devotional" >
+        <embedded name="id" class="Appto\Devotional\Domain\Devotional\DevotionalId" use-column-prefix="false"/>
+        <embedded name="title" class="Appto\Devotional\Domain\Devotional\Title" use-column-prefix="false"/>
+        <embedded name="content" class="Appto\Devotional\Domain\Devotional\Content" use-column-prefix="false"/>
+        <embedded name="authorId" class="Appto\Devotional\Domain\Publisher\AuthorId" use-column-prefix="false"/>
+        <embedded name="publisherId" class="Appto\Devotional\Domain\Publisher\PublisherId" use-column-prefix="false"/>
+        <embedded name="topicIds" class="Appto\Devotional\Domain\Topic\TopicId" use-column-prefix="false"/>
+        <embedded name="passage" class="Appto\Devotional\Domain\Passage\Passage"/>
+
+    </entity>
+</doctrine-mapping>

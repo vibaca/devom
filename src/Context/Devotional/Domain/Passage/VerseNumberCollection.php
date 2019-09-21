@@ -15,14 +15,14 @@ class VerseNumberCollection implements VerseReference
     public function __construct(array $objects)
     {
         foreach ($objects as $object) {
-            if( ! $object instanceof VerseNumberReference ){
+            if (!$object instanceof VerseNumberReference) {
                 throw new InvalidVerseNumberCollectionException();
             }
             $this->objects[] = $objects;
         }
     }
 
-    public function className(): string
+    public function className() : string
     {
         return VerseNumberReference::class;
     }
@@ -30,5 +30,12 @@ class VerseNumberCollection implements VerseReference
     public function __toString() : string
     {
         return implode(',', $this->objects);
+    }
+
+    public function toArray() : array
+    {
+        return array_map(function (VerseNumber $verseNumber) {
+            return $verseNumber->value();
+        }, $this->objects);
     }
 }

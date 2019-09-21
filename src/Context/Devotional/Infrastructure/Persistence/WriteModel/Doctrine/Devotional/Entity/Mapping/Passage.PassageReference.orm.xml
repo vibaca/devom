@@ -1,0 +1,13 @@
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                          https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+        <embeddable name="Appto\Devotional\Domain\Passage\PassageReference">
+                <embedded name="versionId" class="Appto\Devotional\Domain\Bible\VersionId" use-column-prefix="false"/>
+                <embedded name="bookName" class="Appto\Devotional\Domain\Bible\BookName" use-column-prefix="false"/>
+                <embedded name="chapterNumber" class="Appto\Devotional\Domain\BibleReference\ChapterNumber" use-column-prefix="false"/>
+                <embedded name="verseNumber" class="Appto\Devotional\Domain\Passage\VerseNumberReference" use-column-prefix="false"/>
+                <embedded name="verseNumbers" class="Appto\Devotional\Domain\Passage\VerseNumberCollection" use-column-prefix="false"/>
+                <embedded name="rangeOfVerseNumbers" class="Appto\Devotional\Domain\Passage\RangeOfVerseNumbers" use-column-prefix="false"/>
+        </embeddable>
+</doctrine-mapping>

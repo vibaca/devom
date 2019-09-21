@@ -363,7 +363,7 @@
         "version": "v4.3.3"
     },
     "symfony/translation-contracts": {
-        "version": "v1.1.5"
+        "version": "v1.1.6"
     },
     "symfony/validator": {
         "version": "4.3",

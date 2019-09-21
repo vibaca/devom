@@ -24,8 +24,8 @@ doctrine:
         #                prefix: 'App\Entity'
         #                alias: App
 
-#            devotional:
-#                type: yml
-#                dir: "%kernel.root_dir%/../../../Context/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/Entity/Mapping"
-#                prefix: Nektria\Module\Shift\Infrastructure\Persistence\ReadModel\Doctrine\Entity
-#                is_bundle: false
+            devotional:
+                type: xml
+                dir: "%kernel.root_dir%/../../../Context/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/Devotional/Entity/Mapping"
+                prefix: Appto\Devotional\Domain
+                is_bundle: false

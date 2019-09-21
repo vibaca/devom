@@ -6,6 +6,7 @@ namespace Appto\Devotional\Domain\Passage;
 use Appto\Devotional\Domain\Bible\BookName;
 use Appto\Devotional\Domain\Bible\VersionId;
 use Appto\Devotional\Domain\BibleReference\ChapterNumber;
+use Appto\Devotional\Domain\BibleReference\VerseNumber;
 
 class PassageReference
 {
@@ -14,16 +15,55 @@ class PassageReference
     private $verseReference;
     private $versionId;
 
+    /** Doctrine mapping verseReference */
+    private $verseNumber;
+    private $rangeOfVerseNumbers;
+    private $verseNumbers;
+
     public function __construct(
         BookName $bookName,
         ChapterNumber $chapterNumber,
         VerseReference $verseReference,
         VersionId $versionId
     ) {
-        $this->bookName = $bookName;
-        $this->chapterNumber = $chapterNumber;
+        $this->bookName       = $bookName;
+        $this->chapterNumber  = $chapterNumber;
         $this->verseReference = $verseReference;
-        $this->versionId = $versionId;
+        $this->versionId      = $versionId;
+
+        $this->setDoctrineVerseReference($verseReference);
+    }
+
+    /**
+     * JUST to Initialize Doctrine mapping
+     */
+    private function setDoctrineVerseReference(VerseReference $verseReference) : void
+    {
+        if (is_a($verseReference, VerseNumberReference::class) ){
+            $this->verseNumber = $verseReference;
+        }elseif (is_a($verseReference, RangeOfVerseNumbers::class)){
+            $this->rangeOfVerseNumbers = $verseReference;
+        }elseif ($verseReference instanceof VerseNumberCollection){
+            $this->verseNumbers = $verseReference->toArray();
+        }
+    }
+
+    private function getDoctrineVerseReference() : VerseReference
+    {
+        if (isset($this->verseNumber)) {
+            return $this->verseNumber;
+        } elseif (isset($this->rangeOfVerseNumbers)) {
+            return $this->rangeOfVerseNumbers;
+        } elseif (isset($this->verseNumbers)) {
+            return new VerseNumberCollection(array_map(function (int $number) {
+                    return new VerseNumber($number);
+                },
+                    $this->verseNumbers)
+            );
+
+        }
+
+        throw new NotFoundVerseReferenceException();
     }
 
     public function bookName() : BookName
@@ -38,6 +78,10 @@ class PassageReference
 
     public function verseReference() : VerseReference
     {
+        if (!$this->verseReference) {
+            $this->verseReference = $this->getDoctrineVerseReference();
+        }
+
         return $this->verseReference;
     }
 
