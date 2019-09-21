@@ -7,6 +7,7 @@ use Appto\Devotional\Domain\Bible\BookName;
 use Appto\Devotional\Domain\Bible\VersionId;
 use Appto\Devotional\Domain\BibleReference\ChapterNumber;
 use Appto\Devotional\Domain\BibleReference\VerseNumber;
+use Appto\Devotional\Domain\Passage\Exception\NotFoundVerseReferenceException;
 
 class PassageReference
 {
@@ -39,11 +40,11 @@ class PassageReference
      */
     private function setDoctrineVerseReference(VerseReference $verseReference) : void
     {
-        if (is_a($verseReference, VerseNumberReference::class) ){
+        if ($verseReference instanceof VerseNumberReference) {
             $this->verseNumber = $verseReference;
-        }elseif (is_a($verseReference, RangeOfVerseNumbers::class)){
+        } elseif ($verseReference instanceof RangeOfVerseNumbers) {
             $this->rangeOfVerseNumbers = $verseReference;
-        }elseif ($verseReference instanceof VerseNumberCollection){
+        } elseif ($verseReference instanceof VerseNumberCollection) {
             $this->verseNumbers = $verseReference->toArray();
         }
     }
@@ -78,7 +79,7 @@ class PassageReference
 
     public function verseReference() : VerseReference
     {
-        if (!$this->verseReference) {
+        if (!$this->verseReference instanceof VerseReference) {
             $this->verseReference = $this->getDoctrineVerseReference();
         }
 

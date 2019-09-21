@@ -2,7 +2,6 @@
 
 namespace Appto\Devotional\Domain\Passage;
 
-use Appto\Bible\Domain\Bible\VerseNumber;
 use Appto\Devotional\Domain\Passage\Exception\InvalidVerseNumberCollectionException;
 
 class VerseNumberCollection implements VerseReference
@@ -34,8 +33,8 @@ class VerseNumberCollection implements VerseReference
 
     public function toArray() : array
     {
-        return array_map(function (VerseNumber $verseNumber) {
-            return $verseNumber->value();
+        return array_map(function (VerseNumberReference $verseNumberReference) {
+            return $verseNumberReference->verseNumber()->value();
         }, $this->objects);
     }
 }

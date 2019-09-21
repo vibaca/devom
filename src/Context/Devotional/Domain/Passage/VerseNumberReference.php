@@ -17,4 +17,9 @@ class VerseNumberReference implements VerseReference
     {
         return (string)$this->verseNumber->value();
     }
+
+    public function verseNumber() : VerseNumber
+    {
+        return $this->verseNumber;
+    }
 }

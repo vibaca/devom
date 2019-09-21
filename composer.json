@@ -60,7 +60,7 @@
             "@auto-scripts"
         ],
         "phpunit": "phpunit --exclude-group='disabled'",
-        "phpstan": "phpstan analyse -l 7 -c etc/phpstan/phpstan.neon src --quiet",
+        "phpstan": "phpstan analyse -l 7 -c etc/phpstan/phpstan.neon src/Context src/Shared --memory-limit=-1",
         "test": ["@phpstan", "@phpunit"]
     },
     "conflict": {
