@@ -49,7 +49,7 @@ class CreateDevotionalCommandHandler extends AbstractCommandHandler
                 array_map(function (string $topicId) {
                     return new TopicId($topicId);
                 }, $command->topicIds()),
-                $command->passage()
+                !empty($command->passage())
                     ? $this->assemblePassage($command->passage())
                     : null
             )

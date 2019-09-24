@@ -16,11 +16,11 @@ class VerseNumberReference implements VerseReference
 
     public static function fromString(string $verseReference) : VerseReference
     {
-        try {
-            return new self(new VerseNumber($verseReference));
-        } catch (\Exception $exception) {
-            throw new InvalidVerseNumberReferenceAsStringException($verseReference);
+        if (is_numeric($verseReference)) {
+            return new self(new VerseNumber((int)$verseReference));
         }
+        
+        throw new InvalidVerseNumberReferenceAsStringException($verseReference);
     }
 
     public function __toString() : string

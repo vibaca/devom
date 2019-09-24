@@ -23,8 +23,8 @@ class RangeOfVerseNumbers implements VerseReference
             $range = explode(SELF::DELIMITER, $verseReference);
 
             return new self(
-                new VerseNumberReference(new VerseNumber($range[0])),
-                new VerseNumberReference(new VerseNumber($range[1]))
+                new VerseNumberReference(new VerseNumber((int)$range[0])),
+                new VerseNumberReference(new VerseNumber((int)$range[1]))
             );
         } catch (\Exception $exception) {
             throw new InvalidRangeOfVerseNumbersReferenceAsStringException($verseReference);

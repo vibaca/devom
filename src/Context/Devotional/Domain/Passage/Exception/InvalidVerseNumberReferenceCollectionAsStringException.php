@@ -9,6 +9,6 @@ class InvalidVerseNumberReferenceCollectionAsStringException extends DomainExcep
 {
     public function __construct(string $verseReference)
     {
-        parent::__construct('Invalid verse number reference collection as string <{$verseReference}>');
+        parent::__construct("Invalid verse number reference collection as string <{$verseReference}>");
     }
 }

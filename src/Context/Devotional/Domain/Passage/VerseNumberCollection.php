@@ -30,7 +30,7 @@ class VerseNumberCollection implements VerseReference
         try {
             $range = explode(SELF::DELIMITER, $verseReference);
             $objects = array_map(function (string $verseNumber) {
-                return new VerseNumberReference(new VerseNumber($verseNumber));
+                return new VerseNumberReference(new VerseNumber((int)$verseNumber));
             }, $range);
             return new self($objects);
         } catch (\Exception $exception) {
