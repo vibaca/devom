@@ -2,6 +2,7 @@
 
 namespace Appto\Devotional\Application\Command\Devotional;
 
+use Appto\Devotional\Application\Command\Devotional\Definition\PassageDefinition;
 use Appto\Devotional\Domain\Devotional\Content;
 use Appto\Devotional\Domain\Devotional\Title;
 use Appto\Devotional\Domain\Passage\Passage;
@@ -25,13 +26,13 @@ class CreateDevotionalCommand implements Command
      * @var TopicId[] $topicIds
      */
     public function __construct(
-        DevotionalId $devotionalId,
-        Title $title,
-        Content $content,
-        AuthorId $authorId,
-        PublisherId $publisherId,
+        string $devotionalId,
+        string $title,
+        string $content,
+        string $authorId,
+        string $publisherId,
         array $topicIds,
-        ?Passage $passage
+        ?PassageDefinition $passage
     ) {
         $this->devotionalId = $devotionalId;
         $this->title = $title;
@@ -42,40 +43,37 @@ class CreateDevotionalCommand implements Command
         $this->topicIds = $topicIds;
     }
 
-    public function devotionalId() : DevotionalId
+    public function devotionalId() : string
     {
         return $this->devotionalId;
     }
 
-    public function title() : Title
+    public function title() : string
     {
         return $this->title;
     }
 
-    public function passage() : ?Passage
+    public function passage() : ?PassageDefinition
     {
         return $this->passage;
     }
 
-    public function content() : Content
+    public function content() : string
     {
         return $this->content;
     }
 
-    public function authorId() : AuthorId
+    public function authorId() : string
     {
         return $this->authorId;
     }
 
-    public function publisherId() : PublisherId
+    public function publisherId() : string
     {
         return $this->publisherId;
     }
 
-    /**
-     * @return TopicId[]
-     */
-    public function topicIds() : array
+    public function topicIds()
     {
         return $this->topicIds;
     }

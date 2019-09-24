@@ -2,17 +2,33 @@
 
 namespace Appto\Devotional\Domain\Passage;
 
-use Appto\Bible\Domain\Bible\VerseNumber;
+use Appto\Devotional\Domain\BibleReference\VerseNumber;
+use Appto\Devotional\Domain\Passage\Exception\InvalidRangeOfVerseNumbersReferenceAsStringException;
 
 class RangeOfVerseNumbers implements VerseReference
 {
+    private const DELIMITER = '-';
     private $from;
     private $to;
 
     public function __construct(VerseNumberReference $from, VerseNumberReference $to)
     {
         $this->from = $from;
-        $this->to = $to;
+        $this->to   = $to;
+    }
+
+    public static function fromString(string $verseReference) : VerseReference
+    {
+        try {
+            $range = explode(SELF::DELIMITER, $verseReference);
+
+            return new self(
+                new VerseNumberReference(new VerseNumber($range[0])),
+                new VerseNumberReference(new VerseNumber($range[1]))
+            );
+        } catch (\Exception $exception) {
+            throw new InvalidRangeOfVerseNumbersReferenceAsStringException($verseReference);
+        }
     }
 
     public function from() : VerseNumberReference
@@ -27,6 +43,6 @@ class RangeOfVerseNumbers implements VerseReference
 
     public function __toString() : string
     {
-        return $this->from .' - ' . $this->to;
+        return $this->from.SELF::DELIMITER.$this->to;
     }
 }

@@ -2,22 +2,39 @@
 
 namespace Appto\Devotional\Domain\Passage;
 
-use Appto\Devotional\Domain\Passage\Exception\InvalidVerseNumberCollectionException;
+use Appto\Devotional\Domain\BibleReference\VerseNumber;
+use Appto\Devotional\Domain\Passage\Exception\InvalidVerseNumberReferenceObjectCollectionException;
+use Appto\Devotional\Domain\Passage\Exception\InvalidVerseNumberReferenceCollectionAsStringException;
 
 class VerseNumberCollection implements VerseReference
 {
+    private const DELIMITER = ',';
+
     private $objects;
 
     /**
-     * @var VerseNumber[] $objects
+     * @var VerseNumberReference[] $objects
      */
     public function __construct(array $objects)
     {
         foreach ($objects as $object) {
             if (!$object instanceof VerseNumberReference) {
-                throw new InvalidVerseNumberCollectionException();
+                throw new InvalidVerseNumberReferenceObjectCollectionException();
             }
-            $this->objects[] = $objects;
+            $this->objects[] = $object;
+        }
+    }
+
+    public static function fromString(string $verseReference) : VerseReference
+    {
+        try {
+            $range = explode(SELF::DELIMITER, $verseReference);
+            $objects = array_map(function (string $verseNumber) {
+                return new VerseNumberReference(new VerseNumber($verseNumber));
+            }, $range);
+            return new self($objects);
+        } catch (\Exception $exception) {
+            throw new InvalidVerseNumberReferenceCollectionAsStringException($verseReference);
         }
     }
 
