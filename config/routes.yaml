@@ -1,3 +1,13 @@
 #index:
 #    path: /
 #    controller: App\Controller\DefaultController::index
+api:
+#    resource: '@Appto/Devotional/Infrastructure/Api/**/*Controller.php'
+    resource: '../src/Context/Devotional/Infrastructure/Api/**/*Controller.php'
+    type: annotation
+#    host: '%router.request_context.host%'
+    prefix: api/
+    options:
+        i18n: false
+    defaults:
+        _format: 'json'
