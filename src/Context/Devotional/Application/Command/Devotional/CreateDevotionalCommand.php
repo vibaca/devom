@@ -3,13 +3,7 @@
 namespace Appto\Devotional\Application\Command\Devotional;
 
 use Appto\Devotional\Application\Command\Devotional\Definition\PassageDefinition;
-use Appto\Devotional\Domain\Devotional\Content;
-use Appto\Devotional\Domain\Devotional\Title;
-use Appto\Devotional\Domain\Passage\Passage;
-use Appto\Devotional\Domain\Devotional\DevotionalId;
-use Appto\Devotional\Domain\Publisher\AuthorId;
-use Appto\Devotional\Domain\Publisher\PublisherId;
-use Appto\Devotional\Domain\Topic\TopicId;
+use Appto\Devotional\Application\Command\Topic\Definition\TopicDefinition;
 use Appto\Shared\Application\Command\Command;
 
 class CreateDevotionalCommand implements Command
@@ -20,10 +14,10 @@ class CreateDevotionalCommand implements Command
     private $content;
     private $authorId;
     private $publisherId;
-    private $topicIds;
+    private $topics;
 
     /**
-     * @var TopicId[] $topicIds
+     * @var null|TopicDefinition[] $topics
      */
     public function __construct(
         string $devotionalId,
@@ -31,16 +25,16 @@ class CreateDevotionalCommand implements Command
         string $content,
         string $authorId,
         string $publisherId,
-        array $topicIds,
-        ?PassageDefinition $passage
+        ?PassageDefinition $passage,
+        ?array $topics
     ) {
         $this->devotionalId = $devotionalId;
-        $this->title = $title;
-        $this->passage = $passage;
-        $this->content = $content;
-        $this->authorId = $authorId;
-        $this->publisherId = $publisherId;
-        $this->topicIds = $topicIds;
+        $this->title        = $title;
+        $this->passage      = $passage;
+        $this->content      = $content;
+        $this->authorId     = $authorId;
+        $this->publisherId  = $publisherId;
+        $this->topics       = $topics;
     }
 
     public function devotionalId() : string
@@ -73,8 +67,11 @@ class CreateDevotionalCommand implements Command
         return $this->publisherId;
     }
 
-    public function topicIds()
+    /**
+     * @return null|TopicDefinition[]
+     */
+    public function topics(): ?array
     {
-        return $this->topicIds;
+        return $this->topics;
     }
 }

@@ -19,7 +19,7 @@ class VerseNumberReference implements VerseReference
         if (is_numeric($verseReference)) {
             return new self(new VerseNumber((int)$verseReference));
         }
-        
+
         throw new InvalidVerseNumberReferenceAsStringException($verseReference);
     }
 

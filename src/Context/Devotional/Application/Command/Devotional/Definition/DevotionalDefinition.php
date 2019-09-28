@@ -2,6 +2,7 @@
 
 namespace Appto\Devotional\Application\Command\Devotional\Definition;
 
+use Appto\Devotional\Application\Command\Topic\Definition\TopicDefinition;
 use OpenApi\Annotations as OA;
 
 /**
@@ -34,9 +35,9 @@ class DevotionalDefinition
      */
     public $publisherId;
     /**
-     * @var array
+     * @var TopicDefinition[]
      */
-    public $topicIds;
+    public $topics;
 
     public function __construct(
         string $devotionalId,
@@ -45,7 +46,7 @@ class DevotionalDefinition
         string $content,
         string $authorId,
         string $publisherId,
-        array $topicIds
+        array $topics
     ) {
         $this->devotionalId = $devotionalId;
         $this->title        = $title;
@@ -53,6 +54,6 @@ class DevotionalDefinition
         $this->content      = $content;
         $this->authorId     = $authorId;
         $this->publisherId  = $publisherId;
-        $this->topicIds     = $topicIds;
+        $this->topics     = $topics;
     }
 }

@@ -14,8 +14,6 @@ use Appto\Devotional\Domain\Devotional\Title;
 use Appto\Devotional\Domain\Passage\Passage;
 use Appto\Devotional\Domain\Passage\PassageReference;
 use Appto\Devotional\Domain\Passage\PassageText;
-use Appto\Devotional\Domain\Passage\RangeOfVerseNumbers;
-use Appto\Devotional\Domain\Passage\VerseNumberReference;
 use Appto\Devotional\Domain\Passage\VerseReference;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
@@ -38,7 +36,6 @@ class CreateDevotionalCommandHandler extends AbstractCommandHandler
      */
     public function handle(Command $command) : void
     {
-
         $this->devotionalRepository->save(
             new Devotional(
                 new DevotionalId($command->devotionalId()),
@@ -46,12 +43,10 @@ class CreateDevotionalCommandHandler extends AbstractCommandHandler
                 new Content($command->content()),
                 new AuthorId($command->authorId()),
                 new PublisherId($command->publisherId()),
-                array_map(function (string $topicId) {
-                    return new TopicId($topicId);
-                }, $command->topicIds()),
                 !empty($command->passage())
                     ? $this->assemblePassage($command->passage())
-                    : null
+                    : null,
+                $command->topics()
             )
         );
     }

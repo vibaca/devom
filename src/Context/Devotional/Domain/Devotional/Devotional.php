@@ -2,10 +2,14 @@
 
 namespace Appto\Devotional\Domain\Devotional;
 
+use Appto\Devotional\Application\Command\Topic\Definition\TopicDefinition;
 use Appto\Devotional\Domain\Passage\Passage;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
+use Appto\Devotional\Domain\Topic\Topic;
 use Appto\Devotional\Domain\Topic\TopicId;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 class Devotional
 {
@@ -15,11 +19,11 @@ class Devotional
     private $content;
     private $authorId;
     private $publisherId;
-    private $topicIds;
+    private $topics;
     private $status;
 
     /**
-     * @var TopicId[] $topicIds
+     * @var null|TopicDefinition[] $topics
      */
     public function __construct(
         DevotionalId $id,
@@ -27,31 +31,49 @@ class Devotional
         Content $content,
         AuthorId $authorId,
         PublisherId $publisherId,
-        array $topicIds,
-        ?Passage $passage
+        ?Passage $passage,
+        ?array $topics
     ) {
-        $this->id = $id;
-        $this->title = $title;
-        $this->authorId = $authorId;
+        $this->id          = $id;
+        $this->title       = $title;
+        $this->authorId    = $authorId;
         $this->publisherId = $publisherId;
-        $this->content = $content;
-        $this->passage = $passage;
-        $this->status = DevotionalStatus::created();
+        $this->content     = $content;
+        $this->passage     = $passage;
+        $this->status      = DevotionalStatus::created();
 
-        //WIP: validate TopicId
-        $this->topicIds = $topicIds;
+        $this->topics = new ArrayCollection();
+
+        if ($topics) {
+            array_map(function (TopicDefinition $topicDefinition) {
+                $this->addTopic($topicDefinition->id, $topicDefinition->title);
+            }, $topics);
+        }
 
         //WIP record DevotionalCreated
 
     }
 
+    public function addTopic(string $topicId, string $title) : void
+    {
+//        $this->topics->add(new Topic($topicId, $title));
+        $this->topics->set($topicId, new Topic(new TopicId($topicId), $title));
+
+        //WIP: record TopicAdded
+    }
+
+    public function removeTopic(TopicId $topicId) : void
+    {
+        $this->topics->remove($topicId->value());
+    }
+
     public function publish() : void
     {
-        if (!$this->status->isApproved()){
+        if (!$this->status->isApproved()) {
             return;
         }
         $this->status = DevotionalStatus::published();
-        
+
         //WIP record DevotionalPublished
     }
 
@@ -91,10 +113,10 @@ class Devotional
     }
 
     /**
-     * @return TopicId[]
+     * @return null|Collection
      */
-    public function topicIds() : Array
+    public function topics() : ?Collection
     {
-        return $this->topicIds;
+        return $this->topics;
     }
 }
