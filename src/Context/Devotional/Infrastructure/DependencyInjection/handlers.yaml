@@ -25,7 +25,6 @@ services:
 
     #REPOS COMMANDS
     Symfony\Bridge\Doctrine\ManagerRegistry: ~
-    Appto\Devotional\Domain\Passage\VerseNumberCollection: ~
 
     Appto\Devotional\Infrastructure\Persistence\:
         resource: '%kernel.project_dir%/src/Context/Devotional/Infrastructure/Persistence/**/Doctrine/**/*Repository.php'

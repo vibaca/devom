@@ -14,13 +14,14 @@ use Appto\Devotional\Domain\Devotional\Title;
 use Appto\Devotional\Domain\Passage\Passage;
 use Appto\Devotional\Domain\Passage\PassageReference;
 use Appto\Devotional\Domain\Passage\PassageText;
+use Appto\Devotional\Domain\Passage\RangeOfVerseNumbers;
+use Appto\Devotional\Domain\Passage\VerseNumberCollection;
+use Appto\Devotional\Domain\Passage\VerseNumberReference;
 use Appto\Devotional\Domain\Passage\VerseReference;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
-use Appto\Devotional\Domain\Topic\TopicId;
 use Appto\Shared\Application\Command\AbstractCommandHandler;
 use Appto\Shared\Application\Command\Command;
-use Appto\Shared\Domain\Exception\DomainException;
 
 class CreateDevotionalCommandHandler extends AbstractCommandHandler
 {
@@ -54,7 +55,7 @@ class CreateDevotionalCommandHandler extends AbstractCommandHandler
     private function assemblePassage(PassageDefinition $passageDefinition) : Passage
     {
         $verseReference = null;
-        foreach ($this->verseReferenceClasses(VerseReference::class) as $class) {
+        foreach ($this->verseReferenceClasses() as $class) {
             try {
                 $verseReference = $class::fromString($passageDefinition->reference->verseReference);
                 break;
@@ -74,13 +75,12 @@ class CreateDevotionalCommandHandler extends AbstractCommandHandler
         );
     }
 
-    private function verseReferenceClasses(string $interfaceName)
+    private function verseReferenceClasses()
     {
-        return array_filter(
-            get_declared_classes(),
-            function ($className) use ($interfaceName) {
-                return in_array($interfaceName, class_implements($className));
-            }
-        );
+        return [
+            VerseNumberReference::class,
+            RangeOfVerseNumbers::class,
+            VerseNumberCollection::class,
+        ];
     }
 }
