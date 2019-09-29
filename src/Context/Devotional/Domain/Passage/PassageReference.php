@@ -45,7 +45,7 @@ class PassageReference
         } elseif ($verseReference instanceof RangeOfVerseNumbers) {
             $this->rangeOfVerseNumbers = $verseReference;
         } elseif ($verseReference instanceof VerseNumberCollection) {
-            $this->verseNumbers = $verseReference->toArray();
+            $this->verseNumbers = json_encode($verseReference->toArray());
         }
     }
 

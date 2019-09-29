@@ -19,8 +19,12 @@ class RangeOfVerseNumbers implements VerseReference
 
     public static function fromString(string $verseReference) : VerseReference
     {
+        if (strpos($verseReference, self::DELIMITER) == false) {
+            throw new InvalidRangeOfVerseNumbersReferenceAsStringException($verseReference);
+        }
+
         try {
-            $range = explode(SELF::DELIMITER, $verseReference);
+            $range = explode(self::DELIMITER, $verseReference);
 
             return new self(
                 new VerseNumberReference(new VerseNumber((int)$range[0])),

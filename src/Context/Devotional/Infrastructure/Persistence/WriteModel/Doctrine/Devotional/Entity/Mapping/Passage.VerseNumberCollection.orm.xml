@@ -3,6 +3,6 @@
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
                           https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
         <embeddable name="Appto\Devotional\Domain\Passage\VerseNumberCollection">
-                <field name="objects" type="array" column="verse_numbers"/>
+                <field name="objects" type="json" column="verse_numbers" nullable="true"/>
         </embeddable>
 </doctrine-mapping>

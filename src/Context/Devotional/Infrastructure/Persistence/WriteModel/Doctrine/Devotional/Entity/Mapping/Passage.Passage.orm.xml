@@ -3,7 +3,6 @@
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
                           https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
         <embeddable name="Appto\Devotional\Domain\Passage\Passage">
-<!--                <embedded name="reference" class="Appto\Devotional\Domain\Passage\BibleReference" />-->
                 <embedded name="reference" class="Appto\Devotional\Domain\Passage\PassageReference" />
                 <embedded name="text" class="Appto\Devotional\Domain\Passage\PassageText" use-column-prefix="false"/>
         </embeddable>

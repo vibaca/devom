@@ -58,8 +58,8 @@ class CreateDevotionalCommandHandler extends AbstractCommandHandler
             try {
                 $verseReference = $class::fromString($passageDefinition->reference->verseReference);
                 break;
-            } catch (DomainException $exception) {
-
+            } catch (\Exception $exception) {
+                continue;
             }
         }
 

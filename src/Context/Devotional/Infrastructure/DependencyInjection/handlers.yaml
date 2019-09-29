@@ -1,8 +1,14 @@
 services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
     command_handlers:
         namespace: Appto\Devotional\Application\Command\
         resource: '%kernel.project_dir%/src/Context/Devotional/Application/Command/**/*CommandHandler.php'
-        autoconfigure: false
+        autoconfigure: true
+#        public: true
         tags:
             - { name: messenger.message_handler, bus: command.bus }
 
@@ -12,3 +18,23 @@ services:
         autoconfigure: false
         tags:
             - { name: messenger.message_handler, bus: query.bus }
+
+#    Appto\Devotional\Application\Command\Devotional\CreateDevotionalCommandHandler:
+#        autowire: true
+#        autoconfigure: true
+
+    #REPOS COMMANDS
+    Symfony\Bridge\Doctrine\ManagerRegistry: ~
+    Appto\Devotional\Domain\Passage\VerseNumberCollection: ~
+
+    Appto\Devotional\Infrastructure\Persistence\:
+        resource: '%kernel.project_dir%/src/Context/Devotional/Infrastructure/Persistence/**/Doctrine/**/*Repository.php'
+        arguments:
+            - '@Doctrine\Common\Persistence\ManagerRegistry'
+
+    Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\DevotionalDoctrineRepository: ~
+    Appto\Devotional\Domain\Devotional\DevotionalRepository: '@Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\DevotionalDoctrineRepository'
+
+
+    Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional\DevotionalViewDoctrineRepository: ~
+    Appto\Devotional\View\Devotional\DevotionalViewRepository: '@Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional\DevotionalViewDoctrineRepository'

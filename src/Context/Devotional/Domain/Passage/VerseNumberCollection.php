@@ -5,6 +5,7 @@ namespace Appto\Devotional\Domain\Passage;
 use Appto\Devotional\Domain\BibleReference\VerseNumber;
 use Appto\Devotional\Domain\Passage\Exception\InvalidVerseNumberReferenceObjectCollectionException;
 use Appto\Devotional\Domain\Passage\Exception\InvalidVerseNumberReferenceCollectionAsStringException;
+use Appto\Shared\Domain\Exception\DomainException;
 
 class VerseNumberCollection implements VerseReference
 {
@@ -27,13 +28,18 @@ class VerseNumberCollection implements VerseReference
 
     public static function fromString(string $verseReference) : VerseReference
     {
+        if (strpos($verseReference, self::DELIMITER) == false) {
+            throw new InvalidVerseNumberReferenceCollectionAsStringException($verseReference);
+        }
+
         try {
-            $range = explode(SELF::DELIMITER, $verseReference);
+            $range   = explode(self::DELIMITER, $verseReference);
             $objects = array_map(function (string $verseNumber) {
                 return new VerseNumberReference(new VerseNumber((int)$verseNumber));
             }, $range);
+
             return new self($objects);
-        } catch (\Exception $exception) {
+        } catch (DomainException $exception) {
             throw new InvalidVerseNumberReferenceCollectionAsStringException($verseReference);
         }
     }
