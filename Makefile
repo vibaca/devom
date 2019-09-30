@@ -58,3 +58,9 @@ rebuild:
 	docker-compose build --pull --force-rm --no-cache
 	make deps
 	make start
+
+build-update:
+	docker-compose build --no-cache
+	make deps
+	make start
+

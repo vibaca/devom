@@ -8,13 +8,15 @@ use Appto\Bible\Domain\Bible\BookName;
 use Appto\Bible\Domain\Bible\ChapterNumber;
 use Appto\Bible\Domain\Bible\VerseNumber;
 use Appto\Bible\Domain\Bible\VersionId;
+use Appto\Devotional\Application\Command\Devotional\Definition\PassageDefinition;
+use Appto\Devotional\Application\Command\Devotional\Definition\PassageReferenceDefinition;
+use Appto\Devotional\Application\Command\Topic\Definition\TopicDefinition;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
-use Appto\Devotional\Domain\Passage\PassageReference;
-use Appto\Devotional\Domain\Passage\Passage;
-use Appto\Devotional\Domain\Passage\PassageText;
+use Appto\Devotional\Domain\Topic\Topic;
 use Appto\Tests\Unit\Devotional\Domain\Devotional\DevotionalMother;
 use Appto\Tests\Unit\Devotional\Infrastructure\Persistence\DevotionalRepositoryMock;
 use Appto\Tests\Unit\HandlerUnitTest;
+use Doctrine\Common\Collections\Collection;
 
 class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
 {
@@ -43,8 +45,8 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
             $devotional->content(),
             $devotional->authorId(),
             $devotional->publisherId(),
-            $devotional->topicIds(),
-            $devotional->passage()
+            null,
+            $this->topicDefinitions($devotional->topics())
         );
 
         $this->repository->itShouldSave($devotional);
@@ -54,17 +56,6 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
 
     public function testCreateDevotionalSuccessWithPassage() : void
     {
-//        $devotional = DevotionalMother::randomWithPassage(
-//            new Passage(
-//                new BibleReference(
-//                    new BookName($this->faker->word),
-//                    new ChapterNumber($this->faker->randomNumber()),
-//                    new VerseNumber($this->faker->randomNumber()),
-//                    new VersionId($this->faker->word)
-//                ),
-//                new PassageText($this->faker->text)
-//            )
-//        );
         $devotional = DevotionalMother::randomWithPassage();
 
         $command = new CreateDevotionalCommand(
@@ -73,12 +64,27 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
             $devotional->content(),
             $devotional->authorId(),
             $devotional->publisherId(),
-            $devotional->topicIds(),
-            $devotional->passage()
+            new PassageDefinition(
+                new PassageReferenceDefinition(
+                    $devotional->passage()->reference()->bookName(),
+                    $devotional->passage()->reference()->chapterNumber()->value(),
+                    $devotional->passage()->reference()->verseReference(),
+                    $devotional->passage()->reference()->versionId()
+                ),
+                $devotional->passage()->text()
+            ),
+            $this->topicDefinitions($devotional->topics())
         );
 
         $this->repository->itShouldSave($devotional);
 
         $this->handle($command);
+    }
+
+    private function topicDefinitions(Collection $topics) : array
+    {
+        return array_map(function (Topic $topic) {
+            return new TopicDefinition($topic->id(), $topic->title());
+        }, $topics->toArray());
     }
 }

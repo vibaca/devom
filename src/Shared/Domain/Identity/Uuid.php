@@ -4,21 +4,16 @@
 namespace Appto\Shared\Domain\Identity;
 
 
+use Appto\Shared\Domain\StringValueObject;
 use Ramsey\Uuid\Exception\InvalidUuidStringException;
 
-class Uuid
+class Uuid extends StringValueObject
 {
-    protected  $value;
+    protected $value;
 
-    public function __construct(string $value)
+    protected function guard(string $value) : void
     {
-        $this->guard($value);
-        $this->value = $value;
-    }
-
-    private function guard(string $value): void
-    {
-        if (! \Ramsey\Uuid\Uuid::isValid($value)){
+        if (!\Ramsey\Uuid\Uuid::isValid($value)) {
             throw new InvalidUuidException($value);
         }
     }

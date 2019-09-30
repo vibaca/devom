@@ -2,13 +2,8 @@
 
 namespace Appto\Devotional\Application\Command\Devotional;
 
-use Appto\Devotional\Domain\Devotional\Content;
-use Appto\Devotional\Domain\Devotional\Title;
-use Appto\Devotional\Domain\Passage\Passage;
-use Appto\Devotional\Domain\Devotional\DevotionalId;
-use Appto\Devotional\Domain\Publisher\AuthorId;
-use Appto\Devotional\Domain\Publisher\PublisherId;
-use Appto\Devotional\Domain\Topic\TopicId;
+use Appto\Devotional\Application\Command\Devotional\Definition\PassageDefinition;
+use Appto\Devotional\Application\Command\Topic\Definition\TopicDefinition;
 use Appto\Shared\Application\Command\Command;
 
 class CreateDevotionalCommand implements Command
@@ -19,64 +14,64 @@ class CreateDevotionalCommand implements Command
     private $content;
     private $authorId;
     private $publisherId;
-    private $topicIds;
+    private $topics;
 
     /**
-     * @var TopicId[] $topicIds
+     * @var null|TopicDefinition[] $topics
      */
     public function __construct(
-        DevotionalId $devotionalId,
-        Title $title,
-        Content $content,
-        AuthorId $authorId,
-        PublisherId $publisherId,
-        array $topicIds,
-        ?Passage $passage
+        string $devotionalId,
+        string $title,
+        string $content,
+        string $authorId,
+        string $publisherId,
+        ?PassageDefinition $passage,
+        ?array $topics
     ) {
         $this->devotionalId = $devotionalId;
-        $this->title = $title;
-        $this->passage = $passage;
-        $this->content = $content;
-        $this->authorId = $authorId;
-        $this->publisherId = $publisherId;
-        $this->topicIds = $topicIds;
+        $this->title        = $title;
+        $this->passage      = $passage;
+        $this->content      = $content;
+        $this->authorId     = $authorId;
+        $this->publisherId  = $publisherId;
+        $this->topics       = $topics;
     }
 
-    public function devotionalId() : DevotionalId
+    public function devotionalId() : string
     {
         return $this->devotionalId;
     }
 
-    public function title() : Title
+    public function title() : string
     {
         return $this->title;
     }
 
-    public function passage() : ?Passage
+    public function passage() : ?PassageDefinition
     {
         return $this->passage;
     }
 
-    public function content() : Content
+    public function content() : string
     {
         return $this->content;
     }
 
-    public function authorId() : AuthorId
+    public function authorId() : string
     {
         return $this->authorId;
     }
 
-    public function publisherId() : PublisherId
+    public function publisherId() : string
     {
         return $this->publisherId;
     }
 
     /**
-     * @return TopicId[]
+     * @return null|TopicDefinition[]
      */
-    public function topicIds() : array
+    public function topics(): ?array
     {
-        return $this->topicIds;
+        return $this->topics;
     }
 }

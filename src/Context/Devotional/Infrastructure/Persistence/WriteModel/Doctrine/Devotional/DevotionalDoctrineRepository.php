@@ -3,9 +3,9 @@
 namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional;
 
 use Appto\Devotional\Domain\Devotional\Devotional;
-use Appto\Devotional\Domain\Devotional\DevotionalId;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
 use Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Entity\DevotionalDoctrineEntityRepository;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class DevotionalDoctrineRepository implements DevotionalRepository
 {
@@ -16,18 +16,25 @@ class DevotionalDoctrineRepository implements DevotionalRepository
         $this->repository = $doctrineRepository;
     }
 
-    public function find(DevotionalId $devotionalId) : ?Devotional
+    public function find(string $devotionalId) : ?Devotional
     {
-        // WIP: Implement find() method.
+        /** @var null|Devotional $devotional */
+        $devotional = $this->repository->find($devotionalId);
+        return $devotional;
     }
 
-    public function get(DevotionalId $devotionalId) : Devotional
+    public function get(string $devotionalId) : Devotional
     {
-        // WIP: Implement get() method.
+        $object = $this->find($devotionalId);
+        if (is_null($object)){
+            throw new NotFoundHttpException();
+        }
+
+        return $object;
     }
 
     public function save(Devotional $devotional) : void
     {
-        // WIP: Implement save() method.
+        $this->repository->save($devotional);
     }
 }

@@ -7,9 +7,6 @@ class Passage
     private $reference;
     private $text;
 
-    private $verseNumberReference;
-    private $rangeOfVerseNumbersReference;
-
     public function __construct(PassageReference $reference, PassageText $text)
     {
         $this->reference = $reference;

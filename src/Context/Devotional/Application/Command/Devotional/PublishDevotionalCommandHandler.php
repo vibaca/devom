@@ -20,8 +20,8 @@ class PublishDevotionalCommandHandler extends AbstractCommandHandler
      */
     public function handle(Command $command) : void
     {
-        $devotional = $this->devotionalRepository->get($command->devotionalId());
-        $devotional->publish();
-        $this->devotionalRepository->save($devotional);
+//        $devotional = $this->devotionalRepository->get($command->devotionalId());
+//        $devotional->publish();
+//        $this->devotionalRepository->save($devotional);
     }
 }

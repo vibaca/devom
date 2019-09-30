@@ -15,9 +15,8 @@ use Appto\Devotional\Domain\Passage\PassageText;
 use Appto\Devotional\Domain\Passage\VerseNumberCollection;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
-use Appto\Devotional\Domain\Topic\TopicId;
+use Appto\Tests\Unit\Devotional\Application\Command\Topic\Definition\TopicDefinitionMother;
 use Appto\Tests\Unit\Devotional\Domain\Passage\RangeOfVerseNumbersMother;
-use Appto\Tests\Unit\Devotional\Domain\Passage\VerseNumberMother;
 use Appto\Tests\Unit\Devotional\Domain\Passage\VerseNumberReferenceMother;
 use Appto\Tests\Unit\Mother;
 use Appto\Tests\Unit\Shared\Domain\Collection\CollectionMother;
@@ -30,7 +29,7 @@ class DevotionalMother extends Mother
         string $content,
         string $authorId,
         string $publisherId,
-        array $topicIds,
+        ?array $topics,
         ?Passage $passage
     ) : Devotional {
         return new Devotional(
@@ -39,13 +38,8 @@ class DevotionalMother extends Mother
             new Content($content),
             new AuthorId($authorId),
             new PublisherId($publisherId),
-            array_map(
-                function (string $uuid) {
-                    return new TopicId($uuid);
-                },
-                $topicIds
-            ),
-            $passage
+            $passage,
+            $topics
         );
     }
 
@@ -57,12 +51,7 @@ class DevotionalMother extends Mother
             self::faker()->paragraph,
             self::faker()->uuid,
             self::faker()->uuid,
-            [
-                self::faker()->unique()->uuid,
-                self::faker()->unique()->uuid,
-                self::faker()->unique()->uuid,
-                self::faker()->unique()->uuid,
-            ],
+            CollectionMother::elements([TopicDefinitionMother::class, 'random']),
             null
         );
     }
@@ -75,12 +64,7 @@ class DevotionalMother extends Mother
             self::faker()->paragraph,
             self::faker()->uuid,
             self::faker()->uuid,
-            [
-                self::faker()->unique()->uuid,
-                self::faker()->unique()->uuid,
-                self::faker()->unique()->uuid,
-                self::faker()->unique()->uuid,
-            ],
+            CollectionMother::elements([TopicDefinitionMother::class, 'random']),
             $passage ??
             new Passage(
                 new PassageReference(

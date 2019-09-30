@@ -45,7 +45,7 @@ class PassageReference
         } elseif ($verseReference instanceof RangeOfVerseNumbers) {
             $this->rangeOfVerseNumbers = $verseReference;
         } elseif ($verseReference instanceof VerseNumberCollection) {
-            $this->verseNumbers = $verseReference->toArray();
+            $this->verseNumbers = json_encode($verseReference->toArray());
         }
     }
 
@@ -56,12 +56,12 @@ class PassageReference
         } elseif (isset($this->rangeOfVerseNumbers)) {
             return $this->rangeOfVerseNumbers;
         } elseif (isset($this->verseNumbers)) {
-            return new VerseNumberCollection(array_map(function (int $number) {
-                    return new VerseNumber($number);
-                },
-                    $this->verseNumbers)
-            );
+            $objects = array_map(function (int $number) {
+                return new VerseNumberReference(new VerseNumber($number));
+            },
+                $this->verseNumbers);
 
+            return new VerseNumberCollection($objects);
         }
 
         throw new NotFoundVerseReferenceException();

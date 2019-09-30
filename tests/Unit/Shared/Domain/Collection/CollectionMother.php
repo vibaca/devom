@@ -6,15 +6,28 @@ use Appto\Tests\Unit\Mother;
 
 class CollectionMother extends Mother
 {
-    public static function randomFor(string $collectionFQNS, Callable $objectMother, int $count=10)
+    public static function elements(Callable $objectMother, int $count=3)
     {
-        $objects = [];
+        $elements = [];
         $i = 0;
         while ($i < $count) {
-            $objects[] = call_user_func($objectMother);
+            $elements[] = call_user_func($objectMother);
             $i++;
         }
 
-        return new $collectionFQNS($objects);
+        return $elements;
+    }
+
+    public static function randomFor(string $collectionFQNS, Callable $objectMother, int $count=10)
+    {
+//        $objects = [];
+//        $i = 0;
+//        while ($i < $count) {
+//            $objects[] = call_user_func($objectMother);
+//            $i++;
+//        }
+
+//        return new $collectionFQNS($objects);
+        return new $collectionFQNS(self::elements($objectMother, $count));
     }
 }

@@ -1,0 +1,53 @@
+<?php
+
+namespace Appto\Devotional\Domain\Topic;
+
+class TopicIdCollection
+{
+//    private const DELIMITER = ',';
+
+    private $objects;
+
+    /**
+     * @var TopicId[] $objects
+     */
+    public function __construct(array $objects)
+    {
+        foreach ($objects as $object) {
+//            if (!$object instanceof TopicId) {
+//                throw new InvalidVerseNumberReferenceObjectCollectionException();
+//            }
+            $this->objects[] = $object;
+        }
+    }
+//
+//    public static function fromString(string $verseReference) : VerseReference
+//    {
+//        try {
+//            $range = explode(SELF::DELIMITER, $verseReference);
+//            $objects = array_map(function (string $verseNumber) {
+//                return new VerseNumberReference(new VerseNumber((int)$verseNumber));
+//            }, $range);
+//            return new self($objects);
+//        } catch (\Exception $exception) {
+//            throw new InvalidVerseNumberReferenceCollectionAsStringException($verseReference);
+//        }
+//    }
+
+    public function className() : string
+    {
+        return TopicId::class;
+    }
+
+//    public function __toString() : string
+//    {
+//        return implode(',', $this->objects);
+//    }
+//
+//    public function toArray() : array
+//    {
+//        return array_map(function (VerseNumberReference $verseNumberReference) {
+//            return $verseNumberReference->verseNumber()->value();
+//        }, $this->objects);
+//    }
+}
