@@ -5,8 +5,17 @@ namespace Appto\Devotional\Application\Command\Devotional\Definition;
 use OpenApi\Annotations as OA;
 
 /**
- * @OA\Definition()
- */
+ * @author  Alfredo Melendres <alfredo.melendres@gmail.com>
+ *
+ * @OA\Schema(
+ *     title="Passage reference",
+ *     description="Passage reference",
+ *     required={"bookName", "chapterNumber", "verseReference", "versionId"},
+ *     @OA\Xml(
+ *         name="Devotional"
+ *     )
+ * )
+ **/
 class PassageReferenceDefinition
 {
     /**

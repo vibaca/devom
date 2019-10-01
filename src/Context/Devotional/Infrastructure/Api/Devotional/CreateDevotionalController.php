@@ -32,20 +32,24 @@ class CreateDevotionalController extends AbstractController
      *
      * @OA\Post(
      *     path="/",
+     *     tags={"devotional"},
      *     summary="Create Devotional",
-     *     description="Create devotional, if created return it!",
-     *     @OA\RequestBody(
-     *         description="Client side devotional object",
-     *         required=true,
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *         @OA\Schema(ref="#/components/schemas/DevotionalDefinition")
-     *         )
-     *     ),
+     *     description="Create devotional",
+     *     operationId="addDevotional",
      *     @OA\Response(
-     *         response=200,
-     *         description="Success"
-     *     )
+     *          response=200,
+     *          description="Success"
+     *     ),
+     *     @OA\RequestBody(
+     *          request="Devotional",
+     *          description="Devotional object",
+     *          required=true,
+     *          @OA\JsonContent(ref="#/components/schemas/DevotionalDefinition"),
+     *          @OA\MediaType(
+     *              mediaType="application/xml",
+     *              @OA\Schema(ref="#/components/schemas/DevotionalDefinition")
+     *          )
+     *      )
      * )
      */
     public function create(Request $request, MessageBusInterface $commandBus)

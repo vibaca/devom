@@ -1,0 +1,169 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Devotional API",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/": {
+            "post": {
+                "tags": [
+                    "devotional"
+                ],
+                "summary": "Create Devotional",
+                "description": "Create devotional, if created return it!",
+                "operationId": "addDevotional",
+                "requestBody": {
+                    "request": "Devotional",
+                    "description": "Devotional object",
+                    "required": true,
+                    "content": {
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DevotionalDefinition"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DevotionalDefinition"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "DevotionalDefinition": {
+                "title": "Devotional model",
+                "description": "Devotional model",
+                "required": [
+                    "devotionalId",
+                    "title",
+                    "content",
+                    "authorId",
+                    "publisherId"
+                ],
+                "properties": {
+                    "devotionalId": {
+                        "title": "devotionalId",
+                        "description": "devotionalId",
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "title": "title",
+                        "description": "title",
+                        "type": "string"
+                    },
+                    "passage": {
+                        "title": "Passage",
+                        "description": "Bible Passage",
+                        "$ref": "#/components/schemas/PassageDefinition"
+                    },
+                    "content": {
+                        "title": "content",
+                        "description": "content",
+                        "type": "string"
+                    },
+                    "authorId": {
+                        "title": "authorId",
+                        "description": "authorId",
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "publisherId": {
+                        "title": "authorId",
+                        "description": "authorId",
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "topics": {
+                        "title": "Devotional topics",
+                        "description": "Devotional topics",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TopicDefinition"
+                        },
+                        "xml": {
+                            "name": "topics",
+                            "wrapped": true
+                        }
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "Devotional"
+                }
+            },
+            "PassageDefinition": {
+                "title": "Devotional passage",
+                "description": "Devotional passage",
+                "required": [
+                    "text",
+                    "reference"
+                ],
+                "properties": {
+                    "reference": {
+                        "title": "Passage Reference",
+                        "description": "Passage Reference",
+                        "$ref": "#/components/schemas/PassageReferenceDefinition"
+                    },
+                    "text": {
+                        "title": "Passage text",
+                        "description": "Passage text",
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "Devotional"
+                }
+            },
+            "PassageReferenceDefinition": {
+                "title": "Passage reference",
+                "description": "Passage reference",
+                "required": [
+                    "bookName",
+                    "chapterNumber",
+                    "verseReference",
+                    "versionId"
+                ],
+                "xml": {
+                    "name": "Devotional"
+                }
+            },
+            "TopicDefinition": {
+                "title": "Devotional Topic",
+                "description": "Devotional Topic Model",
+                "required": [
+                    "id",
+                    "title"
+                ],
+                "properties": {
+                    "id": {
+                        "title": "topicId",
+                        "description": "topicId",
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "title": "title",
+                        "description": "title",
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "Topic"
+                }
+            }
+        }
+    }
+}
