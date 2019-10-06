@@ -5,15 +5,29 @@ namespace Appto\Devotional\Application\Command\Topic\Definition;
 use OpenApi\Annotations as OA;
 
 /**
- * @OA\Definition()
- */
+ * @author  Alfredo Melendres <alfredo.melendres@gmail.com>
+ *
+ * @OA\Schema(
+ *     title="Devotional Topic",
+ *     description="Devotional Topic Model",
+ *     required={"id", "title"},
+ *     @OA\Xml(
+ *         name="topic"
+ *     )
+ * )
+ **/
 class TopicDefinition
 {
     /**
+     * @OA\Property(
+     *     format="uuid",
+     * )
      * @var string
      */
     public $id;
+
     /**
+     * @OA\Property()
      * @var string
      */
     public $title;

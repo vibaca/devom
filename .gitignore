@@ -1,4 +1,11 @@
 .idea
+.~
+.DS_Store
+build/
+src/Controller/
+src/Entity/
+src/Repository/
+
 
 ###> symfony/framework-bundle ###
 /.env.local

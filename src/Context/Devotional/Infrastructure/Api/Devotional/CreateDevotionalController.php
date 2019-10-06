@@ -18,8 +18,6 @@ use Symfony\Component\Routing\Annotation\Route;
  * @Route(
  *     "/devotionals", name="devotional_"
  * )
- *
- * @OA\Info(title="Devotional API", version="1.0.0")
  */
 class CreateDevotionalController extends AbstractController
 {
@@ -31,21 +29,25 @@ class CreateDevotionalController extends AbstractController
      * )
      *
      * @OA\Post(
-     *     path="/",
+     *     path="/devotionals",
+     *     tags={"devotional"},
      *     summary="Create Devotional",
-     *     description="Create devotional, if created return it!",
-     *     @OA\RequestBody(
-     *         description="Client side devotional object",
-     *         required=true,
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *         @OA\Schema(ref="#/components/schemas/DevotionalDefinition")
-     *         )
-     *     ),
+     *     description="Create devotional",
+     *     operationId="addDevotional",
      *     @OA\Response(
-     *         response=200,
-     *         description="Success"
-     *     )
+     *          response=200,
+     *          description="Success"
+     *     ),
+     *     @OA\RequestBody(
+     *          request="Devotional",
+     *          description="Devotional object",
+     *          required=true,
+     *          @OA\MediaType(
+     *              mediaType="application/xml",
+     *              @OA\Schema(ref="#/components/schemas/DevotionalDefinition")
+     *          ),
+     *          @OA\JsonContent(ref="#/components/schemas/DevotionalDefinition")
+     *      )
      * )
      */
     public function create(Request $request, MessageBusInterface $commandBus)
@@ -60,22 +62,21 @@ class CreateDevotionalController extends AbstractController
             $body->passage
                 ? new PassageDefinition(
                 new PassageReferenceDefinition(
-                    $body->passage->bookName,
-                    $body->passage->chapterNumber,
-                    $body->passage->verseReference,
-                    $body->passage->versionId
+                    $body->passage->reference->bookName,
+                    $body->passage->reference->chapterNumber,
+                    $body->passage->reference->verseReference,
+                    $body->passage->reference->versionId
                 ),
                 $body->passage->text
             )
                 : null,
             $body->topics
                 ? array_map(function (\stdClass $topic) {
-                return new TopicDefinition($topic->topicId, $topic->title);
+                return new TopicDefinition($topic->id, $topic->title);
             }, $body->topics)
                 : null
         ));
 
-//        return new JsonResponse(null, Response::HTTP_OK);
-        return new Response(null, Response::HTTP_OK);
+        return new JsonResponse(null, Response::HTTP_OK);
     }
 }

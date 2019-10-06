@@ -6,7 +6,7 @@ api:
     resource: '../src/Context/Devotional/Infrastructure/Api/**/*Controller.php'
     type: annotation
 #    host: '%router.request_context.host%'
-    prefix: api/
+    prefix: api/v1/
     options:
         i18n: false
     defaults:

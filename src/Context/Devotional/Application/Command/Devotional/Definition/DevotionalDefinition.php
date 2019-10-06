@@ -6,35 +6,67 @@ use Appto\Devotional\Application\Command\Topic\Definition\TopicDefinition;
 use OpenApi\Annotations as OA;
 
 /**
- * @OA\Definition()
- */
+ * @author  Alfredo Melendres <alfredo.melendres@gmail.com>
+ *
+ * @OA\Schema(
+ *     title="Devotional model",
+ *     description="Devotional model",
+ *     required={"devotionalId", "title", "content", "authorId", "publisherId"},
+ *     @OA\Xml(
+ *         name="devotional"
+ *     )
+ * )
+ **/
 class DevotionalDefinition
 {
     /**
+     * @OA\Property(
+     *     format="uuid",
+     * )
      * @var string
      */
     public $devotionalId;
+
     /**
+     * @OA\Property()
      * @var string
      */
     public $title;
+
     /**
+     * @OA\Property()
      * @var PassageDefinition
      */
     public $passage;
+
     /**
+     * @OA\Property()
      * @var string
      */
     public $content;
     /**
+     * @OA\Property(
+     *     format="uuid",
+     * )
      * @var string
      */
     public $authorId;
+
     /**
+     * @OA\Property(
+     *     format="uuid",
+     * )
      * @var string
      */
     public $publisherId;
+
     /**
+     * @OA\Property(
+     *     @OA\Xml(
+     *         name="topics",
+     *         wrapped=true
+     *     ),
+     * )
      * @var TopicDefinition[]
      */
     public $topics;
