@@ -1,17 +1,41 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "Devotional API",
+        "title": "Appto Devotional",
+        "description": "This is an appto server.  You can find\nout more about Devotionals at\n[http://appto.eu](http://appto.eu)",
+        "termsOfService": "http://appto.eu/terms/",
+        "contact": {
+            "email": "devteam@appto.eu"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        },
         "version": "1.0.0"
     },
+    "servers": [
+        {
+            "url": "{schema}://localhost:8030/api/v1",
+            "description": "Appto Devotional API Mocking",
+            "variables": {
+                "schema": {
+                    "enum": [
+                        "https",
+                        "http"
+                    ],
+                    "default": "http"
+                }
+            }
+        }
+    ],
     "paths": {
-        "/": {
+        "/devotionals": {
             "post": {
                 "tags": [
                     "devotional"
                 ],
                 "summary": "Create Devotional",
-                "description": "Create devotional, if created return it!",
+                "description": "Create devotional",
                 "operationId": "addDevotional",
                 "requestBody": {
                     "request": "Devotional",
@@ -52,41 +76,27 @@
                 ],
                 "properties": {
                     "devotionalId": {
-                        "title": "devotionalId",
-                        "description": "devotionalId",
                         "type": "string",
                         "format": "uuid"
                     },
                     "title": {
-                        "title": "title",
-                        "description": "title",
                         "type": "string"
                     },
                     "passage": {
-                        "title": "Passage",
-                        "description": "Bible Passage",
                         "$ref": "#/components/schemas/PassageDefinition"
                     },
                     "content": {
-                        "title": "content",
-                        "description": "content",
                         "type": "string"
                     },
                     "authorId": {
-                        "title": "authorId",
-                        "description": "authorId",
                         "type": "string",
                         "format": "uuid"
                     },
                     "publisherId": {
-                        "title": "authorId",
-                        "description": "authorId",
                         "type": "string",
                         "format": "uuid"
                     },
                     "topics": {
-                        "title": "Devotional topics",
-                        "description": "Devotional topics",
                         "type": "array",
                         "items": {
                             "$ref": "#/components/schemas/TopicDefinition"
@@ -99,7 +109,7 @@
                 },
                 "type": "object",
                 "xml": {
-                    "name": "Devotional"
+                    "name": "devotional"
                 }
             },
             "PassageDefinition": {
@@ -111,19 +121,15 @@
                 ],
                 "properties": {
                     "reference": {
-                        "title": "Passage Reference",
-                        "description": "Passage Reference",
                         "$ref": "#/components/schemas/PassageReferenceDefinition"
                     },
                     "text": {
-                        "title": "Passage text",
-                        "description": "Passage text",
                         "type": "string"
                     }
                 },
                 "type": "object",
                 "xml": {
-                    "name": "Devotional"
+                    "name": "passage"
                 }
             },
             "PassageReferenceDefinition": {
@@ -135,8 +141,29 @@
                     "verseReference",
                     "versionId"
                 ],
+                "properties": {
+                    "bookName": {
+                        "type": "string"
+                    },
+                    "chapterNumber": {
+                        "type": "integer"
+                    },
+                    "verseReference": {
+                        "type": "string"
+                    },
+                    "versionId": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
                 "xml": {
-                    "name": "Devotional"
+                    "name": "passageReference"
+                },
+                "example": {
+                    "bookName": "Mateo",
+                    "chapterNumber": 6,
+                    "verseReference": "36",
+                    "versionId": "RV1960"
                 }
             },
             "TopicDefinition": {
@@ -148,22 +175,44 @@
                 ],
                 "properties": {
                     "id": {
-                        "title": "topicId",
-                        "description": "topicId",
                         "type": "string",
                         "format": "uuid"
                     },
                     "title": {
-                        "title": "title",
-                        "description": "title",
                         "type": "string"
                     }
                 },
                 "type": "object",
                 "xml": {
-                    "name": "Topic"
+                    "name": "topic"
                 }
             }
         }
+    },
+    "tags": [
+        {
+            "name": "devotional",
+            "description": "Everything about Devotionals",
+            "externalDocs": {
+                "description": "Find out more",
+                "url": "http://appto.eu/devotionals"
+            }
+        },
+        {
+            "name": "topic",
+            "description": "Access to Devotional topics"
+        },
+        {
+            "name": "author",
+            "description": "Operations about devotional authors",
+            "externalDocs": {
+                "description": "Find out more about author",
+                "url": "http://appto.eu/authors"
+            }
+        }
+    ],
+    "externalDocs": {
+        "description": "Find out more about Devotionals",
+        "url": "http://appto.eu"
     }
 }

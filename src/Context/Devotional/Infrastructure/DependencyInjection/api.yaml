@@ -3,5 +3,5 @@ services:
         autowire: true
 
     Appto\Devotional\Infrastructure\Api\:
-        resource: '%kernel.project_dir%/src/Context/Devotional/Infrastructure/Api/'
+        resource: '%kernel.project_dir%/src/Context/Devotional/Infrastructure/Api/**/*Controller.php'
         tags: [ controller.service_arguments ]

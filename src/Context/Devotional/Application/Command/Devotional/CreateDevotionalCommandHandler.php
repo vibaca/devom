@@ -17,7 +17,6 @@ use Appto\Devotional\Domain\Passage\PassageText;
 use Appto\Devotional\Domain\Passage\RangeOfVerseNumbers;
 use Appto\Devotional\Domain\Passage\VerseNumberCollection;
 use Appto\Devotional\Domain\Passage\VerseNumberReference;
-use Appto\Devotional\Domain\Passage\VerseReference;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
 use Appto\Shared\Application\Command\AbstractCommandHandler;

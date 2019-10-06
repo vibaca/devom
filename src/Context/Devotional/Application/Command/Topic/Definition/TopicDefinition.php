@@ -12,7 +12,7 @@ use OpenApi\Annotations as OA;
  *     description="Devotional Topic Model",
  *     required={"id", "title"},
  *     @OA\Xml(
- *         name="Topic"
+ *         name="topic"
  *     )
  * )
  **/
@@ -21,18 +21,13 @@ class TopicDefinition
     /**
      * @OA\Property(
      *     format="uuid",
-     *     description="topicId",
-     *     title="topicId",
      * )
      * @var string
      */
     public $id;
 
     /**
-     * @OA\Property(
-     *     title="title",
-     *     description="title",
-     * )
+     * @OA\Property()
      * @var string
      */
     public $title;

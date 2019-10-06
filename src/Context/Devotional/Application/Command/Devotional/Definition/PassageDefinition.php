@@ -12,27 +12,19 @@ use OpenApi\Annotations as OA;
  *     title="Devotional passage",
  *     required={"text", "reference"},
  *     @OA\Xml(
- *         name="Devotional"
+ *         name="passage"
  *     )
  * )
  **/
 class PassageDefinition
 {
     /**
-     * @OA\Property(
-     *     title="Passage Reference",
-     *     description="Passage Reference",
-     * )
-     *
+     * @OA\Property()
      * @var PassageReferenceDefinition
      */
     public $reference;
     /**
-     * @OA\Property(
-     *     title="Passage text",
-     *     description="Passage text"
-     * )
-     *
+     * @OA\Property()
      * @var string
      */
     public $text;

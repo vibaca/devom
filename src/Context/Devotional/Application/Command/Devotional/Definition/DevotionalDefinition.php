@@ -13,7 +13,7 @@ use OpenApi\Annotations as OA;
  *     description="Devotional model",
  *     required={"devotionalId", "title", "content", "authorId", "publisherId"},
  *     @OA\Xml(
- *         name="Devotional"
+ *         name="devotional"
  *     )
  * )
  **/
@@ -22,45 +22,31 @@ class DevotionalDefinition
     /**
      * @OA\Property(
      *     format="uuid",
-     *     description="devotionalId",
-     *     title="devotionalId",
      * )
      * @var string
      */
     public $devotionalId;
 
     /**
-     * @OA\Property(
-     *     title="title",
-     *     description="title",
-     * )
+     * @OA\Property()
      * @var string
      */
     public $title;
 
     /**
-     * @OA\Property(
-     *     title="Passage",
-     *     description="Bible Passage",
-     * )
-     *
+     * @OA\Property()
      * @var PassageDefinition
      */
     public $passage;
 
     /**
-     * @OA\Property(
-     *     title="content",
-     *     description="content",
-     * )
+     * @OA\Property()
      * @var string
      */
     public $content;
     /**
      * @OA\Property(
      *     format="uuid",
-     *     title="authorId",
-     *     description="authorId",
      * )
      * @var string
      */
@@ -69,8 +55,6 @@ class DevotionalDefinition
     /**
      * @OA\Property(
      *     format="uuid",
-     *     title="authorId",
-     *     description="authorId",
      * )
      * @var string
      */
@@ -78,14 +62,11 @@ class DevotionalDefinition
 
     /**
      * @OA\Property(
-     *     title="Devotional topics",
-     *     description="Devotional topics",
      *     @OA\Xml(
      *         name="topics",
      *         wrapped=true
      *     ),
      * )
-     *
      * @var TopicDefinition[]
      */
     public $topics;
