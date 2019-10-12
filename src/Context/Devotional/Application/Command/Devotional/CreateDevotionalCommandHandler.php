@@ -19,10 +19,9 @@ use Appto\Devotional\Domain\Passage\VerseNumberCollection;
 use Appto\Devotional\Domain\Passage\VerseNumberReference;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
-use Appto\Shared\Application\Command\AbstractCommandHandler;
-use Appto\Shared\Application\Command\Command;
+use Appto\Shared\Application\Command\CommandHandler;
 
-class CreateDevotionalCommandHandler extends AbstractCommandHandler
+class CreateDevotionalCommandHandler implements CommandHandler
 {
     private $devotionalRepository;
 
@@ -31,10 +30,7 @@ class CreateDevotionalCommandHandler extends AbstractCommandHandler
         $this->devotionalRepository = $devotionalRepository;
     }
 
-    /**
-     * @param CreateDevotionalCommand $command
-     */
-    public function handle(Command $command) : void
+    public function __invoke(CreateDevotionalCommand $command) : void
     {
         $this->devotionalRepository->save(
             new Devotional(

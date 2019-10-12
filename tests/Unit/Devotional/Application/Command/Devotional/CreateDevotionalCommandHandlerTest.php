@@ -35,7 +35,7 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
         parent::setUp();
     }
 
-    public function testCreateDevotionalSuccess() : void
+    public function testShouldCreateDevotionalWithoutPassage() : void
     {
         $devotional = DevotionalMother::random();
 
@@ -51,10 +51,10 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
 
         $this->repository->itShouldSave($devotional);
 
-        $this->handle($command);
+        ($this->handler)($command);
     }
 
-    public function testCreateDevotionalSuccessWithPassage() : void
+    public function testShouldCreateDevotionalWithAllData() : void
     {
         $devotional = DevotionalMother::randomWithPassage();
 
@@ -78,7 +78,7 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
 
         $this->repository->itShouldSave($devotional);
 
-        $this->handle($command);
+        ($this->handler)($command);
     }
 
     private function topicDefinitions(Collection $topics) : array

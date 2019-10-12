@@ -14,7 +14,6 @@ class DevotionalRepositoryMock extends Mock
 
     public function __construct(MockBuilder $mockBuilder)
     {
-//        parent::__construct($mockBuilder);
         $this->repository = $mockBuilder->getMock();
     }
 

@@ -42,17 +42,17 @@ class CreateDevotionalController extends AbstractController
      *          request="Devotional",
      *          description="Devotional object",
      *          required=true,
+     *          @OA\JsonContent(ref="#/components/schemas/DevotionalDefinition"),
      *          @OA\MediaType(
      *              mediaType="application/xml",
      *              @OA\Schema(ref="#/components/schemas/DevotionalDefinition")
-     *          ),
-     *          @OA\JsonContent(ref="#/components/schemas/DevotionalDefinition")
+     *          )
      *      )
      * )
      */
     public function create(Request $request, MessageBusInterface $commandBus)
     {
-        $body = json_decode($request->getContent());
+        $body = json_decode((string)$request->getContent());
         $commandBus->dispatch(new CreateDevotionalCommand(
             $body->devotionalId,
             $body->title,

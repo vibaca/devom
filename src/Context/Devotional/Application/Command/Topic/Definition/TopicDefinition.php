@@ -19,9 +19,7 @@ use OpenApi\Annotations as OA;
 class TopicDefinition
 {
     /**
-     * @OA\Property(
-     *     format="uuid",
-     * )
+     * @OA\Property(format="uuid")
      * @var string
      */
     public $id;

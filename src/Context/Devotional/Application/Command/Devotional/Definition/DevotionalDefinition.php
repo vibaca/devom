@@ -20,9 +20,7 @@ use OpenApi\Annotations as OA;
 class DevotionalDefinition
 {
     /**
-     * @OA\Property(
-     *     format="uuid",
-     * )
+     * @OA\Property(format="uuid")
      * @var string
      */
     public $devotionalId;
