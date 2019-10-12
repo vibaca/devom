@@ -16,8 +16,8 @@ class DoctrineCategoryEntityRepository extends ServiceEntityRepository
         parent::__construct($registry, Category::class);
     }
 
-    public function save(Category $devotional): void
+    public function save(Category $category): void
     {
-        $this->registry->getManager()->persist($devotional);
+        $this->registry->getManager()->persist($category);
     }
 }

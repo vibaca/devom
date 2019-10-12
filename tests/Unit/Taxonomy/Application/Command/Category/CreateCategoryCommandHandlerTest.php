@@ -39,7 +39,7 @@ class CreateCategoryCommandHandlerTest extends HandlerUnitTest
 
         $this->repository->itShouldSave($category);
 
-        $this->handle($command);
+        ($this->handler)($command);
     }
 
     public function testShouldCreateCategoryWithoutDescription() : void
@@ -60,7 +60,7 @@ class CreateCategoryCommandHandlerTest extends HandlerUnitTest
 
         $this->repository->itShouldSave($category);
 
-        $this->handle($command);
+        ($this->handler)($command);
         $this->assertEquals(null, $category->description());
     }
 
@@ -78,7 +78,7 @@ class CreateCategoryCommandHandlerTest extends HandlerUnitTest
 
         $this->repository->itShouldSave($category);
 
-        $this->handle($command);
+        ($this->handler)($command);
         $this->assertEquals(null, $category->description());
         $this->assertEquals(0, $category->position()->value());
     }

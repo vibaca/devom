@@ -60,6 +60,52 @@
                     }
                 }
             }
+        },
+        "/categories": {
+            "post": {
+                "tags": [
+                    "category"
+                ],
+                "summary": "Create Category",
+                "description": "Create Category",
+                "operationId": "addCategory",
+                "requestBody": {
+                    "request": "Category",
+                    "description": "Category object",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "id",
+                                    "title"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    },
+                                    "position": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -209,6 +255,18 @@
                 "description": "Find out more about author",
                 "url": "http://appto.eu/authors"
             }
+        },
+        {
+            "name": "Taxonomy",
+            "description": "Everything about Taxonomy",
+            "externalDocs": {
+                "description": "Find out more",
+                "url": "http://appto.eu/taxonomy"
+            }
+        },
+        {
+            "name": "Category",
+            "description": "Access to Category"
         }
     ],
     "externalDocs": {
