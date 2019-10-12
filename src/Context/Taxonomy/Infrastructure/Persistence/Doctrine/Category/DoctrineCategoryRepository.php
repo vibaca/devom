@@ -1,0 +1,28 @@
+<?php
+
+namespace Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category;
+
+use Appto\Taxonomy\Domain\Category\Category;
+use Appto\Taxonomy\Domain\Category\CategoryRepository;
+use Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity\DoctrineCategoryEntityRepository;
+use Doctrine\Common\Collections\Collection;
+
+class DoctrineCategoryRepository implements CategoryRepository
+{
+    private $entityRepository;
+
+    public function __construct(DoctrineCategoryEntityRepository $entityRepository)
+    {
+        $this->entityRepository = $entityRepository;
+    }
+
+    public function find(string $categoryId) : ?Category
+    {
+        return $this->find($categoryId);
+    }
+
+    public function save(Category $category) : void
+    {
+        $this->entityRepository->save($category);
+    }
+}

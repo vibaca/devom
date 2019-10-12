@@ -1,0 +1,13 @@
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    command_handlers:
+        namespace: Appto\Taxonomy\Application\Command\
+        resource: '%kernel.project_dir%/src/Context/Taxonomy/Application/Command/**/*CommandHandler.php'
+        autoconfigure: true
+#        public: true
+        tags:
+            - { name: messenger.message_handler, bus: command.bus }

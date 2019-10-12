@@ -1,0 +1,7 @@
+services:
+    _defaults:
+        autowire: true
+
+    Appto\Taxonomy\Infrastructure\Api\:
+        resource: '%kernel.project_dir%/src/Context/Taxonomy/Infrastructure/Api/**/*Controller.php'
+        tags: [ controller.service_arguments ]
