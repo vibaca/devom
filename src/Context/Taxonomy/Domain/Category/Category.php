@@ -21,7 +21,6 @@ class Category
         $this->title         = $title;
         $this->description   = $description;
         $this->position      = $position ?? new NaturalNumber(0);
-        $this->parent        = null;
         $this->subCategories = new ArrayCollection();
     }
 
@@ -32,8 +31,8 @@ class Category
         $subcategory         = new Category(
             $id,
             $title,
-            new NaturalNumber($this->subCategories->count()),
-            $description
+            $description,
+            new NaturalNumber($this->subCategories->count())
         );
         $subcategory->parent = $this;
         $this->subCategories->set($id, $subcategory);

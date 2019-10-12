@@ -54,7 +54,7 @@ class CreateCategoryController extends AbstractController
      */
     public function create(Request $request, MessageBusInterface $commandBus)
     {
-        $body = json_decode($request->getContent());
+        $body = json_decode((string)$request->getContent());
         $commandBus->dispatch(new CreateCategoryCommand(
             $body->id,
             $body->title,
