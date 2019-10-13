@@ -3,10 +3,9 @@
 namespace Appto\Devotional\Application\Command\Devotional;
 
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
-use Appto\Shared\Application\Command\AbstractCommandHandler;
-use Appto\Shared\Application\Command\Command;
+use Appto\Shared\Application\Command\CommandHandler;
 
-class PublishDevotionalCommandHandler extends AbstractCommandHandler
+class PublishDevotionalCommandHandler implements CommandHandler
 {
     private $devotionalRepository;
 
@@ -15,10 +14,7 @@ class PublishDevotionalCommandHandler extends AbstractCommandHandler
         $this->devotionalRepository = $devotionalRepository;
     }
 
-    /**
-     * @param PublishDevotionalCommand $command
-     */
-    public function handle(Command $command) : void
+    public function __invoke(PublishDevotionalCommand $command) : void
     {
 //        $devotional = $this->devotionalRepository->get($command->devotionalId());
 //        $devotional->publish();

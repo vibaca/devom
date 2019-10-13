@@ -4,14 +4,14 @@ namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devoti
 
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
-use Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Entity\DevotionalDoctrineEntityRepository;
+use Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Entity\DoctrineDevotionalEntityRepository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-class DevotionalDoctrineRepository implements DevotionalRepository
+class DoctrineDevotionalRepository implements DevotionalRepository
 {
     private $repository;
 
-    public function __construct(DevotionalDoctrineEntityRepository $doctrineRepository)
+    public function __construct(DoctrineDevotionalEntityRepository $doctrineRepository)
     {
         $this->repository = $doctrineRepository;
     }

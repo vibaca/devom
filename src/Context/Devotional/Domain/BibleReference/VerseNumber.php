@@ -3,9 +3,9 @@
 namespace Appto\Devotional\Domain\BibleReference;
 
 use Appto\Devotional\Domain\BibleReference\Exception\InvalidVerseNumberException;
-use Appto\Shared\Domain\Number\NaturalNumber;
+use Appto\Shared\Domain\IntegerValueObject;
 
-class VerseNumber extends NaturalNumber
+class VerseNumber extends IntegerValueObject
 {
     protected function guard(int $value) : void
     {

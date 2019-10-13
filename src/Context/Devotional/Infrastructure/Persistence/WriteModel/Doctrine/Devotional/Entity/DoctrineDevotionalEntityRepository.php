@@ -6,7 +6,7 @@ use Appto\Devotional\Domain\Devotional\Devotional;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
 
-class DevotionalDoctrineEntityRepository extends ServiceEntityRepository
+class DoctrineDevotionalEntityRepository extends ServiceEntityRepository
 {
     private $registry;
 
