@@ -1,4 +1,7 @@
 FROM php:7.3.6-fpm-alpine
+
+ARG ssh_prv_key
+
 WORKDIR /app
 
 RUN apk --update upgrade \
@@ -19,3 +22,11 @@ RUN apk --update upgrade \
         opcache
 
 COPY etc/infrastructure/php/ /usr/local/etc/php/
+
+RUN mkdir -p /root/.ssh && \
+    chmod 0700 /root/.ssh
+
+RUN echo "$ssh_prv_key" > /root/.ssh/id_rsa && \
+    chmod 600 /root/.ssh/id_rsa
+
+RUN echo "Host bitbucket.org\n\tStrictHostKeyChecking no\n" >> /root/.ssh/config
