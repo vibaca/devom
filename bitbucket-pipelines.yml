@@ -20,7 +20,7 @@ pipelines:
            - base64 ~/.ssh/id_rsa
 
           # build the Docker image (this will use the Dockerfile in the root of the repo)
-           - docker build -t devom --build-arg ssh_prv_key="$(cat ~/.ssh/id_rsa)"  .
+           - docker build -t devom --build-arg SSH_PRIVATE_KEY="$(cat ~/.ssh/id_rsa)"  .
            - docker exec $(docker ps --latest --quiet) composer install --no-scripts --no-interaction
            - docker exec $(docker ps --latest --quiet) composer test
   branches:
