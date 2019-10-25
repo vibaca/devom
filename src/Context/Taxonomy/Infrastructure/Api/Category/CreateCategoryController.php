@@ -27,7 +27,7 @@ class CreateCategoryController extends AbstractController
      *
      * @OA\Post(
      *     path="/categories",
-     *     tags={"category"},
+     *     tags={"Category"},
      *     summary="Create Category",
      *     description="Create Category",
      *     operationId="addCategory",
@@ -39,17 +39,18 @@ class CreateCategoryController extends AbstractController
      *          request="Category",
      *          description="Category object",
      *          required=true,
-     *          @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 @OA\Property(property="id", type="string", format="uuid"),
-     *                 @OA\Property(property="title", type="string"),
-     *                 @OA\Property(property="description", type="string"),
-     *                 @OA\Property(property="position", type="integer"),
-     *                 required={"id", "title"}
-     *             )
-     *          )
+     *          @OA\JsonContent(ref="#/components/schemas/Category")
      *      )
+     * )
+     *  @OA\Schema(
+     *   schema="Category",
+     *   title="Category model",
+     *   type="object",
+     *   @OA\Property(property="id", type="string", format="uuid"),
+     *   @OA\Property(property="title", type="string"),
+     *   @OA\Property(property="description", type="string"),
+     *   @OA\Property(property="position", type="integer"),
+     *   required={"id", "title"}
      * )
      */
     public function create(Request $request, MessageBusInterface $commandBus)

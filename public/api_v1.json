@@ -64,7 +64,7 @@
         "/categories": {
             "post": {
                 "tags": [
-                    "category"
+                    "Category"
                 ],
                 "summary": "Create Category",
                 "description": "Create Category",
@@ -76,26 +76,7 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "required": [
-                                    "id",
-                                    "title"
-                                ],
-                                "properties": {
-                                    "id": {
-                                        "type": "string",
-                                        "format": "uuid"
-                                    },
-                                    "title": {
-                                        "type": "string"
-                                    },
-                                    "description": {
-                                        "type": "string"
-                                    },
-                                    "position": {
-                                        "type": "integer"
-                                    }
-                                },
-                                "type": "object"
+                                "$ref": "#/components/schemas/Category"
                             }
                         }
                     }
@@ -232,6 +213,29 @@
                 "xml": {
                     "name": "topic"
                 }
+            },
+            "Category": {
+                "title": "Category model",
+                "required": [
+                    "id",
+                    "title"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "position": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
             }
         }
     },
