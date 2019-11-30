@@ -19,14 +19,15 @@ RUN apk --update upgrade \
     && docker-php-ext-enable \
         amqp \
         apcu \
-        opcache\
-    mkdir /root/.ssh/ \
-    && echo "${SSH_PRIVATE_KEY}" > /root/.ssh/id_rsa \
-    && eval $(ssh-agent -s) \
-    && chmod 600 /root/.ssh/id_rsa \
-    && ssh-add ~/.ssh/id_rsa \
-    && touch /root/.ssh/known_hosts \
-    && ssh-keyscan bitbucket.org > /root/.ssh/known_hosts
+        opcache
+        
+#    mkdir /root/.ssh/ \
+#    && echo "${SSH_PRIVATE_KEY}" > /root/.ssh/id_rsa \
+#    && eval $(ssh-agent -s) \
+#    && chmod 600 /root/.ssh/id_rsa \
+#    && ssh-add ~/.ssh/id_rsa \
+#    && touch /root/.ssh/known_hosts \
+#    && ssh-keyscan bitbucket.org > /root/.ssh/known_hosts
 
 COPY etc/infrastructure/php/ /usr/local/etc/php/
 #

@@ -16,10 +16,13 @@ composer-update: CMD=update
 # Usage example (add a new dependency): `make composer CMD="require --dev symfony/var-dumper ^4.2"`
 composer composer-install composer-update:
 	@docker run --rm --interactive --tty --volume $(current-dir):/app --user $(id -u):$(id -g) \
-		gsingh1/prestissimo $(CMD) \
+		clevyr/prestissimo $(CMD)  \
 			--ignore-platform-reqs \
 			--no-ansi \
 			--no-interaction
+			
+#composer global require hirak/prestissimo \
+#gsingh1/prestissimo $(CMD) \
 
 # 🕵️ Clear cache
 # OpCache: Restarts the unique process running in the PHP FPM container
@@ -43,7 +46,7 @@ run-tests:
 # 🐳 Docker Compose
 
 start:
-	@docker-compose up -d
+	@docker-compose -f ./docker/docker-compose.yaml up -d --no-recreate
 
 stop: CMD=stop
 
@@ -55,12 +58,12 @@ doco stop destroy:
 	@docker-compose $(CMD)
 
 rebuild:
-	docker-compose build --pull --force-rm --no-cache
+	docker-compose -f docker/docker-compose.yaml build --pull --force-rm --no-cache
 	make deps
 	make start
 
 build-update:
-	docker-compose build --no-cache
+	docker-compose -f docker/docker-compose.yaml build --no-cache
 	make deps
 	make start
 
