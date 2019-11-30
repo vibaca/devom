@@ -1,25 +1,23 @@
-FROM php:7.2-apache-stretch
+FROM php:7.3.12-fpm-stretch
 
 ARG SSH_PRIVATE_KEY
 
 WORKDIR /app
 
-RUN apt-get update
-RUN apt-get install -y git zip unzip zlib1g-dev libpng-dev libxml2-dev openssh-client
-RUN docker-php-ext-install pdo pdo_pgsql zip gd \
-    && pecl install amqp-1.9.4 \
-    && pecl install apcu-5.1.17 \
-    && docker-php-ext-install -j$(nproc) \
-        bcmath \
-        opcache \
+RUN apt-get clean && apt-get update && apt-get install -y --no-install-recommends \
+	git	\
+	unzip	\
+	libxml2-dev	\
+	openssh-client	\
+	libpq-dev
+	
+RUN docker-php-ext-install -j$(nproc) \
         intl \
         pgsql \
-        pdo_pgsql \
-    && docker-php-ext-enable \
-        amqp \
-        apcu \
-        opcache
+        pdo_pgsql
 
+
+#RUN mkdir /root/.ssh/
 RUN mkdir /root/.ssh/ \
     && echo "${SSH_PRIVATE_KEY}" > /root/.ssh/id_rsa \
     && eval $(ssh-agent -s) \
@@ -29,11 +27,7 @@ RUN mkdir /root/.ssh/ \
     && ssh-keyscan bitbucket.org > /root/.ssh/known_hosts
 
 COPY . ./
-#COPY webserver/. /etc/apache2/sites-enabled/
 RUN echo "Host bitbucket.org\n\tStrictHostKeyChecking no\n" >> /root/.ssh/config
-
-RUN a2enmod rewrite
-RUN a2enmod headers
 
 RUN mkdir -p /app/var/cache
 RUN mkdir -p /app/var/logs
@@ -41,12 +35,19 @@ RUN chown -R www-data /app/var/
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 ENV COMPOSER_ALLOW_SUPERUSER 1
-RUN composer global require "hirak/prestissimo:^0.3" --prefer-dist --no-progress --no-suggest --classmap-authoritative
+RUN composer global require "hirak/prestissimo" --prefer-dist --no-progress --no-suggest --classmap-authoritative \
+	&& rm -rf /root/.composer/cache/* 
 
 ARG SYMFONY_SKIP_REGISTRATION=1
 RUN composer install --optimize-autoloader --no-progress && composer clear-cache
-EXPOSE 9000
 
-COPY etc/infrastructure/php/ /usr/local/etc/php/
+RUN DEBIAN_FRONTEND=noninteractive apt-get remove --purge -y \
+    autoconf \
+    g++ && \
+    apt-get autoclean -y && \
+    apt-get --purge autoremove -y && \
+    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+   
+#EXPOSE 9000
 
-CMD ["apache2-foreground"]
+#COPY etc/infrastructure/php/ /usr/local/etc/php/
