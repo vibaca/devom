@@ -5,7 +5,6 @@ namespace Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category;
 use Appto\Taxonomy\Domain\Category\Category;
 use Appto\Taxonomy\Domain\Category\CategoryRepository;
 use Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity\DoctrineCategoryEntityRepository;
-use Doctrine\Common\Collections\Collection;
 
 class DoctrineCategoryRepository implements CategoryRepository
 {

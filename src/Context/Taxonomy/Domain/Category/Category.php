@@ -2,7 +2,6 @@
 
 namespace Appto\Taxonomy\Domain\Category;
 
-use Appto\Shared\Domain\Entry\Title;
 use Appto\Shared\Domain\Number\NaturalNumber;
 use Doctrine\Common\Collections\ArrayCollection;
 

@@ -4,10 +4,6 @@ namespace Appto\Tests\Unit\Devotional\Application\Command\Devotional;
 
 use Appto\Devotional\Application\Command\Devotional\CreateDevotionalCommand;
 use Appto\Devotional\Application\Command\Devotional\CreateDevotionalCommandHandler;
-use Appto\Bible\Domain\Bible\BookName;
-use Appto\Bible\Domain\Bible\ChapterNumber;
-use Appto\Bible\Domain\Bible\VerseNumber;
-use Appto\Bible\Domain\Bible\VersionId;
 use Appto\Devotional\Application\Command\Devotional\Definition\PassageDefinition;
 use Appto\Devotional\Application\Command\Devotional\Definition\PassageReferenceDefinition;
 use Appto\Devotional\Application\Command\Topic\Definition\TopicDefinition;

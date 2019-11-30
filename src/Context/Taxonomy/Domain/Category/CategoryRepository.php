@@ -2,8 +2,6 @@
 
 namespace Appto\Taxonomy\Domain\Category;
 
-use Doctrine\Common\Collections\Collection;
-
 interface CategoryRepository
 {
     public function save(Category $category): void;
