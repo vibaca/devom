@@ -10,3 +10,5 @@ parameters:
         - '#Call to an undefined method .*::shouldNotReceive#'
         - '#Parameter .*MockInterface given.#'
         - '#.*was not matched in reported errors.#'
+    excludes_analyse:
+        - src/Migrations
