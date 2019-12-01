@@ -29,20 +29,18 @@ pipelines:
            - docker exec devom-php-ci composer phpunit
     
   branches:
-    test:
-      - step:
-          name: Test Deployment
-#          script:
-#            - yes | ./alfred_majordomo -a $ALFRED_APP_STAGING -c $BITBUCKET_COMMIT
     staging:
       - step:
-          name: Staging Deployment
-#          script:
-#            - yes | ./alfred_majordomo -a $ALFRED_APP_PREPRODUCTION -c $BITBUCKET_COMMIT
+          name: Test Deployment
+          script:
+             - echo "You made a commit to staging"
+#            - yes | ./alfred_majordomo -a $ALFRED_APP_STAGING -c $BITBUCKET_COMMIT
+    
     master:
       - step:
           name: Production Deployment
-#          script:
+          script:
+             - echo "You made a commit to PRODUCTION"
 #            - yes | ./alfred_majordomo -a $ALFRED_APP_PRODUCTION -c $BITBUCKET_COMMIT
     #feature/*:
     #  - step:
