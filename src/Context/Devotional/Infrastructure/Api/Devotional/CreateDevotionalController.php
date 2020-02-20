@@ -72,7 +72,7 @@ class CreateDevotionalController extends AbstractController
                 : null,
             $body->topics
                 ? array_map(function (\stdClass $topic) {
-                return new TopicDefinition($topic->id, $topic->title);
+                return new TopicDefinition($topic->topicId, $topic->title);
             }, $body->topics)
                 : null
         ));
