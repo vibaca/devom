@@ -48,6 +48,10 @@ run-tests:
 start:
 	@docker-compose -f ./docker/docker-compose.yaml up -d --no-recreate
 
+start-ci:
+    docker-compose build --build-arg SSH_PRIVATE_KEY="$(cat ~/.ssh/amelendres)"
+    docker-composer up
+
 stop: CMD=stop
 
 destroy: CMD=down
