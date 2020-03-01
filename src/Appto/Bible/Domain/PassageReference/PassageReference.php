@@ -1,6 +1,6 @@
 <?php
 
-namespace Appto\Devotional\Domain\Passage;
+namespace Appto\Devotional\Domain\BibleReference;
 
 
 use Appto\Devotional\Domain\Bible\BookName;

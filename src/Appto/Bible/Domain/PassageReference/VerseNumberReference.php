@@ -1,6 +1,6 @@
 <?php
 
-namespace Appto\Devotional\Domain\Passage;
+namespace Appto\Bible\Domain\BibleReference;
 
 use Appto\Devotional\Domain\BibleReference\VerseNumber;
 use Appto\Devotional\Domain\Passage\Exception\InvalidVerseNumberReferenceAsStringException;
