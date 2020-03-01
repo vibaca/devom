@@ -17,13 +17,3 @@ services:
         autoconfigure: false
         tags:
             - { name: messenger.message_handler, bus: query.bus }
-
-    #Devotional
-    Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Entity\DoctrineDevotionalEntityRepository: ~
-
-    Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\DoctrineDevotionalRepository : ~
-    Appto\Devotional\Domain\Devotional\DevotionalRepository: '@Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\DoctrineDevotionalRepository'
-
-    Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional\DoctrineDevotionalViewRepository : ~
-    Appto\Devotional\View\Devotional\DevotionalViewRepository: '@Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional\DoctrineDevotionalViewRepository'
-

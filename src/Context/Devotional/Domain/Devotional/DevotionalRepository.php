@@ -7,4 +7,5 @@ interface DevotionalRepository
     public function find(string $devotionalId): ?Devotional;
     public function get(string $devotionalId): Devotional;
     public function save(Devotional $devotional): void;
+
 }

@@ -2,9 +2,9 @@
 
 namespace Appto\Devotional\Domain\Devotional;
 
-use Appto\Shared\Domain\Number\NaturalNumber;
+use Appto\Shared\Domain\IntegerValueObject;
 
-class DevotionalStatus extends NaturalNumber
+class DevotionalStatus extends IntegerValueObject
 {
     private const CREATED = 100;
     private const PENDING_REVIEW = 110;
@@ -35,5 +35,10 @@ class DevotionalStatus extends NaturalNumber
     public static function approved(): self
     {
         return new DevotionalStatus(self::APPROVED);
+    }
+
+    protected function guard(int $value) : void
+    {
+        // WIP: Implement guard() method.
     }
 }

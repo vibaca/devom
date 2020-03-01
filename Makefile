@@ -1,4 +1,8 @@
-.PHONY: all build deps composer-install composer-update composer reload test run-tests start stop destroy doco rebuild
+.PHONY: help
+
+help:
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+
 
 current-dir := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
@@ -47,6 +51,10 @@ run-tests:
 
 start:
 	@docker-compose -f ./docker/docker-compose.yaml up -d --no-recreate
+
+start-ci:
+	docker-compose build --build-arg SSH_PRIVATE_KEY="$(cat ~/.ssh/amelendres)"
+	docker-composer up
 
 stop: CMD=stop
 
