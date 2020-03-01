@@ -82,6 +82,7 @@ class Devotional
         return $this->status->isPublished();
     }
 
+
     public function id() : DevotionalId
     {
         return $this->id;
@@ -113,10 +114,15 @@ class Devotional
     }
 
     /**
-     * @return null|Collection
+     * @return Collection|Topic[]
      */
     public function topics() : ?Collection
     {
         return $this->topics;
+    }
+
+    public function status() : DevotionalStatus
+    {
+        return $this->status;
     }
 }

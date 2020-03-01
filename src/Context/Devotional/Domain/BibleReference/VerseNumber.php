@@ -13,4 +13,9 @@ class VerseNumber extends IntegerValueObject
             throw new InvalidVerseNumberException($value);
         }
     }
+
+    //Check if "null" was hydrated by Doctrine
+    public function __isset($property){
+        return null != $this->$property;
+    }
 }

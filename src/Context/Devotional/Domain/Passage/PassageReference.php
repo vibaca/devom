@@ -17,9 +17,12 @@ class PassageReference
     private $versionId;
 
     /** Doctrine mapping verseReference */
+    /** @var VerseNumberReference */
     private $verseNumber;
-    private $rangeOfVerseNumbers;
+    //** @var  VerseNumberCollection*/
     private $verseNumbers;
+    /** @var RangeOfVerseNumbers */
+    private $rangeOfVerseNumbers;
 
     public function __construct(
         BookName $bookName,
@@ -51,17 +54,19 @@ class PassageReference
 
     private function getDoctrineVerseReference() : VerseReference
     {
-        if (isset($this->verseNumber)) {
+        $verseNum = $this->verseNumber->verseNumber();
+        if (isset($verseNum->value)) {
             return $this->verseNumber;
-        } elseif (isset($this->rangeOfVerseNumbers)) {
-            return $this->rangeOfVerseNumbers;
         } elseif (isset($this->verseNumbers)) {
             $objects = array_map(function (int $number) {
                 return new VerseNumberReference(new VerseNumber($number));
             },
-                $this->verseNumbers);
+                json_decode($this->verseNumbers));
 
             return new VerseNumberCollection($objects);
+
+        } elseif (isset($this->rangeOfVerseNumbers)) {
+            return $this->rangeOfVerseNumbers;
         }
 
         throw new NotFoundVerseReferenceException();

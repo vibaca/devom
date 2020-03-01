@@ -2,7 +2,7 @@ version: '3.6'
 
 services:
     nginx:
-        container_name: devom-nginx
+        container_name: ci-devom-nginx
         image: nginx:1.15-alpine
         restart: unless-stopped
         expose:
@@ -18,7 +18,7 @@ services:
             - php
 
     php:
-        container_name: devom-php
+        container_name: ci-devom-php
         image: php-fpm
         build:
             context: .
@@ -40,7 +40,7 @@ services:
 #            - rabbitmq
 
     pgsql:
-        container_name: devom-pgsql
+        container_name: ci-devom-pgsql
         image: postgres
         restart: unless-stopped
         ports:

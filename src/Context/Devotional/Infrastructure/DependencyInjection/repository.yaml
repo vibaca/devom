@@ -4,8 +4,28 @@ services:
         autowire: true      # Automatically injects dependencies in your services.
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
 
+    Appto\Devotional\Application\Command\:
+        resource: '%kernel.project_dir%/src/Context/Devotional/Application/Command/**/*CommandHandler.php'
+        autoconfigure: true
+        #        public: true
+        tags:
+            - { name: messenger.message_handler, bus: command.bus }
+
+    Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\:
+        resource: '%kernel.project_dir%/src/Context/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/**/{Entity,*Repository.php}'
+        autoconfigure: true
+
+
+    #Devotional
+    #Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Entity\DoctrineDevotionalEntityRepository: ~
+
+    #Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\DoctrineDevotionalRepository : ~
+    Appto\Devotional\Domain\Devotional\DevotionalRepository: '@Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\DoctrineDevotionalRepository'
+
+
+
     #Category
-    Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity\DoctrineCategoryEntityRepository: ~
-    Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\DoctrineCategoryRepository : ~
+    #Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity\DoctrineCategoryEntityRepository: ~
+    #Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\DoctrineCategoryRepository : ~
     Appto\Taxonomy\Domain\Category\CategoryRepository: '@Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\DoctrineCategoryRepository'
 
