@@ -25,8 +25,8 @@
 	},
 	"scripts": {
 	    "phpunit": "vendor/bin/phpunit --exclude-group='disabled'",
-	    "phpstan": "vendor/bin/phpstan analyse -l 7 -c etc/phpstan/phpstan.neon src --quiet",
-	    "test": ["@phpstan", "@phpunit", "@behat"]
+	    "phpstan": "vendor/bin/phpstan analyse -l 5 -c etc/phpstan/phpstan.neon src --quiet",
+	    "test": ["@phpstan", "@phpunit"]
 	  },
 	"config" : {
 		"preferred-install" : {

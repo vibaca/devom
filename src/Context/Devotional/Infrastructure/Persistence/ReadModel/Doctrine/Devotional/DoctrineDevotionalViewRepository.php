@@ -7,8 +7,6 @@ use Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\E
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Devotional\DevotionalViewAssembler;
 use Appto\Devotional\View\Devotional\DevotionalViewRepository;
-use Appto\Devotional\View\Devotional\PaginatedDevotionalView;
-use Appto\Shared\View\PageLimit;
 
 class DoctrineDevotionalViewRepository implements DevotionalViewRepository
 {
@@ -26,7 +24,7 @@ class DoctrineDevotionalViewRepository implements DevotionalViewRepository
 
     public function get(string $devotionalId) : DevotionalView
     {
-        return $this->devotionalViewAssembler->assemble($this->repository->findOne($devotionalId));
+        return $this->devotionalViewAssembler->assemble($this->repository->find($devotionalId));
     }
 
 
