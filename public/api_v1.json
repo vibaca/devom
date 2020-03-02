@@ -1,0 +1,376 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Appto Devotional",
+        "description": "This is an appto server.  You can find\nout more about Devotionals at\n[http://appto.eu](http://appto.eu)",
+        "termsOfService": "http://appto.eu/terms/",
+        "contact": {
+            "email": "devteam@appto.eu"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "{schema}://localhost:8030/api/v1",
+            "description": "Appto Devotional API Mocking",
+            "variables": {
+                "schema": {
+                    "enum": [
+                        "https",
+                        "http"
+                    ],
+                    "default": "http"
+                }
+            }
+        }
+    ],
+    "paths": {
+        "/devotionals": {
+            "get": {
+                "tags": [
+                    "devotional"
+                ],
+                "summary": "List Devotional",
+                "description": "List devotional",
+                "operationId": "listDevotional",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/DevotionalView"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid status value"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "devotional"
+                ],
+                "summary": "Create Devotional",
+                "description": "Create devotional",
+                "operationId": "addDevotional",
+                "requestBody": {
+                    "request": "Devotional",
+                    "description": "Devotional object",
+                    "required": true,
+                    "content": {
+                        "application/xml": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DevotionalDefinition"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DevotionalDefinition"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/categories": {
+            "post": {
+                "tags": [
+                    "Category"
+                ],
+                "summary": "Create Category",
+                "description": "Create Category",
+                "operationId": "addCategory",
+                "requestBody": {
+                    "request": "Category",
+                    "description": "Category object",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Category"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "DevotionalDefinition": {
+                "title": "Devotional model",
+                "description": "Devotional model",
+                "required": [
+                    "devotionalId",
+                    "title",
+                    "content",
+                    "authorId",
+                    "publisherId"
+                ],
+                "properties": {
+                    "devotionalId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "passage": {
+                        "$ref": "#/components/schemas/PassageDefinition"
+                    },
+                    "content": {
+                        "type": "string"
+                    },
+                    "authorId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "publisherId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "topics": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TopicDefinition"
+                        },
+                        "xml": {
+                            "name": "topics",
+                            "wrapped": true
+                        }
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "devotional"
+                }
+            },
+            "PassageDefinition": {
+                "title": "Devotional passage",
+                "description": "Devotional passage",
+                "required": [
+                    "text",
+                    "reference"
+                ],
+                "properties": {
+                    "reference": {
+                        "$ref": "#/components/schemas/PassageReferenceDefinition"
+                    },
+                    "text": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "passage"
+                }
+            },
+            "PassageReferenceDefinition": {
+                "title": "Passage reference",
+                "description": "Passage reference",
+                "required": [
+                    "bookName",
+                    "chapterNumber",
+                    "verseReference",
+                    "versionId"
+                ],
+                "properties": {
+                    "bookName": {
+                        "type": "string"
+                    },
+                    "chapterNumber": {
+                        "type": "integer"
+                    },
+                    "verseReference": {
+                        "type": "string"
+                    },
+                    "versionId": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "passageReference"
+                },
+                "example": {
+                    "bookName": "Mateo",
+                    "chapterNumber": 6,
+                    "verseReference": "36",
+                    "versionId": "RV1960"
+                }
+            },
+            "TopicDefinition": {
+                "title": "Devotional Topic",
+                "description": "Devotional Topic Model",
+                "required": [
+                    "id",
+                    "title"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "topic"
+                }
+            },
+            "DevotionalView": {
+                "title": "DevotionalView model",
+                "description": "Devotional model",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "passage": {
+                        "$ref": "#/components/schemas/PassageView"
+                    },
+                    "content": {
+                        "type": "string"
+                    },
+                    "author": {},
+                    "publisher": {},
+                    "topics": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TopicView"
+                        }
+                    },
+                    "status": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "devotionalView"
+                }
+            },
+            "PassageView": {
+                "title": "PassageView model",
+                "description": "PassageView model",
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "reference": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "PassageView"
+                }
+            },
+            "TopicView": {
+                "title": "TopicView model",
+                "description": "TopicView model",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "TopicView"
+                }
+            },
+            "Category": {
+                "title": "Category model",
+                "required": [
+                    "id",
+                    "title"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "position": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "devotional",
+            "description": "Everything about Devotionals",
+            "externalDocs": {
+                "description": "Find out more",
+                "url": "http://appto.eu/devotionals"
+            }
+        },
+        {
+            "name": "topic",
+            "description": "Access to Devotional topics"
+        },
+        {
+            "name": "author",
+            "description": "Operations about devotional authors",
+            "externalDocs": {
+                "description": "Find out more about author",
+                "url": "http://appto.eu/authors"
+            }
+        },
+        {
+            "name": "Taxonomy",
+            "description": "Everything about Taxonomy",
+            "externalDocs": {
+                "description": "Find out more",
+                "url": "http://appto.eu/taxonomy"
+            }
+        },
+        {
+            "name": "Category",
+            "description": "Access to Category"
+        }
+    ],
+    "externalDocs": {
+        "description": "Find out more about Devotionals",
+        "url": "http://appto.eu"
+    }
+}

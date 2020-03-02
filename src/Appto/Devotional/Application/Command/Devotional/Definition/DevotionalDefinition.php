@@ -59,13 +59,8 @@ class DevotionalDefinition
     public $publisherId;
 
     /**
-     * @OA\Property(
-     *     @OA\Xml(
-     *         name="topics",
-     *         wrapped=true
-     *     ),
-     * )
-     * @var TopicDefinition[]
+     * @OA\Property()
+     * @var string[]
      */
     public $topics;
 

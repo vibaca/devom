@@ -18,13 +18,13 @@ use Appto\Shared\View\View;
 class PassageView implements View
 {
     /**
-     * @OA\Property(format="uuid")
+     * @OA\Property()
      * @var string
      */
     public $text;
 
     /**
-     * @OA\Property(format="uuid")
+     * @OA\Property()
      * @var string
      */
     public $reference;

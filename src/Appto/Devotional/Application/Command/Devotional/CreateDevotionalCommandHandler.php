@@ -2,23 +2,15 @@
 
 namespace Appto\Devotional\Application\Command\Devotional;
 
-use Appto\Devotional\Application\Command\Devotional\Definition\PassageDefinition;
-use Appto\Devotional\Domain\Bible\BookName;
-use Appto\Devotional\Domain\Bible\VersionId;
-use Appto\Devotional\Domain\BibleReference\ChapterNumber;
 use Appto\Devotional\Domain\Devotional\Content;
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
+use Appto\Devotional\Domain\Devotional\Passage;
 use Appto\Devotional\Domain\Devotional\Title;
-use Appto\Devotional\Domain\Passage\Passage;
-use Appto\Devotional\Domain\Passage\PassageReference;
-use Appto\Devotional\Domain\Passage\PassageText;
-use Appto\Devotional\Domain\Passage\RangeOfVerseNumbers;
-use Appto\Devotional\Domain\Passage\VerseNumberCollection;
-use Appto\Devotional\Domain\Passage\VerseNumberReference;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
+use Appto\Devotional\Domain\Topic\TopicId;
 use Appto\Shared\Application\Command\CommandHandler;
 
 class CreateDevotionalCommandHandler implements CommandHandler
@@ -40,42 +32,17 @@ class CreateDevotionalCommandHandler implements CommandHandler
                 new AuthorId($command->authorId()),
                 new PublisherId($command->publisherId()),
                 !empty($command->passage())
-                    ? $this->assemblePassage($command->passage())
+                    ? new Passage($command->passage()->text, $command->passage()->reference)
                     : null,
                 $command->topics()
+                    ? array_map(
+                    function (string $topicId) {
+                        return new TopicId($topicId);
+                    },
+                    $command->topics()
+                )
+                    : []
             )
         );
-    }
-
-    private function assemblePassage(PassageDefinition $passageDefinition) : Passage
-    {
-        $verseReference = null;
-        foreach ($this->verseReferenceClasses() as $class) {
-            try {
-                $verseReference = $class::fromString($passageDefinition->reference->verseReference);
-                break;
-            } catch (\Exception $exception) {
-                continue;
-            }
-        }
-
-        return new Passage(
-            new PassageReference(
-                new BookName($passageDefinition->reference->bookName),
-                new ChapterNumber($passageDefinition->reference->chapterNumber),
-                $verseReference,
-                new VersionId($passageDefinition->reference->versionId)
-            ),
-            new PassageText($passageDefinition->text)
-        );
-    }
-
-    private function verseReferenceClasses()
-    {
-        return [
-            VerseNumberReference::class,
-            RangeOfVerseNumbers::class,
-            VerseNumberCollection::class,
-        ];
     }
 }

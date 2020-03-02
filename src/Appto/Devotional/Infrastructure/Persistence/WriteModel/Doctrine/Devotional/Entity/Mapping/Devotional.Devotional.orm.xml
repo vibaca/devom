@@ -9,23 +9,13 @@
         <embedded name="content" class="Appto\Devotional\Domain\Devotional\Content" use-column-prefix="false"/>
         <embedded name="authorId" class="Appto\Devotional\Domain\Publisher\AuthorId" use-column-prefix="false"/>
         <embedded name="publisherId" class="Appto\Devotional\Domain\Publisher\PublisherId" use-column-prefix="false"/>
-        <embedded name="passage" class="Appto\Devotional\Domain\Passage\Passage"/>
+        <embedded name="passage" class="Appto\Devotional\Domain\Devotional\Passage"/>
         <embedded name="status" class="Appto\Devotional\Domain\Devotional\DevotionalStatus" use-column-prefix="false"/>
-        <many-to-many field="topics" target-entity="Appto\Devotional\Domain\Topic\Topic" fetch="EAGER">
-            <cascade>
-                <cascade-all/>
-            </cascade>
-            <join-table name="dev_devotional_topics">
-                <join-columns>
-                    <join-column name="devotional_id" referenced-column-name="id" nullable="false" unique="false" />
-                </join-columns>
-                <inverse-join-columns>
-                    <join-column name="topic_id" referenced-column-name="id" unique="false"/>
-                </inverse-join-columns>
-            </join-table>
-        </many-to-many>
-<!--        <lifecycle-callbacks>-->
-<!--            <lifecycle-callback type="postLoad" method="doStuffOnPostPersist"/>-->
-<!--        </lifecycle-callbacks>-->
+        <field name="topics"  type="json" nullable="true"/>
+
+        <lifecycle-callbacks>
+            <lifecycle-callback type="postLoad" method="doctrinePostLoad"/>
+            <lifecycle-callback type="prePersist" method="doctrinePrePersist"/>
+        </lifecycle-callbacks>
     </entity>
 </doctrine-mapping>

@@ -2,9 +2,11 @@
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional;
 
+use Appto\Devotional\Domain\Topic\TopicId;
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Devotional\DevotionalViewAssembler;
 use Appto\Devotional\View\Devotional\PassageView;
+use Appto\Devotional\View\Devotional\TopicView;
 use Appto\Devotional\View\Devotional\TopicViewAssembler;
 
 class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
@@ -18,21 +20,29 @@ class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
 
     public function assemble($devotional) : DevotionalView
     {
-        $topics = $devotional->topics()->unwrap()->toArray();
         return new DevotionalView(
             $devotional->id(),
             $devotional->title(),
-            new PassageView($devotional->passage()->text(), $devotional->passage()->reference()->verseReference()),
+            new PassageView($devotional->passage()->text(), $devotional->passage()->reference()),
             $devotional->content(),
-            array_map(
-                function ($topic){
-                    return $this->topicViewAssembler->assemble($topic);
-                },
-                $topics
-            ),
+            $this->assembleTopics($devotional->topics()),
             $devotional->status()->value(),
             null,
             null
+        );
+    }
+
+    /**
+     * @param TopicId[] $topics
+     * @return TopicView[]
+     */
+    private function assembleTopics(array $topics): array
+    {
+        return array_map(
+            function (string $topicId) {
+                return $this->topicViewAssembler->assemble($topicId);
+            },
+            $topics
         );
     }
 }

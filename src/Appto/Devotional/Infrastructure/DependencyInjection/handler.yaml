@@ -5,7 +5,7 @@ services:
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
 
     Appto\Devotional\Application\Command\:
-        resource: '%kernel.project_dir%/src/Context/Devotional/Application/Command/**/*CommandHandler.php'
+        resource: '%kernel.project_dir%/src/Appto/Devotional/Application/Command/**/*CommandHandler.php'
         autoconfigure: true
 #        public: true
         tags:
@@ -13,7 +13,7 @@ services:
 
     query_handlers:
         namespace: Appto\Devotional\Application\Query\
-        resource: '%kernel.project_dir%/src/Context/Devotional/Application/Query/**/*QueryHandler.php'
+        resource: '%kernel.project_dir%/src/Appto/Devotional/Application/Query/**/*QueryHandler.php'
         autoconfigure: false
         tags:
             - { name: messenger.message_handler, bus: query.bus }

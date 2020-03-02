@@ -3,5 +3,5 @@ services:
         autowire: true
 
     Appto\Taxonomy\Infrastructure\Api\:
-        resource: '%kernel.project_dir%/src/Context/Taxonomy/Infrastructure/Api/**/*Controller.php'
+        resource: '%kernel.project_dir%/src/Appto/Taxonomy/Infrastructure/Api/**/*Controller.php'
         tags: [ controller.service_arguments ]

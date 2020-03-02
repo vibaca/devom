@@ -2,24 +2,17 @@
 
 namespace Appto\Tests\Unit\Devotional\Domain\Devotional;
 
-use Appto\Devotional\Domain\Bible\BookName;
-use Appto\Devotional\Domain\Bible\VersionId;
-use Appto\Devotional\Domain\BibleReference\ChapterNumber;
 use Appto\Devotional\Domain\Devotional\Content;
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
+use Appto\Devotional\Domain\Devotional\Passage;
 use Appto\Devotional\Domain\Devotional\Title;
-use Appto\Devotional\Domain\Passage\PassageReference;
-use Appto\Devotional\Domain\Passage\Passage;
-use Appto\Devotional\Domain\Passage\PassageText;
-use Appto\Devotional\Domain\Passage\VerseNumberCollection;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
-use Appto\Tests\Unit\Devotional\Application\Command\Topic\Definition\TopicDefinitionMother;
-use Appto\Tests\Unit\Devotional\Domain\Passage\RangeOfVerseNumbersMother;
-use Appto\Tests\Unit\Devotional\Domain\Passage\VerseNumberReferenceMother;
+use Appto\Devotional\Domain\Topic\TopicId;
 use Appto\Tests\Unit\Mother;
 use Appto\Tests\Unit\Shared\Domain\Collection\CollectionMother;
+use Appto\Tests\Unit\Shared\Domain\Identity\UuidMother;
 
 class DevotionalMother extends Mother
 {
@@ -29,8 +22,8 @@ class DevotionalMother extends Mother
         string $content,
         string $authorId,
         string $publisherId,
-        ?array $topics,
-        ?Passage $passage
+        array $topics,
+        Passage $passage
     ) : Devotional {
         return new Devotional(
             new DevotionalId($id),
@@ -51,12 +44,15 @@ class DevotionalMother extends Mother
             self::faker()->paragraph,
             self::faker()->uuid,
             self::faker()->uuid,
-            CollectionMother::elements([TopicDefinitionMother::class, 'random']),
-            null
+            CollectionMother::elements([UuidMother::class, 'random'], TopicId::class),
+            new Passage(
+                self::faker()->text,
+                self::faker()->word
+            )
         );
     }
 
-    public static function randomWithPassage(?Passage $passage = null) : Devotional
+    public static function randomWithTopics(array $topics) : Devotional
     {
         return self::create(
             self::faker()->uuid,
@@ -64,26 +60,12 @@ class DevotionalMother extends Mother
             self::faker()->paragraph,
             self::faker()->uuid,
             self::faker()->uuid,
-            CollectionMother::elements([TopicDefinitionMother::class, 'random']),
-            $passage ??
+            $topics,
             new Passage(
-                new PassageReference(
-                    new BookName(self::faker()->word),
-                    new ChapterNumber(self::faker()->randomNumber()),
-                    self::faker()->randomElement(
-                        [
-                            VerseNumberReferenceMother::random(),
-                            RangeOfVerseNumbersMother::random(),
-                            CollectionMother::randomFor(
-                                VerseNumberCollection::class,
-                                [VerseNumberReferenceMother::class, 'random']
-                            ),
-                        ]
-                    ),
-                    new VersionId(self::faker()->word)
-                ),
-                new PassageText(self::faker()->text)
+                self::faker()->text,
+                self::faker()->word
             )
+
         );
     }
 }

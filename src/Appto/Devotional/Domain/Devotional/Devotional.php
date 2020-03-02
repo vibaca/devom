@@ -2,14 +2,9 @@
 
 namespace Appto\Devotional\Domain\Devotional;
 
-use Appto\Devotional\Application\Command\Topic\Definition\TopicDefinition;
-use Appto\Devotional\Domain\Passage\Passage;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
-use Appto\Devotional\Domain\Topic\Topic;
 use Appto\Devotional\Domain\Topic\TopicId;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 
 class Devotional
 {
@@ -23,7 +18,7 @@ class Devotional
     private $status;
 
     /**
-     * @var null|TopicDefinition[] $topics
+     * @var TopicId[] $topics
      */
     public function __construct(
         DevotionalId $id,
@@ -31,40 +26,45 @@ class Devotional
         Content $content,
         AuthorId $authorId,
         PublisherId $publisherId,
-        ?Passage $passage,
+        Passage $passage,
         ?array $topics
     ) {
-        $this->id          = $id;
-        $this->title       = $title;
-        $this->authorId    = $authorId;
+        $this->id = $id;
+        $this->title = $title;
+        $this->authorId = $authorId;
         $this->publisherId = $publisherId;
-        $this->content     = $content;
-        $this->passage     = $passage;
-        $this->status      = DevotionalStatus::created();
+        $this->content = $content;
+        $this->passage = $passage;
+        $this->status = DevotionalStatus::created();
 
-        $this->topics = new ArrayCollection();
 
-        if ($topics) {
-            array_map(function (TopicDefinition $topicDefinition) {
-                $this->addTopic($topicDefinition->id, $topicDefinition->title);
-            }, $topics);
-        }
+        $this->topics = [];
+
+        array_map(
+            function (TopicId $topicId) {
+                $this->addTopic($topicId);
+            },
+            $topics
+        );
 
         //WIP record DevotionalCreated
 
     }
 
-    public function addTopic(string $topicId, string $title) : void
+    public function addTopic(TopicId $topicId) : void
     {
-//        $this->topics->add(new Topic($topicId, $title));
-        $this->topics->set($topicId, new Topic(new TopicId($topicId), $title));
+
+        if (in_array($topicId, $this->topics)) {
+            return;
+        }
+        array_push($this->topics, $topicId);
 
         //WIP: record TopicAdded
     }
 
     public function removeTopic(TopicId $topicId) : void
     {
-        $this->topics->remove($topicId->value());
+        unset($this->topics[$topicId->value()]);
     }
 
     public function publish() : void
@@ -82,6 +82,26 @@ class Devotional
         return $this->status->isPublished();
     }
 
+    public function doctrinePrePersist() : void
+    {
+        $this->topics = array_map(
+            function (TopicId $topicId) {
+                return $topicId->value();
+            },
+            $this->topics
+        );
+    }
+
+    public function doctrinePostLoad() : void
+    {
+        $this->topics = array_map(
+            function (string $topicId) {
+                return new TopicId($topicId);
+            },
+            $this->topics
+        );
+    }
+
 
     public function id() : DevotionalId
     {
@@ -93,7 +113,7 @@ class Devotional
         return $this->title;
     }
 
-    public function passage() : ?Passage
+    public function passage() : Passage
     {
         return $this->passage;
     }
@@ -114,9 +134,9 @@ class Devotional
     }
 
     /**
-     * @return Collection|Topic[]
+     * @return TopicId[]
      */
-    public function topics() : ?Collection
+    public function topics() : array
     {
         return $this->topics;
     }

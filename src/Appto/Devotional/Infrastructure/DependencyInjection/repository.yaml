@@ -6,7 +6,7 @@ services:
 
 
     Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\:
-        resource: '%kernel.project_dir%/src/Context/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/**/{Entity,*Repository.php}'
+        resource: '%kernel.project_dir%/src/Appto/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/**/{Entity,*Repository.php}'
         autoconfigure: true
 
 

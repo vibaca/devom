@@ -60,21 +60,9 @@ class CreateDevotionalController extends AbstractController
             $body->authorId,
             $body->publisherId,
             $body->passage
-                ? new PassageDefinition(
-                new PassageReferenceDefinition(
-                    $body->passage->reference->bookName,
-                    $body->passage->reference->chapterNumber,
-                    $body->passage->reference->verseReference,
-                    $body->passage->reference->versionId
-                ),
-                $body->passage->text
-            )
+                ? new PassageDefinition($body->passage->text, $body->passage->reference)
                 : null,
             $body->topics
-                ? array_map(function (\stdClass $topic) {
-                return new TopicDefinition($topic->topicId, $topic->title);
-            }, $body->topics)
-                : null
         ));
 
         return new JsonResponse(null, Response::HTTP_OK);

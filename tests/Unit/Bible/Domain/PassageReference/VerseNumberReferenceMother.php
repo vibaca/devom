@@ -1,8 +1,8 @@
 <?php
 
-namespace Appto\Tests\Unit\Devotional\Domain\Passage;
+namespace Appto\Tests\Unit\Bible\Domain\PassageReference;
 
-use Appto\Devotional\Domain\Passage\VerseNumberReference;
+use Appto\Bible\Domain\PassageReference\VerseNumberReference;
 use Appto\Tests\Unit\Mother;
 
 class VerseNumberReferenceMother extends Mother

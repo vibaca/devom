@@ -20,18 +20,19 @@ class PassageDefinition
 {
     /**
      * @OA\Property()
-     * @var PassageReferenceDefinition
-     */
-    public $reference;
-    /**
-     * @OA\Property()
      * @var string
      */
     public $text;
 
-    public function __construct(PassageReferenceDefinition $reference, string $text)
+    /**
+     * @OA\Property()
+     * @var string
+     */
+    public $reference;
+
+    public function __construct(string $text, string $reference)
     {
-        $this->reference = $reference;
         $this->text      = $text;
+        $this->reference = $reference;
     }
 }

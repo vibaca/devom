@@ -1,10 +1,10 @@
 <?php
 
-namespace Appto\Tests\Unit\Devotional\Domain\Passage;
+namespace Appto\Tests\Unit\Bible\Domain\PassageReference;
 
-use Appto\Devotional\Domain\BibleReference\VerseNumber;
-use Appto\Devotional\Domain\Passage\RangeOfVerseNumbers;
-use Appto\Devotional\Domain\Passage\VerseNumberReference;
+use Appto\Bible\Domain\BibleReference\VerseNumber;
+use Appto\Bible\Domain\PassageReference\RangeOfVerseNumbers;
+use Appto\Bible\Domain\PassageReference\VerseNumberReference;
 use Appto\Tests\Unit\Mother;
 
 class RangeOfVerseNumbersMother extends Mother

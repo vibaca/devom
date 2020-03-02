@@ -9,6 +9,7 @@ doctrine:
         #            collate: utf8mb4_unicode_ci
         driver: 'pdo_pgsql'
         charset: utf8
+        server_version: '12.1'
 #        server_version: '5.7'
         url: '%env(resolve:DATABASE_URL)%'
 #        logging:  true
@@ -27,13 +28,13 @@ doctrine:
 
             devotional:
                 type: xml
-                dir: "%kernel.root_dir%/../../../Context/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/Devotional/Entity/Mapping"
+                dir: "%kernel.root_dir%/../../../Appto/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/Devotional/Entity/Mapping"
                 prefix: Appto\Devotional\Domain
                 is_bundle: false
 
             taxonomy:
                 type: xml
-                dir: "%kernel.root_dir%/../../../Context/Taxonomy/Infrastructure/Persistence/Doctrine/Category/Entity/Mapping"
+                dir: "%kernel.root_dir%/../../../Appto/Taxonomy/Infrastructure/Persistence/Doctrine/Category/Entity/Mapping"
                 prefix: Appto\Taxonomy\Domain
                 is_bundle: false
 

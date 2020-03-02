@@ -25,7 +25,7 @@ class CreateDevotionalCommand implements Command
         string $content,
         string $authorId,
         string $publisherId,
-        ?PassageDefinition $passage,
+        PassageDefinition $passage,
         ?array $topics
     ) {
         $this->devotionalId = $devotionalId;
@@ -68,7 +68,7 @@ class CreateDevotionalCommand implements Command
     }
 
     /**
-     * @return null|TopicDefinition[]
+     * @return null|string[]
      */
     public function topics(): ?array
     {
