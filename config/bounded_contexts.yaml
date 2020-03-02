@@ -1,2 +1,2 @@
 imports:
-    - {resource: '../src/Context/**/Infrastructure/DependencyInjection/*' }
+    - {resource: '../src/Appto/**/Infrastructure/DependencyInjection/*' }

@@ -30,6 +30,32 @@
     ],
     "paths": {
         "/devotionals": {
+            "get": {
+                "tags": [
+                    "devotional"
+                ],
+                "summary": "List Devotional",
+                "description": "List devotional",
+                "operationId": "listDevotional",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/DevotionalView"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid status value"
+                    }
+                }
+            },
             "post": {
                 "tags": [
                     "devotional"
@@ -212,6 +238,76 @@
                 "type": "object",
                 "xml": {
                     "name": "topic"
+                }
+            },
+            "DevotionalView": {
+                "title": "DevotionalView model",
+                "description": "Devotional model",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "passage": {
+                        "$ref": "#/components/schemas/PassageView"
+                    },
+                    "content": {
+                        "type": "string"
+                    },
+                    "author": {},
+                    "publisher": {},
+                    "topics": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TopicView"
+                        }
+                    },
+                    "status": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "devotionalView"
+                }
+            },
+            "PassageView": {
+                "title": "PassageView model",
+                "description": "PassageView model",
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "reference": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "PassageView"
+                }
+            },
+            "TopicView": {
+                "title": "TopicView model",
+                "description": "TopicView model",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "TopicView"
                 }
             },
             "Category": {

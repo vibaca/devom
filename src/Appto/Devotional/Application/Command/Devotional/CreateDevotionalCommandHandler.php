@@ -1,0 +1,48 @@
+<?php
+
+namespace Appto\Devotional\Application\Command\Devotional;
+
+use Appto\Devotional\Domain\Devotional\Content;
+use Appto\Devotional\Domain\Devotional\Devotional;
+use Appto\Devotional\Domain\Devotional\DevotionalId;
+use Appto\Devotional\Domain\Devotional\DevotionalRepository;
+use Appto\Devotional\Domain\Devotional\Passage;
+use Appto\Devotional\Domain\Devotional\Title;
+use Appto\Devotional\Domain\Publisher\AuthorId;
+use Appto\Devotional\Domain\Publisher\PublisherId;
+use Appto\Devotional\Domain\Topic\TopicId;
+use Appto\Shared\Application\Command\CommandHandler;
+
+class CreateDevotionalCommandHandler implements CommandHandler
+{
+    private $devotionalRepository;
+
+    public function __construct(DevotionalRepository $devotionalRepository)
+    {
+        $this->devotionalRepository = $devotionalRepository;
+    }
+
+    public function __invoke(CreateDevotionalCommand $command) : void
+    {
+        $this->devotionalRepository->save(
+            new Devotional(
+                new DevotionalId($command->devotionalId()),
+                new Title($command->title()),
+                new Content($command->content()),
+                new AuthorId($command->authorId()),
+                new PublisherId($command->publisherId()),
+                !empty($command->passage())
+                    ? new Passage($command->passage()->text, $command->passage()->reference)
+                    : null,
+                $command->topics()
+                    ? array_map(
+                    function (string $topicId) {
+                        return new TopicId($topicId);
+                    },
+                    $command->topics()
+                )
+                    : []
+            )
+        );
+    }
+}

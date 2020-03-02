@@ -1,0 +1,16 @@
+{
+  "devotionalId": "{{$guid}}",
+  "title": "Devotional Title {{$randomInt}}",
+  "content": "Content {{$randomInt}}",
+  "authorId": "{{$guid}}",
+  "publisherId": "{{$guid}}",
+  "topics": [
+      "{{$guid}}",
+      "{{$guid}}"
+  ],
+  "passage":
+  {
+    "text": "Maridos amad a vuestras mujeres asi como Cristo amo a su iglesia y se entrego a si mismo por ella",
+    "reference": "Efesios 5:25"
+  }
+}
