@@ -2,14 +2,10 @@
     "openapi": "3.0.0",
     "info": {
         "title": "Appto Devotional",
-        "description": "This is an appto server.  You can find\nout more about Devotionals at\n[http://appto.eu](http://appto.eu)",
-        "termsOfService": "http://appto.eu/terms/",
+        "description": "This is an DEVOM server.  You can find out more about Devotionals at [http://appto.eu/devom](http://appto.eu/devom)",
         "contact": {
-            "email": "devteam@appto.eu"
-        },
-        "license": {
-            "name": "Apache 2.0",
-            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+            "name": "Devom Team",
+            "email": "devom@appto.eu"
         },
         "version": "1.0.0"
     },
@@ -32,7 +28,7 @@
         "/devotionals": {
             "get": {
                 "tags": [
-                    "devotional"
+                    "Devotional"
                 ],
                 "summary": "List Devotional",
                 "description": "List devotional",
@@ -58,7 +54,7 @@
             },
             "post": {
                 "tags": [
-                    "devotional"
+                    "Devotional"
                 ],
                 "summary": "Create Devotional",
                 "description": "Create devotional",
@@ -90,7 +86,7 @@
         "/categories": {
             "post": {
                 "tags": [
-                    "Category"
+                    "Taxonomy"
                 ],
                 "summary": "Create Category",
                 "description": "Create Category",
@@ -152,11 +148,7 @@
                     "topics": {
                         "type": "array",
                         "items": {
-                            "$ref": "#/components/schemas/TopicDefinition"
-                        },
-                        "xml": {
-                            "name": "topics",
-                            "wrapped": true
+                            "type": "string"
                         }
                     }
                 },
@@ -173,10 +165,10 @@
                     "reference"
                 ],
                 "properties": {
-                    "reference": {
-                        "$ref": "#/components/schemas/PassageReferenceDefinition"
-                    },
                     "text": {
+                        "type": "string"
+                    },
+                    "reference": {
                         "type": "string"
                     }
                 },
@@ -279,12 +271,10 @@
                 "description": "PassageView model",
                 "properties": {
                     "text": {
-                        "type": "string",
-                        "format": "uuid"
+                        "type": "string"
                     },
                     "reference": {
-                        "type": "string",
-                        "format": "uuid"
+                        "type": "string"
                     }
                 },
                 "type": "object",
@@ -337,23 +327,27 @@
     },
     "tags": [
         {
-            "name": "devotional",
+            "name": "Devotional",
             "description": "Everything about Devotionals",
             "externalDocs": {
                 "description": "Find out more",
-                "url": "http://appto.eu/devotionals"
+                "url": "http://appto.eu/devom"
             }
         },
         {
-            "name": "topic",
-            "description": "Access to Devotional topics"
+            "name": "Program",
+            "description": "Everything about Devotional Programs",
+            "externalDocs": {
+                "description": "Find out more about programs",
+                "url": "http://appto.eu/devom"
+            }
         },
         {
-            "name": "author",
-            "description": "Operations about devotional authors",
+            "name": "Editorial",
+            "description": "Operations about Editorial",
             "externalDocs": {
-                "description": "Find out more about author",
-                "url": "http://appto.eu/authors"
+                "description": "Find out more about editorial",
+                "url": "http://appto.eu/devom"
             }
         },
         {
@@ -361,16 +355,12 @@
             "description": "Everything about Taxonomy",
             "externalDocs": {
                 "description": "Find out more",
-                "url": "http://appto.eu/taxonomy"
+                "url": "http://appto.eu/devom"
             }
-        },
-        {
-            "name": "Category",
-            "description": "Access to Category"
         }
     ],
     "externalDocs": {
         "description": "Find out more about Devotionals",
-        "url": "http://appto.eu"
+        "url": "http://appto.eu/devom"
     }
 }

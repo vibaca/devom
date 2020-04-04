@@ -29,7 +29,7 @@ class ListDevotionalController extends AbstractController
      *
      * @OA\Get(
      *     path="/devotionals",
-     *     tags={"devotional"},
+     *     tags={"Devotional"},
      *     summary="List Devotional",
      *     description="List devotional",
      *     operationId="listDevotional",

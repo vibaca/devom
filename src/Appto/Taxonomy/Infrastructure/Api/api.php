@@ -6,12 +6,8 @@
  *     description="Everything about Taxonomy",
  *     @OA\ExternalDocumentation(
  *         description="Find out more",
- *         url="http://appto.eu/taxonomy"
+ *         url="http://appto.eu/devom"
  *     )
- * )
- * @OA\Tag(
- *     name="Category",
- *     description="Access to Category",
  * )
  *
  */

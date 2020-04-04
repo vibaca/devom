@@ -27,7 +27,7 @@ class CreateCategoryController extends AbstractController
      *
      * @OA\Post(
      *     path="/categories",
-     *     tags={"Category"},
+     *     tags={"Taxonomy"},
      *     summary="Create Category",
      *     description="Create Category",
      *     operationId="addCategory",
