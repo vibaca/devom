@@ -30,7 +30,7 @@ class CreateDevotionalController extends AbstractController
      *
      * @OA\Post(
      *     path="/devotionals",
-     *     tags={"devotional"},
+     *     tags={"Devotional"},
      *     summary="Create Devotional",
      *     description="Create devotional",
      *     operationId="addDevotional",

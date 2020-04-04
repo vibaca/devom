@@ -24,7 +24,10 @@
 		"zircote/swagger-php" : "^3.0"
 	},
 	"scripts": {
-	    "phpunit": "vendor/bin/phpunit --exclude-group='disabled'",
+		"post-install-cmd": [
+			"./etc/hooks/install-hooks.sh"
+		],
+			"phpunit": "vendor/bin/phpunit --exclude-group='disabled'",
 	    "phpstan": "vendor/bin/phpstan analyse -l 5 -c etc/phpstan/phpstan.neon src --quiet",
 	    "test": ["@phpstan", "@phpunit"]
 	  },

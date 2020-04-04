@@ -6,40 +6,39 @@
 
 /**
  * @OA\Info(
- *     description="This is an appto server.  You can find
-out more about Devotionals at
-[http://appto.eu](http://appto.eu)",
+ *     description="This is an DEVOM server.  You can find out more about Devotionals at [http://appto.eu/devom](http://appto.eu/devom)",
  *     version="1.0.0",
  *     title="Appto Devotional",
- *     termsOfService="http://appto.eu/terms/",
  *     @OA\Contact(
- *         email="devteam@appto.eu"
- *     ),
- *     @OA\License(
- *         name="Apache 2.0",
- *         url="http://www.apache.org/licenses/LICENSE-2.0.html"
+ *         name="Devom Team",
+ *         email="devom@appto.eu"
  *     )
+ *
  * )
  */
 /**
  * @OA\Tag(
- *     name="devotional",
+ *     name="Devotional",
  *     description="Everything about Devotionals",
  *     @OA\ExternalDocumentation(
  *         description="Find out more",
- *         url="http://appto.eu/devotionals"
+ *         url="http://appto.eu/devom"
  *     )
  * )
  * @OA\Tag(
- *     name="topic",
- *     description="Access to Devotional topics",
+ *     name="Program",
+ *     description="Everything about Devotional Programs",
+ *     @OA\ExternalDocumentation(
+ *         description="Find out more about programs",
+ *         url="http://appto.eu/devom"
+ *     )
  * )
  * @OA\Tag(
- *     name="author",
- *     description="Operations about devotional authors",
+ *     name="Editorial",
+ *     description="Operations about Editorial",
  *     @OA\ExternalDocumentation(
- *         description="Find out more about author",
- *         url="http://appto.eu/authors"
+ *         description="Find out more about editorial",
+ *         url="http://appto.eu/devom"
  *     )
  * )
  * @OA\Server(
@@ -54,6 +53,6 @@ out more about Devotionals at
  *
  * @OA\ExternalDocumentation(
  *     description="Find out more about Devotionals",
- *     url="http://appto.eu"
+ *     url="http://appto.eu/devom"
  * )
  */

@@ -37,7 +37,6 @@ class Devotional
         $this->passage = $passage;
         $this->status = DevotionalStatus::created();
 
-
         $this->topics = [];
 
         array_map(
@@ -53,7 +52,6 @@ class Devotional
 
     public function addTopic(TopicId $topicId) : void
     {
-
         if (in_array($topicId, $this->topics)) {
             return;
         }
@@ -101,7 +99,6 @@ class Devotional
             $this->topics
         );
     }
-
 
     public function id() : DevotionalId
     {

@@ -43,7 +43,7 @@ test:
 
 run-tests:
 	mkdir -p build/test_results/phpunit
-	./vendor/bin/phpstan analyse -l 7 -c etc/phpstan/phpstan.neon src
+	./vendor/bin/phpstan analyse -l 5 -c etc/phpstan/phpstan.neon src
 	./vendor/bin/phpunit --exclude-group='disabled' --log-junit build/test_results/phpunit/junit.xml tests
 	#./vendor/bin/behat -p devom_api --format=progress -v
 
