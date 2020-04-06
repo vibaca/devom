@@ -1,14 +1,15 @@
-.PHONY: help
+#.PHONY: help
 
-help:
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+help:           ## Show this help.
+	@fgrep -h "##" $(MAKEFILE_LIST) | fgrep -v fgrep | sed -e 's/\\$$//' | sed -e 's/##//'
 
 
 current-dir := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
 # 👌 Main targets
 
-build: deps start
+build: deps start ## Build docker container, composer install and up containers
+
 
 deps: composer-install
 
@@ -49,12 +50,18 @@ run-tests:
 
 # 🐳 Docker Compose
 
-start:
-	@docker-compose -f ./docker/docker-compose.yaml up -d --no-recreate
+start: ## up docker containers
+	#@docker-compose -f ./docker/docker-compose.yaml up -d --no-recreate
+	@docker-compose -f ./docker/docker-compose.yaml up -d
 
 start-ci:
 	docker-compose build --build-arg SSH_PRIVATE_KEY="$(cat ~/.ssh/amelendres)"
 	docker-composer up
+
+init-database: ## create database
+		@docker exec -it devom-php bin/console d:d:c
+		@docker exec -it devom-php bin/console d:s:u --force
+	#bin/console d:f:l -n
 
 stop: CMD=stop
 
