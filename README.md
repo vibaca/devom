@@ -17,8 +17,14 @@ cp .env.dist .env
 
 Build
 
+The first installation 
 ```
-make start
+make build
+```
+
+Create database
+```
+make init-database
 ```
 
 ### HOW TO RUN 
@@ -28,5 +34,8 @@ Run Tests
 make test
 ```
 
+### API DOC
+
+http://localhost:8030/doc/index.html
 
 

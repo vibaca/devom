@@ -20,21 +20,5 @@ RUN apk --update upgrade \
         amqp \
         apcu \
         opcache
-        
-#    mkdir /root/.ssh/ \
-#    && echo "${SSH_PRIVATE_KEY}" > /root/.ssh/id_rsa \
-#    && eval $(ssh-agent -s) \
-#    && chmod 600 /root/.ssh/id_rsa \
-#    && ssh-add ~/.ssh/id_rsa \
-#    && touch /root/.ssh/known_hosts \
-#    && ssh-keyscan bitbucket.org > /root/.ssh/known_hosts
 
 COPY etc/infrastructure/php/ /usr/local/etc/php/
-#
-#RUN mkdir -p /root/.ssh && \
-#    chmod 0700 /root/.ssh
-#
-#RUN echo "$ssh_prv_key" > /root/.ssh/id_rsa && \
-#    chmod 600 /root/.ssh/id_rsa
-
-#RUN echo "Host bitbucket.org\n\tStrictHostKeyChecking no\n" >> /root/.ssh/config
