@@ -23,13 +23,13 @@ class Category
         $this->subCategories = new ArrayCollection();
     }
 
-    public function addSubCategory(CategoryId $id, string $title, ?string $description) : void
+    public function addSubCategory(CategoryId $id, Title $title, ?string $description) : void
     {
         //WIP: validate if not exists
 
         $subcategory         = new Category(
             $id,
-            $title,
+            new Title($title),
             $description,
             new NaturalNumber($this->subCategories->count())
         );

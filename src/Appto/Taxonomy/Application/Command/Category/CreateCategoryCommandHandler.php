@@ -6,6 +6,7 @@ use Appto\Shared\Application\Command\CommandHandler;
 use Appto\Shared\Domain\Number\NaturalNumber;
 use Appto\Taxonomy\Domain\Category\Category;
 use Appto\Taxonomy\Domain\Category\CategoryId;
+use Appto\Taxonomy\Domain\Category\Title;
 use Appto\Taxonomy\Domain\Category\CategoryRepository;
 
 class CreateCategoryCommandHandler implements CommandHandler
@@ -22,7 +23,7 @@ class CreateCategoryCommandHandler implements CommandHandler
         $this->categoryRepository->save(
             new Category(
              new CategoryId($command->categoryId()),
-             $command->title(),
+             new Title($command->title()),
              $command->description(),
              new NaturalNumber($command->position())
             )
