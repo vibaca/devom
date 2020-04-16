@@ -14,7 +14,7 @@ class Category
     private $parent;
     private $subCategories;
 
-    public function __construct(CategoryId $id, string $title, ?string $description, ?NaturalNumber $position)
+    public function __construct(CategoryId $id, Title $title, ?string $description, ?NaturalNumber $position)
     {
         $this->id            = $id;
         $this->title         = $title;
@@ -42,7 +42,7 @@ class Category
         return $this->id;
     }
 
-    public function title() : string
+    public function title() : Title
     {
         return $this->title;
     }
