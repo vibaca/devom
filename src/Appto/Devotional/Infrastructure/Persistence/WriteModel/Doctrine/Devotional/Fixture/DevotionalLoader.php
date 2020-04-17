@@ -26,8 +26,8 @@ class DevotionalLoader extends FixtureLoader
 
             $topics = [];
             if (isset($data['topicIds'])) {
-                foreach ($data['topicIds'] as $topicIds) {
-                    $topics[] = new TopicId($topicIds);
+                foreach ($data['topicIds'] as $topicId) {
+                    $topics[] = new TopicId($topicId);
                 }
             }
 
