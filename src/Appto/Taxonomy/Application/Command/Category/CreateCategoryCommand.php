@@ -3,6 +3,7 @@
 namespace Appto\Taxonomy\Application\Command\Category;
 
 use Appto\Shared\Application\Command\Command;
+use Appto\Taxonomy\Domain\Category\Title;
 
 class CreateCategoryCommand implements Command
 {
@@ -11,7 +12,7 @@ class CreateCategoryCommand implements Command
     private $description;
     private $position;
 
-    public function __construct(string $categoryId, string $title, ?string $description=null, int $position=0)
+    public function __construct(string $categoryId, Title $title, ?string $description=null, int $position=0)
     {
         $this->categoryId  = $categoryId;
         $this->title       = $title;
@@ -24,7 +25,7 @@ class CreateCategoryCommand implements Command
         return $this->categoryId;
     }
 
-    public function title() : string
+    public function title() : Title
     {
         return $this->title;
     }

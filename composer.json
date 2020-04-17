@@ -18,10 +18,11 @@
 		"symfony/yaml" : "4.4.*"
 	},
 	"require-dev" : {
-		"fzaninotto/faker" : "^1.8",
-		"phpstan/phpstan" : "^0.11.15",
-		"phpunit/phpunit" : "^8.3",
-		"zircote/swagger-php" : "^3.0"
+		"doctrine/doctrine-fixtures-bundle": "^3.3",
+		"fzaninotto/faker": "^1.8",
+		"phpstan/phpstan": "^0.11.15",
+		"phpunit/phpunit": "^8.3",
+		"zircote/swagger-php": "^3.0"
 	},
 	"scripts": {
 		"post-install-cmd": [
