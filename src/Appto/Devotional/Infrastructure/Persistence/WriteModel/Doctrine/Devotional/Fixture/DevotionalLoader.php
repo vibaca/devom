@@ -26,8 +26,8 @@ class DevotionalLoader extends FixtureLoader
 
             $topics = [];
             if (isset($data['topicIds'])) {
-                foreach ($data['topicIds'] as $dataTopics) {
-                    $topics[] = new TopicId($dataTopics);
+                foreach ($data['topicIds'] as $topicIds) {
+                    $topics[] = new TopicId($topicIds);
                 }
             }
 
@@ -38,7 +38,7 @@ class DevotionalLoader extends FixtureLoader
                 new AuthorId($data['authorId']),
                 new PublisherId($data['publisherId']),
                 new Passage($data['text'], $data['reference']),
-                    $topics
+                $topics
             );
             $manager->persist($devotional);
             $this->addReference(self::REFERENCE.'_'.$id, $devotional);

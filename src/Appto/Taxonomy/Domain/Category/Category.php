@@ -29,7 +29,7 @@ class Category
 
         $subcategory         = new Category(
             $id,
-            new Title($title),
+            $title,
             $description,
             new NaturalNumber($this->subCategories->count())
         );
