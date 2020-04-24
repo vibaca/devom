@@ -3,7 +3,9 @@
 
 namespace Appto\Taxonomy\Infrastructure\Api\Category;
 
+use Appto\Taxonomy\Domain\Category\Category;
 use Appto\Taxonomy\Domain\Category\CategoryRepository;
+use Appto\Taxonomy\View\CategoryView;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -37,7 +39,7 @@ class ListCategoryController extends AbstractController
      *         description="Success",
      *         @OA\JsonContent(
      *             type="array",
-     *             @OA\Items(ref="#/components/schemas/Category")
+     *             @OA\Items(ref="#/components/schemas/CategoryView")
      *         )
      *     ),
      *     @OA\Response(
@@ -46,8 +48,16 @@ class ListCategoryController extends AbstractController
      *     )
      * )
      */
-    public function list(CategoryRepository $categoryRepository,Request $request, MessageBusInterface $queryBus)
+    public function list(CategoryRepository $categoryRepository, Request $request, MessageBusInterface $queryBus)
     {
-        return new JsonResponse($categoryRepository->all(), Response::HTTP_OK);
+        return new JsonResponse(
+            array_map(function (Category $category) {
+                return new CategoryView(
+                    $category->id(),
+                    $category->title(),
+                    $category->description(),
+                    $category->position()->value(),
+                );
+            }, $categoryRepository->all()), Response::HTTP_OK);
     }
 }

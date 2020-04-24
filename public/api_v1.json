@@ -84,6 +84,32 @@
             }
         },
         "/categories": {
+            "get": {
+                "tags": [
+                    "Taxonomy"
+                ],
+                "summary": "List Category",
+                "description": "List category",
+                "operationId": "listCategory",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CategoryView"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid status value"
+                    }
+                }
+            },
             "post": {
                 "tags": [
                     "Taxonomy"
@@ -98,7 +124,7 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/Category"
+                                "$ref": "#/components/schemas/CategoryView"
                             }
                         }
                     }
@@ -300,8 +326,9 @@
                     "name": "TopicView"
                 }
             },
-            "Category": {
+            "CategoryView": {
                 "title": "Category model",
+                "description": "Category model",
                 "required": [
                     "id",
                     "title"
@@ -321,7 +348,10 @@
                         "type": "integer"
                     }
                 },
-                "type": "object"
+                "type": "object",
+                "xml": {
+                    "name": "category"
+                }
             }
         }
     },
