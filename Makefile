@@ -63,6 +63,9 @@ init-database: ## create database
 		@docker exec -it devom-php bin/console d:s:u --force
 	#bin/console d:f:l -n
 
+update-api-doc: ## update api doc
+		@docker exec -it devom-php vendor/zircote/swagger-php/bin/openapi src/Appto -o public/api_v1.json
+
 stop: CMD=stop
 
 destroy: CMD=down
