@@ -12,7 +12,7 @@ class DoctrineCategoryRepository implements CategoryRepository
 
     public function __construct(DoctrineCategoryEntityRepository $entityRepository)
     {
-        $this->entityRepository = $entityRepository;
+        $this->entityRepository  = $entityRepository;
     }
 
     public function find(string $categoryId) : ?Category
@@ -23,5 +23,14 @@ class DoctrineCategoryRepository implements CategoryRepository
     public function save(Category $category) : void
     {
         $this->entityRepository->save($category);
+    }
+
+    /**
+     * @return Category[] array
+     */
+    public function all() : array
+    {
+        $categories = $this->entityRepository->findAll();
+        return $categories;
     }
 }
