@@ -11,6 +11,7 @@ interface CategoryRepository
      * @return Category[]
      */
     public function all(): array;
+    public function get(string $categoryId): Category;
 //    public function get(string $categoryId): Category;
 //    public function subCategories(string $categoryId): void;
 //    public function root(): Collection;
