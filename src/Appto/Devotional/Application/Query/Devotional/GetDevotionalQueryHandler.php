@@ -4,11 +4,9 @@ namespace Appto\Devotional\Application\Query\Devotional;
 
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Devotional\DevotionalViewRepository;
-use Appto\Shared\Application\Query\AbstractQueryHandler;
-use Appto\Shared\Application\Query\Query;
-use Appto\Shared\Application\Query\QueryView;
+use Appto\Shared\Application\Query\QueryHandler;
 
-class GetDevotionalQueryHandler extends AbstractQueryHandler
+class GetDevotionalQueryHandler implements QueryHandler
 {
     private $repository;
 
@@ -17,11 +15,7 @@ class GetDevotionalQueryHandler extends AbstractQueryHandler
         $this->repository = $repository;
     }
 
-    /**
-     * @param GetDevotionalQuery $query
-     * @return QueryView|DevotionalView
-     */
-    public function handle(Query $query): QueryView
+    public function __invoke(GetDevotionalQuery $query): DevotionalView
     {
         return $this->repository->get($query->devotionalId());
     }

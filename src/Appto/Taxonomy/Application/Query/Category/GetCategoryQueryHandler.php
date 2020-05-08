@@ -3,13 +3,11 @@
 
 namespace Appto\Taxonomy\Application\Query\Category;
 
-use Appto\Shared\Application\Query\AbstractQueryHandler;
-use Appto\Shared\Application\Query\Query;
-use Appto\Shared\Application\Query\QueryView;
-use Appto\Taxonomy\View\CategoryView;
-use Appto\Taxonomy\View\CategoryViewRepository;
+use Appto\Shared\Application\Query\QueryHandler;
+use Appto\Taxonomy\View\Category\CategoryView;
+use Appto\Taxonomy\View\Category\CategoryViewRepository;
 
-class GetCategoryQueryHandler extends AbstractQueryHandler
+class GetCategoryQueryHandler implements QueryHandler
 {
     private $repository;
 
@@ -18,13 +16,8 @@ class GetCategoryQueryHandler extends AbstractQueryHandler
         $this->repository = $repository;
     }
 
-    /**
-     * @param GetCategoryQuery $query
-     * @return QueryView|CategoryView
-     */
-    public function handle(Query $query): QueryView
+    public function __invoke(GetCategoryQuery $query): CategoryView
     {
         return $this->repository->get($query->categoryId());
     }
-
 }

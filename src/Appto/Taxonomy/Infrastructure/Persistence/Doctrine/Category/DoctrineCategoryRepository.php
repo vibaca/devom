@@ -39,11 +39,11 @@ class DoctrineCategoryRepository implements CategoryRepository
 
     public function get(string $categoryId) : Category
     {
-        $object = $this->find($categoryId);
-        if (is_null($object)){
+        $category = $this->find($categoryId);
+        if (is_null($category)){
             throw new NotFoundHttpException();
         }
 
-        return $object;
+        return $category;
     }
 }

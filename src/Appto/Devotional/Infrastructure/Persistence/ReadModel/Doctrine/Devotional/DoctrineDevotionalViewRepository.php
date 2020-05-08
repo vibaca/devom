@@ -11,7 +11,7 @@ use Appto\Devotional\View\Devotional\DevotionalViewRepository;
 class DoctrineDevotionalViewRepository implements DevotionalViewRepository
 {
     private $repository;
-    private $devotionalViewAssembler;
+    private  $devotionalViewAssembler;
 
 
     public function __construct(

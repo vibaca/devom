@@ -1,6 +1,6 @@
 <?php
 
-namespace Appto\Taxonomy\View;
+namespace Appto\Taxonomy\View\Category;
 
 use Appto\Shared\View\View;
 

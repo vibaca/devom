@@ -3,16 +3,14 @@
 
 namespace Appto\Taxonomy\Infrastructure\Api\Category;
 
-use Appto\Taxonomy\Domain\Category\Category;
-use Appto\Taxonomy\Domain\Category\CategoryRepository;
-use Appto\Taxonomy\View\CategoryView;
+use Appto\Common\Infrastructure\Symfony\Messenger\QueryBus;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
 use OpenApi\Annotations as OA;
+use Appto\Taxonomy\Application\Query\Category\GetCategoryQuery;
 
 /**
  * @Route(
@@ -48,15 +46,8 @@ class GetCategoryController extends AbstractController
      *     )
      * )
      */
-    public function getOne(Request $request, CategoryRepository $categoryRepository,  MessageBusInterface $queryBus)
+    public function getOne(Request $request, QueryBus $queryBus, string $id)
     {
-        $category = $categoryRepository->get($request->get('id'));
-
-        $categoryView = new CategoryView($category->id(),
-            $category->title(),
-            $category->description(),
-            $category->position()->value());
-
-        return new JsonResponse($categoryView, Response::HTTP_OK);
+        return new JsonResponse($queryBus->query(new GetCategoryQuery($id)), Response::HTTP_OK);
     }
 }
