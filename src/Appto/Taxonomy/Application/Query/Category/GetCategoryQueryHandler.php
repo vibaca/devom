@@ -6,6 +6,7 @@ namespace Appto\Taxonomy\Application\Query\Category;
 use Appto\Shared\Application\Query\QueryHandler;
 use Appto\Taxonomy\View\Category\CategoryView;
 use Appto\Taxonomy\View\Category\CategoryViewRepository;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 class GetCategoryQueryHandler implements QueryHandler
 {
@@ -18,6 +19,11 @@ class GetCategoryQueryHandler implements QueryHandler
 
     public function __invoke(GetCategoryQuery $query): CategoryView
     {
-        return $this->repository->get($query->categoryId());
+        try {
+            return $this->repository->get($query->categoryId());
+        }catch (\Exception $exception){
+
+            throw new BadRequestHttpException();
+        }
     }
 }

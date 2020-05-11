@@ -7,11 +7,12 @@ use Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity\DoctrineC
 use Appto\Taxonomy\View\Category\CategoryView;
 use Appto\Taxonomy\View\Category\CategoryViewAssembler;
 use Appto\Taxonomy\View\Category\CategoryViewRepository;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class DoctrineCategoryViewRepository implements CategoryViewRepository
 {
     private $repository;
-    private  $categoryViewAssembler;
+    private $categoryViewAssembler;
 
     public function __construct(
         DoctrineCategoryEntityRepository $doctrineRepository,
@@ -23,7 +24,12 @@ class DoctrineCategoryViewRepository implements CategoryViewRepository
 
     public function get(string $categoryId) : CategoryView
     {
-        return $this->categoryViewAssembler->assemble($this->repository->find($categoryId));
+        $category = $this->repository->find($categoryId);
+        if (is_null($category)){
+            throw new NotFoundHttpException();
+        }
+
+        return $this->categoryViewAssembler->assemble($category);
     }
 
     public function all() : array

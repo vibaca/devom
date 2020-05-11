@@ -12,7 +12,6 @@ services:
             - { name: messenger.message_handler, bus: command.bus }
 
     Appto\Devotional\Application\Query\:
-        #namespace: Appto\Devotional\Application\Query\
         resource: '%kernel.project_dir%/src/Appto/Devotional/Application/Query/**/*QueryHandler.php'
         autoconfigure: false
         tags:
