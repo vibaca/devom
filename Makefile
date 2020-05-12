@@ -58,14 +58,6 @@ start-ci:
 	docker-compose build --build-arg SSH_PRIVATE_KEY="$(cat ~/.ssh/amelendres)"
 	docker-composer up
 
-init-database: ## create database
-		@docker exec -it devom-php bin/console d:d:c
-		@docker exec -it devom-php bin/console d:s:u --force
-	#bin/console d:f:l -n
-
-update-api-doc: ## update api doc
-		@docker exec -it devom-php vendor/zircote/swagger-php/bin/openapi src/Appto -o public/api_v1.json
-
 stop: CMD=stop
 
 destroy: CMD=down
@@ -84,4 +76,28 @@ build-update:
 	docker-compose -f docker/docker-compose.yaml build --no-cache
 	make deps
 	make start
+
+# 🗄️ Data Base
+db: ## create database and load fixtures
+		@docker exec -it devom-php make init-db
+
+refresh-db: ## rebuild database and load fixtures
+		@docker exec -it devom-php make regenerate-db
+
+init-db:
+		bin/console d:d:c 
+		bin/console d:s:u --force
+	    bin/console d:f:l -n
+
+regenerate-db:
+		bin/console d:d:d --force
+		bin/console d:d:c
+		bin/console d:s:u --force
+		bin/console d:f:l -n
+	
+		
+# 📝 Api commands
+api-doc: ## generate or update swagger API Doc
+		@docker exec -it devom-php vendor/zircote/swagger-php/bin/openapi src/Appto -o public/api_v1.json
+
 
