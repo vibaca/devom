@@ -1,6 +1,8 @@
 <?php
 
-namespace Appto\Taxonomy\View;
+namespace Appto\Taxonomy\View\Category;
+
+use Appto\Shared\View\View;
 
 /**
  * @author  Alfredo Melendres <alfredo.melendres@gmail.com>
@@ -14,7 +16,7 @@ namespace Appto\Taxonomy\View;
  *     )
  * )
  **/
-class CategoryView
+class CategoryView implements View
 {
     /**
      * @OA\Property(format="uuid")

@@ -5,7 +5,7 @@ namespace Appto\Taxonomy\Infrastructure\Api\Category;
 
 use Appto\Taxonomy\Domain\Category\Category;
 use Appto\Taxonomy\Domain\Category\CategoryRepository;
-use Appto\Taxonomy\View\CategoryView;
+use Appto\Taxonomy\View\Category\CategoryView;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;

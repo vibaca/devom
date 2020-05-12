@@ -9,11 +9,12 @@ framework:
                     - doctrine_transaction
             query.bus:
                 middleware:
-                    - validation
+                    - 'Appto\Common\Infrastructure\Symfony\Messenger\FailureCatcherMiddleware'
+#                    - validation
             event.bus:
                 default_middleware: allow_no_handlers
                 middleware:
-                    - validation
+#                    - validation
 
         # Uncomment this (and the failed transport below) to send failed messages to this transport for later handling.
         # failure_transport: failed
@@ -27,3 +28,11 @@ framework:
         routing:
             # Route your messages to the transports
             # 'App\Message\YourMessage': async
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    Appto\Common\Infrastructure\Symfony\Messenger\FailureCatcherMiddleware: ~

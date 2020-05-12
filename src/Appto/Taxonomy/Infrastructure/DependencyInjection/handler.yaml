@@ -10,3 +10,9 @@ services:
 #        public: true
         tags:
             - { name: messenger.message_handler, bus: command.bus }
+
+    Appto\Taxonomy\Application\Query\Category\:
+        resource: '%kernel.project_dir%/src/Appto/Taxonomy/Application/Query/Category/*QueryHandler.php'
+        autoconfigure: false
+        tags:
+            - { name: messenger.message_handler, bus: query.bus }
