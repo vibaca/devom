@@ -32,6 +32,16 @@ class GetCategoryController extends AbstractController
      *     summary="get Category",
      *     description="get category",
      *     operationId="getCategory",
+     *      @OA\Parameter(
+     *          name="id",
+     *          in="path",
+     *          description="ID of category to return",
+     *          required=true,
+     *              @OA\Schema(
+     *                  type="string",
+     *                  format="uuid"
+     *              )
+     *      ),
      *     @OA\Response(
      *         response=200,
      *         description="Success",
@@ -42,7 +52,7 @@ class GetCategoryController extends AbstractController
      *     ),
      *     @OA\Response(
      *         response=400,
-     *         description="Invalid status value"
+     *         description="bad request"
      *     )
      * )
      */
