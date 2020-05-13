@@ -7,7 +7,7 @@
         <embedded name="id" class="Appto\Devotional\Domain\Devotional\DevotionalId" use-column-prefix="false"/>
         <embedded name="title" class="Appto\Devotional\Domain\Devotional\Title" use-column-prefix="false"/>
         <embedded name="content" class="Appto\Devotional\Domain\Devotional\Content" use-column-prefix="false"/>
-        <field name="contentReference" nullable="true"/>
+        <field name="bibleReading" nullable="true"/>
         <field name="audioUrl" nullable="true"/>
         <embedded name="authorId" class="Appto\Devotional\Domain\Publisher\AuthorId" use-column-prefix="false"/>
         <embedded name="publisherId" class="Appto\Devotional\Domain\Publisher\PublisherId" use-column-prefix="false"/>

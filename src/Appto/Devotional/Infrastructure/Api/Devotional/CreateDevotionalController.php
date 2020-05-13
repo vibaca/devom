@@ -57,7 +57,7 @@ class CreateDevotionalController extends AbstractController
             $body->devotionalId,
             $body->title,
             $body->content,
-            $body->contentReference,
+            $body->bibleReading,
             $body->audioUrl,
             $body->authorId,
             $body->publisherId,
