@@ -203,6 +203,12 @@
                     "content": {
                         "type": "string"
                     },
+                    "bibleReading": {
+                        "type": "string"
+                    },
+                    "audioUrl": {
+                        "type": "string"
+                    },
                     "authorId": {
                         "type": "string",
                         "format": "uuid"
