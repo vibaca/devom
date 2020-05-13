@@ -12,6 +12,8 @@ class Devotional
     private $title;
     private $passage;
     private $content;
+    private $contentReference;
+    private $audioUrl;
     private $authorId;
     private $publisherId;
     private $topics;
@@ -24,16 +26,20 @@ class Devotional
         DevotionalId $id,
         Title $title,
         Content $content,
+        ?string $contentReference=null,
+        ?string $audioUrl,
         AuthorId $authorId,
         PublisherId $publisherId,
         Passage $passage,
         ?array $topics
-    ) {
+) {
         $this->id = $id;
         $this->title = $title;
         $this->authorId = $authorId;
         $this->publisherId = $publisherId;
         $this->content = $content;
+        $this->contentReference = $contentReference;
+        $this->audioUrl = $audioUrl;
         $this->passage = $passage;
         $this->status = DevotionalStatus::created();
 
@@ -128,6 +134,16 @@ class Devotional
     public function content() : Content
     {
         return $this->content;
+    }
+
+    public function contentReference() : ?string
+    {
+        return $this->contentReference;
+    }
+
+    public function audioUrl() : ?string
+    {
+        return $this->audioUrl;
     }
 
     /**

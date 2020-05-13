@@ -315,6 +315,12 @@
                     "content": {
                         "type": "string"
                     },
+                    "contentReference": {
+                        "type": "string"
+                    },
+                    "audioUrl": {
+                        "type": "string"
+                    },
                     "author": {},
                     "publisher": {},
                     "topics": {
