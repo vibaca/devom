@@ -7,6 +7,7 @@ use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
 use Appto\Devotional\Domain\Devotional\Passage;
 use Appto\Devotional\Domain\Devotional\Title;
+use Appto\Devotional\Domain\Devotional\Url;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
 use Appto\Devotional\Domain\Topic\TopicId;
@@ -20,8 +21,8 @@ class DevotionalMother extends Mother
         string $id,
         string $title,
         string $content,
-        ?string $bibleReading=null,
-        ?string $audioUrl,
+        ?string $bibleReading,
+        string $audioUrl,
         string $authorId,
         string $publisherId,
         array $topics,
@@ -32,7 +33,7 @@ class DevotionalMother extends Mother
             new Title($title),
             new Content($content),
             $bibleReading,
-            $audioUrl,
+            new Url($audioUrl),
             new AuthorId($authorId),
             new PublisherId($publisherId),
             $passage,
@@ -47,7 +48,7 @@ class DevotionalMother extends Mother
             self::faker()->title,
             self::faker()->paragraph,
             self::faker()->paragraph,
-            self::faker()->paragraph,
+            self::faker()->url,
             self::faker()->uuid,
             self::faker()->uuid,
             CollectionMother::elements([UuidMother::class, 'random'], TopicId::class),

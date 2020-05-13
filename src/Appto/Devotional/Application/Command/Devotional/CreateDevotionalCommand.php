@@ -22,25 +22,25 @@ class CreateDevotionalCommand implements Command
      * @var null|TopicDefinition[] $topics
      */
     public function __construct(
-        string            $devotionalId,
-        string            $title,
-        string            $content,
-        ?string           $bibleReading=null,
-        ?string           $audioUrl,
-        string            $authorId,
-        string            $publisherId,
+        string $devotionalId,
+        string $title,
+        string $content,
+        ?string $bibleReading,
+        string $audioUrl,
+        string  $authorId,
+        string  $publisherId,
         PassageDefinition $passage,
-        ?array            $topics
+        ?array $topics
     ) {
-        $this->devotionalId     = $devotionalId;
-        $this->title            = $title;
-        $this->passage          = $passage;
-        $this->content          = $content;
+        $this->devotionalId = $devotionalId;
+        $this->title = $title;
+        $this->passage = $passage;
+        $this->content = $content;
         $this->bibleReading = $bibleReading;
-        $this->audioUrl         = $audioUrl;
-        $this->authorId         = $authorId;
-        $this->publisherId      = $publisherId;
-        $this->topics           = $topics;
+        $this->audioUrl = $audioUrl;
+        $this->authorId = $authorId;
+        $this->publisherId = $publisherId;
+        $this->topics = $topics;
     }
 
     public function devotionalId() : string

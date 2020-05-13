@@ -51,7 +51,7 @@ class DevotionalView implements View
 
     /**
      * @OA\Property()
-     * @var null|string
+     * @var string
      */
     public $audioUrl;
 
@@ -83,27 +83,27 @@ class DevotionalView implements View
      * @params TopicView[] $topics
      */
     public function __construct(
-        string         $id,
-        string         $title,
-        PassageView    $passage,
-        string         $content,
-        ?string        $bibleReading=null,
-        ?string        $audioUrl,
-        array          $topics,
-        int            $status,
-        ?AuthorView    $author,
+        string $id,
+        string $title,
+        PassageView $passage,
+        string $content,
+        ?string $bibleReading,
+        string $audioUrl,
+        array $topics,
+        int $status,
+        ?AuthorView $author,
         ?PublisherView $publisher
     ) {
-        $this->id               = $id;
-        $this->title            = $title;
-        $this->passage          = $passage;
-        $this->content          = $content;
+        $this->id = $id;
+        $this->title = $title;
+        $this->passage = $passage;
+        $this->content = $content;
         $this->bibleReading = $bibleReading;
-        $this->audioUrl         = $audioUrl;
-        $this->author           = $author;
-        $this->publisher        = $publisher;
-        $this->topics           = $topics;
-        $this->status           = $status;
+        $this->audioUrl = $audioUrl;
+        $this->author = $author;
+        $this->publisher = $publisher;
+        $this->topics = $topics;
+        $this->status = $status;
     }
 
 }

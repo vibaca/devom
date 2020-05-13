@@ -27,7 +27,7 @@ class Devotional
         Title $title,
         Content $content,
         ?string $bibleReading,
-        ?string $audioUrl,
+        Url $audioUrl,
         AuthorId $authorId,
         PublisherId $publisherId,
         Passage $passage,
@@ -141,7 +141,7 @@ class Devotional
         return $this->bibleReading;
     }
 
-    public function audioUrl() : ?string
+    public function audioUrl() : Url
     {
         return $this->audioUrl;
     }

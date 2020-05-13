@@ -8,6 +8,7 @@ use Appto\Devotional\Domain\Devotional\DevotionalId;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
 use Appto\Devotional\Domain\Devotional\Passage;
 use Appto\Devotional\Domain\Devotional\Title;
+use Appto\Devotional\Domain\Devotional\Url;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
 use Appto\Devotional\Domain\Topic\TopicId;
@@ -29,8 +30,8 @@ class CreateDevotionalCommandHandler implements CommandHandler
                 new DevotionalId($command->devotionalId()),
                 new Title($command->title()),
                 new Content($command->content()),
-                new Content($command->bibleReading()),
-                new Content($command->audioUrl()),
+                $command->bibleReading(),
+                new Url($command->audioUrl()),
                 new AuthorId($command->authorId()),
                 new PublisherId($command->publisherId()),
                 !empty($command->passage())
