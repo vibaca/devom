@@ -66,10 +66,29 @@ class DevotionalMother extends Mother
             self::faker()->title,
             self::faker()->paragraph,
             self::faker()->paragraph,
-            self::faker()->paragraph,
+            self::faker()->url,
             self::faker()->uuid,
             self::faker()->uuid,
             $topics,
+            new Passage(
+                self::faker()->text,
+                self::faker()->word
+            )
+
+        );
+    }
+
+    public static function randomWithbibleReading(string $bibleReading) : Devotional
+    {
+        return self::create(
+            self::faker()->uuid,
+            self::faker()->title,
+            self::faker()->paragraph,
+            $bibleReading,
+            self::faker()->url,
+            self::faker()->uuid,
+            self::faker()->uuid,
+            CollectionMother::elements([UuidMother::class, 'random'], TopicId::class),
             new Passage(
                 self::faker()->text,
                 self::faker()->word

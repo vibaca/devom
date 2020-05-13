@@ -88,13 +88,13 @@ class DevotionalDefinition
         array $topics
     ) {
         $this->devotionalId = $devotionalId;
-        $this->title        = $title;
-        $this->passage      = $passage;
-        $this->content      = $content;
+        $this->title = $title;
+        $this->passage = $passage;
+        $this->content = $content;
         $this->bibleReading = $bibleReading;
-        $this->audioUrl     = $audioUrl;
-        $this->authorId     = $authorId;
-        $this->publisherId  = $publisherId;
-        $this->topics     = $topics;
+        $this->audioUrl = $audioUrl;
+        $this->authorId = $authorId;
+        $this->publisherId = $publisherId;
+        $this->topics = $topics;
     }
 }
