@@ -70,7 +70,49 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
         ($this->handler)($command);
     }
 
-    public function testShouldCreateDevotionalWithoutAudiourl() : void
+    public function testShouldCreateDevotionalAudioUrlWithHttp() : void
+    {
+        $devotional = DevotionalMother::randomWithAudioUrl('http://www.bible.com');
+
+        $command = new CreateDevotionalCommand(
+            $devotional->id(),
+            $devotional->title(),
+            $devotional->content(),
+            $devotional->bibleReading(),
+            $devotional->audioUrl(),
+            $devotional->authorId(),
+            $devotional->publisherId(),
+            new PassageDefinition($devotional->passage()->text(), $devotional->passage()->reference()),
+            $devotional->topics(),
+        );
+
+        $this->repository->itShouldSave($devotional);
+
+        ($this->handler)($command);
+    }
+
+    public function testShouldCreateDevotionalAudioUrlWithHttps() : void
+    {
+        $devotional = DevotionalMother::randomWithAudioUrl('https://www.bible.com');
+
+        $command = new CreateDevotionalCommand(
+            $devotional->id(),
+            $devotional->title(),
+            $devotional->content(),
+            $devotional->bibleReading(),
+            $devotional->audioUrl(),
+            $devotional->authorId(),
+            $devotional->publisherId(),
+            new PassageDefinition($devotional->passage()->text(), $devotional->passage()->reference()),
+            $devotional->topics(),
+        );
+
+        $this->repository->itShouldSave($devotional);
+
+        ($this->handler)($command);
+    }
+
+    public function testShouldCreateDevotionalWithoutAudioUrl() : void
     {
         $devotional = DevotionalMother::randomWithAudioUrl(null);
 

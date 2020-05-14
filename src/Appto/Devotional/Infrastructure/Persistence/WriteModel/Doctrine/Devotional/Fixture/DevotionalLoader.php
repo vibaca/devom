@@ -32,7 +32,7 @@ class DevotionalLoader extends FixtureLoader
                 }
             }
 
-                $devotional = new Devotional(
+            $devotional = new Devotional(
                 new DevotionalId($id),
                 new Title($data['title']),
                 new Content($data['content']),

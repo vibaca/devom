@@ -45,7 +45,7 @@ devotional:
               firmeza. Antes bien, creced en la gracia y el conocimiento de nuestros Señor y Salvador
               Jesucristo. A él sea gloria ahora y hasta el día de la eternidad. Amén” (3:17, 18).'
     bibleReading:
-    audioUrl:
+    audioUrl: 'http://www.bible.com'
     authorId: 'eeef78ed-043e-40db-9eae-8a0d77950ceb'
     publisherId: 'e5f12936-1339-4dbc-b339-fb0ba42b13a9'
     topicIds:
@@ -95,7 +95,7 @@ devotional:
               es la persona que rechaza al Salvador. El amor nuestro hacía la persona perdida es un
               vivo reflejo del amor de Dios.'
     bibleReading: 'Romanos 10:1-5'
-    audioUrl:
+    audioUrl: 'https://www.bible.com'
     authorId: 'eeef78ed-043e-40db-9eae-8a0d77950ceb'
     publisherId: 'e5f12936-1339-4dbc-b339-fb0ba42b13a9'
     topicIds:
@@ -147,7 +147,7 @@ devotional:
               pero seguimos orando y predicando. Al tiempo señalado cosecharemos, si no
               desfallecemos (Gal. 6:9).'
     bibleReading:
-    audioUrl: 'www.link.com'
+    audioUrl:
     authorId: 'eeef78ed-043e-40db-9eae-8a0d77950ceb'
     publisherId: 'e5f12936-1339-4dbc-b339-fb0ba42b13a9'
     topicIds:
@@ -294,7 +294,7 @@ devotional:
               “Alabad al Dios de los cielos, porque para siempre es su misericordia” (Salmo
               136:26).'
     bibleReading: 'Romanos 9:11-18'
-    audioUrl: 'bible.com'
+    audioUrl:
     authorId: 'eeef78ed-043e-40db-9eae-8a0d77950ceb'
     publisherId: 'e5f12936-1339-4dbc-b339-fb0ba42b13a9'
     topicIds:
