@@ -1,0 +1,49 @@
+<?php
+
+namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Plan\Fixture;
+
+use Appto\Common\Domain\DateTime\Year;
+use Appto\Devotional\Domain\Devotional\DevotionalId;
+use Appto\Devotional\Domain\Plan\PlanId;
+use Appto\Devotional\Domain\Plan\YearlyPlan;
+use Appto\Common\Infrastructure\Persistence\Doctrine\FixtureLoader;
+use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
+use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\Yaml\Yaml;
+
+class PlanLoader extends FixtureLoader implements FixtureGroupInterface
+{
+    public const REFERENCE = 'yearly_plan';
+
+    public function load(ObjectManager $manager)
+    {
+        $content = Yaml::parseFile(\dirname(__DIR__).'/Fixture/dev.yml');
+
+        foreach ($content[self::REFERENCE] as $id => $data) {
+            $plan = new YearlyPlan(
+                new PlanId($id),
+                new Year($data['year'])
+            );
+
+            array_map(
+                function ($dailyDevotional) use ($plan) {
+                    $plan->addDevotional(
+                        new DevotionalId($dailyDevotional['devotional_id']),
+                        $dailyDevotional['day']
+                    );
+                },
+                $data['devotionals'] ?? []
+            );
+
+            $manager->persist($plan);
+            $this->addReference(self::REFERENCE.'_'.$id, $plan);
+        }
+
+        $manager->flush();
+    }
+
+    public static function getGroups() : array
+    {
+        return ['devotional', 'plan'];
+    }
+}
