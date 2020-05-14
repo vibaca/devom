@@ -82,7 +82,7 @@ class DevotionalDefinition
         PassageDefinition $passage,
         string $content,
         ?string $bibleReading,
-        string $audioUrl,
+        ?string $audioUrl,
         string $authorId,
         string $publisherId,
         array $topics

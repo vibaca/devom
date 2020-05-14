@@ -51,7 +51,7 @@ class DevotionalView implements View
 
     /**
      * @OA\Property()
-     * @var string
+     * @var null|string
      */
     public $audioUrl;
 
@@ -88,7 +88,7 @@ class DevotionalView implements View
         PassageView $passage,
         string $content,
         ?string $bibleReading,
-        string $audioUrl,
+        ?string $audioUrl,
         array $topics,
         int $status,
         ?AuthorView $author,

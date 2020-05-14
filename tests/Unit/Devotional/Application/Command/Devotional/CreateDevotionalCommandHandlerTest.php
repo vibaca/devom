@@ -70,6 +70,27 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
         ($this->handler)($command);
     }
 
+    public function testShouldCreateDevotionalWithoutAudiourl() : void
+    {
+        $devotional = DevotionalMother::randomWithAudioUrl('');
+
+        $command = new CreateDevotionalCommand(
+            $devotional->id(),
+            $devotional->title(),
+            $devotional->content(),
+            $devotional->bibleReading(),
+            $devotional->audioUrl(),
+            $devotional->authorId(),
+            $devotional->publisherId(),
+            new PassageDefinition($devotional->passage()->text(), $devotional->passage()->reference()),
+            $devotional->topics(),
+        );
+
+        $this->repository->itShouldSave($devotional);
+
+        ($this->handler)($command);
+    }
+
     public function testShouldCreateDevotionalWithAllData() : void
     {
         $devotional = DevotionalMother::random();

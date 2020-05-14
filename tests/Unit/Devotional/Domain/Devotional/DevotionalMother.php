@@ -22,7 +22,7 @@ class DevotionalMother extends Mother
         string $title,
         string $content,
         ?string $bibleReading,
-        string $audioUrl,
+        ?string $audioUrl,
         string $authorId,
         string $publisherId,
         array $topics,
@@ -93,7 +93,24 @@ class DevotionalMother extends Mother
                 self::faker()->text,
                 self::faker()->word
             )
+        );
+    }
 
+    public static function randomWithAudioUrl(string $audioUrl) : Devotional
+    {
+        return self::create(
+            self::faker()->uuid,
+            self::faker()->title,
+            self::faker()->paragraph,
+            self::faker()->paragraph,
+            $audioUrl,
+            self::faker()->uuid,
+            self::faker()->uuid,
+            CollectionMother::elements([UuidMother::class, 'random'], TopicId::class),
+            new Passage(
+                self::faker()->text,
+                self::faker()->word
+            )
         );
     }
 }
