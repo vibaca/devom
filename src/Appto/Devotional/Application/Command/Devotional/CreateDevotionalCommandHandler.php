@@ -31,7 +31,7 @@ class CreateDevotionalCommandHandler implements CommandHandler
                 new Title($command->title()),
                 new Content($command->content()),
                 $command->bibleReading(),
-                new Url($command->audioUrl()),
+                $command->audioUrl() ? new Url($command->audioUrl()): null,
                 new AuthorId($command->authorId()),
                 new PublisherId($command->publisherId()),
                 !empty($command->passage())

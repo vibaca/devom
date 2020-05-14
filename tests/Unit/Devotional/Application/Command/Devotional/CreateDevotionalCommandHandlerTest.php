@@ -51,7 +51,7 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
 
     public function testShouldCreateDevotionalWithoutBibleReading() : void
     {
-        $devotional = DevotionalMother::randomWithbibleReading('');
+        $devotional = DevotionalMother::randomWithBibleReading(null);
 
         $command = new CreateDevotionalCommand(
             $devotional->id(),
@@ -72,7 +72,7 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
 
     public function testShouldCreateDevotionalWithoutAudiourl() : void
     {
-        $devotional = DevotionalMother::randomWithAudioUrl('');
+        $devotional = DevotionalMother::randomWithAudioUrl(null);
 
         $command = new CreateDevotionalCommand(
             $devotional->id(),

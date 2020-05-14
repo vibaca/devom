@@ -33,7 +33,7 @@ class DevotionalMother extends Mother
             new Title($title),
             new Content($content),
             $bibleReading,
-            new Url($audioUrl),
+            $audioUrl ? new Url($audioUrl): null,
             new AuthorId($authorId),
             new PublisherId($publisherId),
             $passage,
@@ -78,7 +78,7 @@ class DevotionalMother extends Mother
         );
     }
 
-    public static function randomWithbibleReading(string $bibleReading) : Devotional
+    public static function randomWithBibleReading(?string $bibleReading) : Devotional
     {
         return self::create(
             self::faker()->uuid,
@@ -96,7 +96,7 @@ class DevotionalMother extends Mother
         );
     }
 
-    public static function randomWithAudioUrl(string $audioUrl) : Devotional
+    public static function randomWithAudioUrl(?string $audioUrl) : Devotional
     {
         return self::create(
             self::faker()->uuid,
