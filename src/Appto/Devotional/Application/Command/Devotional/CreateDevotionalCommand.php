@@ -12,6 +12,8 @@ class CreateDevotionalCommand implements Command
     private $title;
     private $passage;
     private $content;
+    private $bibleReading;
+    private $audioUrl;
     private $authorId;
     private $publisherId;
     private $topics;
@@ -23,18 +25,22 @@ class CreateDevotionalCommand implements Command
         string $devotionalId,
         string $title,
         string $content,
+        ?string $bibleReading,
+        ?string $audioUrl,
         string $authorId,
         string $publisherId,
         PassageDefinition $passage,
         ?array $topics
     ) {
         $this->devotionalId = $devotionalId;
-        $this->title        = $title;
-        $this->passage      = $passage;
-        $this->content      = $content;
-        $this->authorId     = $authorId;
-        $this->publisherId  = $publisherId;
-        $this->topics       = $topics;
+        $this->title = $title;
+        $this->passage = $passage;
+        $this->content = $content;
+        $this->bibleReading = $bibleReading;
+        $this->audioUrl = $audioUrl;
+        $this->authorId = $authorId;
+        $this->publisherId = $publisherId;
+        $this->topics = $topics;
     }
 
     public function devotionalId() : string
@@ -55,6 +61,16 @@ class CreateDevotionalCommand implements Command
     public function content() : string
     {
         return $this->content;
+    }
+
+    public function bibleReading() : ?string
+    {
+        return $this->bibleReading;
+    }
+
+    public function audioUrl() : ?string
+    {
+        return $this->audioUrl;
     }
 
     public function authorId() : string

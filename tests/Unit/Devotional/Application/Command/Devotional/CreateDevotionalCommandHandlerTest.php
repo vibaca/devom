@@ -36,6 +36,50 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
             $devotional->id(),
             $devotional->title(),
             $devotional->content(),
+            $devotional->bibleReading(),
+            $devotional->audioUrl(),
+            $devotional->authorId(),
+            $devotional->publisherId(),
+            new PassageDefinition($devotional->passage()->text(), $devotional->passage()->reference()),
+            $devotional->topics(),
+        );
+
+        $this->repository->itShouldSave($devotional);
+
+        ($this->handler)($command);
+    }
+
+    public function testShouldCreateDevotionalWithoutBibleReading() : void
+    {
+        $devotional = DevotionalMother::randomWithBibleReading(null);
+
+        $command = new CreateDevotionalCommand(
+            $devotional->id(),
+            $devotional->title(),
+            $devotional->content(),
+            $devotional->bibleReading(),
+            $devotional->audioUrl(),
+            $devotional->authorId(),
+            $devotional->publisherId(),
+            new PassageDefinition($devotional->passage()->text(), $devotional->passage()->reference()),
+            $devotional->topics(),
+        );
+
+        $this->repository->itShouldSave($devotional);
+
+        ($this->handler)($command);
+    }
+
+    public function testShouldCreateDevotionalWithoutAudioUrl() : void
+    {
+        $devotional = DevotionalMother::randomWithAudioUrl(null);
+
+        $command = new CreateDevotionalCommand(
+            $devotional->id(),
+            $devotional->title(),
+            $devotional->content(),
+            $devotional->bibleReading(),
+            $devotional->audioUrl(),
             $devotional->authorId(),
             $devotional->publisherId(),
             new PassageDefinition($devotional->passage()->text(), $devotional->passage()->reference()),
@@ -55,6 +99,8 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
             $devotional->id(),
             $devotional->title(),
             $devotional->content(),
+            $devotional->bibleReading(),
+            $devotional->audioUrl(),
             $devotional->authorId(),
             $devotional->publisherId(),
             new PassageDefinition($devotional->passage()->text(), $devotional->passage()->reference()),

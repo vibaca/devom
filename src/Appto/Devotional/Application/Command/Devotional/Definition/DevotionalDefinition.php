@@ -11,7 +11,7 @@ use OpenApi\Annotations as OA;
  * @OA\Schema(
  *     title="Devotional model",
  *     description="Devotional model",
- *     required={"devotionalId", "title", "content", "authorId", "publisherId"},
+ *     required={"devotionalId", "title", "content","authorId", "publisherId"},
  *     @OA\Xml(
  *         name="devotional"
  *     )
@@ -42,6 +42,18 @@ class DevotionalDefinition
      * @var string
      */
     public $content;
+
+    /**
+     * @OA\Property()
+     * @var string
+     */
+    public $bibleReading;
+
+    /**
+     * @OA\Property()
+     * @var string
+     */
+    public $audioUrl;
     /**
      * @OA\Property(
      *     format="uuid",
@@ -69,16 +81,20 @@ class DevotionalDefinition
         string $title,
         PassageDefinition $passage,
         string $content,
+        ?string $bibleReading,
+        ?string $audioUrl,
         string $authorId,
         string $publisherId,
         array $topics
     ) {
         $this->devotionalId = $devotionalId;
-        $this->title        = $title;
-        $this->passage      = $passage;
-        $this->content      = $content;
-        $this->authorId     = $authorId;
-        $this->publisherId  = $publisherId;
-        $this->topics     = $topics;
+        $this->title = $title;
+        $this->passage = $passage;
+        $this->content = $content;
+        $this->bibleReading = $bibleReading;
+        $this->audioUrl = $audioUrl;
+        $this->authorId = $authorId;
+        $this->publisherId = $publisherId;
+        $this->topics = $topics;
     }
 }

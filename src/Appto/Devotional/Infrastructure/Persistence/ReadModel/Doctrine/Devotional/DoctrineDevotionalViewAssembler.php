@@ -25,6 +25,8 @@ class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
             $devotional->title(),
             new PassageView($devotional->passage()->text(), $devotional->passage()->reference()),
             $devotional->content(),
+            $devotional->bibleReading(),
+            $devotional->audioUrl() ? $devotional->audioUrl(): null,
             $this->assembleTopics($devotional->topics()),
             $devotional->status()->value(),
             null,

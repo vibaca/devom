@@ -7,6 +7,7 @@ use Appto\Devotional\Domain\Devotional\DevotionalId;
 use Appto\Devotional\Domain\Devotional\Title;
 use Appto\Devotional\Domain\Devotional\Passage;
 use Appto\Devotional\Domain\Devotional\Content;
+use Appto\Devotional\Domain\Devotional\Url;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
 use Appto\Devotional\Domain\Topic\TopicId;
@@ -31,10 +32,12 @@ class DevotionalLoader extends FixtureLoader
                 }
             }
 
-                $devotional = new Devotional(
+            $devotional = new Devotional(
                 new DevotionalId($id),
                 new Title($data['title']),
                 new Content($data['content']),
+                $data['bibleReading'],
+                $data['audioUrl'] ? new Url($data['audioUrl']): null,
                 new AuthorId($data['authorId']),
                 new PublisherId($data['publisherId']),
                 new Passage($data['text'], $data['reference']),

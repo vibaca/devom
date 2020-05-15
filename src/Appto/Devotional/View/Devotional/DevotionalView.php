@@ -45,6 +45,18 @@ class DevotionalView implements View
 
     /**
      * @OA\Property()
+     * @var null|string
+     */
+    public $bibleReading;
+
+    /**
+     * @OA\Property()
+     * @var null|string
+     */
+    public $audioUrl;
+
+    /**
+     * @OA\Property()
      * @var null|AuthorView
      */
     public $author;
@@ -75,6 +87,8 @@ class DevotionalView implements View
         string $title,
         PassageView $passage,
         string $content,
+        ?string $bibleReading,
+        ?string $audioUrl,
         array $topics,
         int $status,
         ?AuthorView $author,
@@ -84,6 +98,8 @@ class DevotionalView implements View
         $this->title = $title;
         $this->passage = $passage;
         $this->content = $content;
+        $this->bibleReading = $bibleReading;
+        $this->audioUrl = $audioUrl;
         $this->author = $author;
         $this->publisher = $publisher;
         $this->topics = $topics;

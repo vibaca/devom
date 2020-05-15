@@ -2,6 +2,7 @@
 
 namespace Appto\Devotional\Domain\Devotional;
 
+use Appto\Common\Domain\Nullable;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
 use Appto\Devotional\Domain\Topic\TopicId;
@@ -12,6 +13,8 @@ class Devotional
     private $title;
     private $passage;
     private $content;
+    private $bibleReading;
+    private $audioUrl;
     private $authorId;
     private $publisherId;
     private $topics;
@@ -24,16 +27,20 @@ class Devotional
         DevotionalId $id,
         Title $title,
         Content $content,
+        ?string $bibleReading,
+        ?Url $audioUrl,
         AuthorId $authorId,
         PublisherId $publisherId,
         Passage $passage,
         ?array $topics
-    ) {
+) {
         $this->id = $id;
         $this->title = $title;
         $this->authorId = $authorId;
         $this->publisherId = $publisherId;
         $this->content = $content;
+        $this->bibleReading = $bibleReading;
+        $this->audioUrl = $audioUrl;
         $this->passage = $passage;
         $this->status = DevotionalStatus::created();
 
@@ -98,6 +105,10 @@ class Devotional
             },
             $this->topics
         );
+
+        if($this->audioUrl instanceof Nullable && $this->audioUrl->isNull()){
+            $this->audioUrl =  null;
+        }
     }
 
     public function id() : DevotionalId
@@ -128,6 +139,16 @@ class Devotional
     public function content() : Content
     {
         return $this->content;
+    }
+
+    public function bibleReading() : ?string
+    {
+        return $this->bibleReading;
+    }
+
+    public function audioUrl() : ?Url
+    {
+        return $this->audioUrl;
     }
 
     /**
