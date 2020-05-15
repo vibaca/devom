@@ -27,8 +27,8 @@ class CreateDevotionalCommand implements Command
         string $content,
         ?string $bibleReading,
         ?string $audioUrl,
-        string  $authorId,
-        string  $publisherId,
+        string $authorId,
+        string $publisherId,
         PassageDefinition $passage,
         ?array $topics
     ) {
