@@ -2,6 +2,7 @@
 
 namespace Appto\Devotional\Domain\Devotional;
 
+use Appto\Common\Domain\Nullable;
 use Appto\Devotional\Domain\Publisher\AuthorId;
 use Appto\Devotional\Domain\Publisher\PublisherId;
 use Appto\Devotional\Domain\Topic\TopicId;
@@ -104,6 +105,10 @@ class Devotional
             },
             $this->topics
         );
+
+        if($this->audioUrl instanceof Nullable && $this->audioUrl->isNull()){
+            $this->audioUrl =  null;
+        }
     }
 
     public function id() : DevotionalId
