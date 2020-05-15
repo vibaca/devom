@@ -3,9 +3,6 @@
 namespace Appto\Devotional\Domain\Devotional;
 
 use Appto\Common\Domain\Nullable;
-use Appto\Devotional\Domain\Publisher\AuthorId;
-use Appto\Devotional\Domain\Publisher\PublisherId;
-use Appto\Devotional\Domain\Topic\TopicId;
 
 class Devotional
 {
@@ -33,7 +30,7 @@ class Devotional
         PublisherId $publisherId,
         Passage $passage,
         ?array $topics
-) {
+    ) {
         $this->id = $id;
         $this->title = $title;
         $this->authorId = $authorId;

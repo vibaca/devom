@@ -2,7 +2,7 @@
                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
                           https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
-        <embeddable name="Appto\Devotional\Domain\Publisher\AuthorId">
-                <field name="value" type="guid" column="author_id" />
-        </embeddable>
+    <embeddable name="Appto\Devotional\Domain\Devotional\TopicId">
+        <field name="value" type="guid" column="topic_id" />
+    </embeddable>
 </doctrine-mapping>

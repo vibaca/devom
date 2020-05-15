@@ -4,7 +4,6 @@ namespace Appto\Devotional\Domain\Plan;
 
 use Appto\Common\Domain\DateTime\Year;
 use Appto\Common\Domain\DateTime\YearlyDay;
-use Appto\Devotional\Domain\Devotional\DevotionalId;
 
 class YearlyPlan
 {

@@ -32,16 +32,16 @@ doctrine:
                 prefix: Appto\Common\Domain
                 is_bundle: false
 
-#            devotional_devotional:
-#                type: xml
-#                dir: "%kernel.root_dir%/../../../Appto/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/devotional/Entity/Mapping"
-#                prefix: Appto\Devotional\Domain\Devotional
-#                is_bundle: false
+            devotional_devotional:
+                type: xml
+                dir: "%kernel.root_dir%/../../../Appto/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/Devotional/Entity/Mapping"
+                prefix: Appto\Devotional\Domain\Devotional
+                is_bundle: false
 
             devotional_plan:
                 type: xml
                 dir: "%kernel.root_dir%/../../../Appto/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/Plan/Entity/Mapping"
-                prefix: Appto\Devotional\Domain
+                prefix: Appto\Devotional\Domain\Plan
                 is_bundle: false
 
             taxonomy_category:

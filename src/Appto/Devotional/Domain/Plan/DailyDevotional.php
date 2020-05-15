@@ -3,7 +3,6 @@
 namespace Appto\Devotional\Domain\Plan;
 
 use Appto\Common\Domain\DateTime\YearlyDay;
-use Appto\Devotional\Domain\Devotional\DevotionalId;
 
 class DailyDevotional
 {

@@ -3,7 +3,7 @@
 namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Plan\Fixture;
 
 use Appto\Common\Domain\DateTime\Year;
-use Appto\Devotional\Domain\Devotional\DevotionalId;
+use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Appto\Common\Infrastructure\Persistence\Doctrine\FixtureLoader;
