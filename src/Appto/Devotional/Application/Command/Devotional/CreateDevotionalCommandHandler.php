@@ -9,9 +9,9 @@ use Appto\Devotional\Domain\Devotional\DevotionalRepository;
 use Appto\Devotional\Domain\Devotional\Passage;
 use Appto\Devotional\Domain\Devotional\Title;
 use Appto\Devotional\Domain\Devotional\Url;
-use Appto\Devotional\Domain\Publisher\AuthorId;
-use Appto\Devotional\Domain\Publisher\PublisherId;
-use Appto\Devotional\Domain\Topic\TopicId;
+use Appto\Devotional\Domain\Devotional\AuthorId;
+use Appto\Devotional\Domain\Devotional\PublisherId;
+use Appto\Devotional\Domain\Devotional\TopicId;
 use Appto\Shared\Application\Command\CommandHandler;
 
 class CreateDevotionalCommandHandler implements CommandHandler

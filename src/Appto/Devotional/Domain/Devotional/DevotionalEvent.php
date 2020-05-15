@@ -2,7 +2,6 @@
 
 namespace Appto\Devotional\Domain\Devotional;
 
-use Appto\Devotional\Domain\Publisher\PublisherId;
 use Appto\Shared\Domain\DomainEvent;
 use DateTime;
 use DateTimeInterface;
