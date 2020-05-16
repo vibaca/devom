@@ -66,12 +66,12 @@
                     "content": {
                         "application/xml": {
                             "schema": {
-                                "$ref": "#/components/schemas/DevotionalDefinition"
+                                "$ref": "#/components/schemas/DevotionalView"
                             }
                         },
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/DevotionalDefinition"
+                                "$ref": "#/components/schemas/DevotionalView"
                             }
                         }
                     }
@@ -179,76 +179,6 @@
     },
     "components": {
         "schemas": {
-            "DevotionalDefinition": {
-                "title": "Devotional model",
-                "description": "Devotional model",
-                "required": [
-                    "devotionalId",
-                    "title",
-                    "content",
-                    "authorId",
-                    "publisherId"
-                ],
-                "properties": {
-                    "devotionalId": {
-                        "type": "string",
-                        "format": "uuid"
-                    },
-                    "title": {
-                        "type": "string"
-                    },
-                    "passage": {
-                        "$ref": "#/components/schemas/PassageDefinition"
-                    },
-                    "content": {
-                        "type": "string"
-                    },
-                    "bibleReading": {
-                        "type": "string"
-                    },
-                    "audioUrl": {
-                        "type": "string"
-                    },
-                    "authorId": {
-                        "type": "string",
-                        "format": "uuid"
-                    },
-                    "publisherId": {
-                        "type": "string",
-                        "format": "uuid"
-                    },
-                    "topics": {
-                        "type": "array",
-                        "items": {
-                            "type": "string"
-                        }
-                    }
-                },
-                "type": "object",
-                "xml": {
-                    "name": "devotional"
-                }
-            },
-            "PassageDefinition": {
-                "title": "Devotional passage",
-                "description": "Devotional passage",
-                "required": [
-                    "text",
-                    "reference"
-                ],
-                "properties": {
-                    "text": {
-                        "type": "string"
-                    },
-                    "reference": {
-                        "type": "string"
-                    }
-                },
-                "type": "object",
-                "xml": {
-                    "name": "passage"
-                }
-            },
             "PassageReferenceDefinition": {
                 "title": "Passage reference",
                 "description": "Passage reference",
