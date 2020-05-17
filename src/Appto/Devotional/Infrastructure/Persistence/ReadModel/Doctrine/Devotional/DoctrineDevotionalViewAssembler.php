@@ -29,8 +29,8 @@ class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
             $devotional->audioUrl() ? $devotional->audioUrl(): null,
             $this->assembleTopics($devotional->topics()),
             $devotional->status()->value(),
-            null,
-            null
+            $devotional->authorId(),
+            $devotional->publisherId()
         );
     }
 

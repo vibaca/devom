@@ -2,16 +2,15 @@
 
 namespace Appto\Devotional\View\Devotional;
 
-use Appto\Devotional\View\Publisher\AuthorView;
-use Appto\Devotional\View\Publisher\PublisherView;
 use Appto\Shared\View\View;
 
 /**
  * @author  Alfredo Melendres <alfredo.melendres@gmail.com>
  *
  * @OA\Schema(
- *     title="DevotionalView model",
+ *     title="Devotional model",
  *     description="Devotional model",
+ *     required={"id", "title", "content","authorId", "publisherId"},
  *     @OA\Xml(
  *         name="devotionalView"
  *     )
@@ -56,20 +55,24 @@ class DevotionalView implements View
     public $audioUrl;
 
     /**
-     * @OA\Property()
-     * @var null|AuthorView
+     * @OA\Property(
+     *     format="uuid",
+     * )
+     * @var string
      */
-    public $author;
+    public $authorId;
+
+    /**
+     * @OA\Property(
+     *     format="uuid",
+     * )
+     * @var string
+     */
+    public $publisherId;
 
     /**
      * @OA\Property()
-     * @var null|PublisherView
-     */
-    public $publisher;
-
-    /**
-     * @OA\Property()
-     * @var TopicView[]
+     * @var string[]
      */
     public $topics;
 
@@ -79,9 +82,6 @@ class DevotionalView implements View
      */
     public $status;
 
-    /**
-     * @params TopicView[] $topics
-     */
     public function __construct(
         string $id,
         string $title,
@@ -91,8 +91,8 @@ class DevotionalView implements View
         ?string $audioUrl,
         array $topics,
         int $status,
-        ?AuthorView $author,
-        ?PublisherView $publisher
+        string $authorId,
+        string $publisherId
     ) {
         $this->id = $id;
         $this->title = $title;
@@ -100,8 +100,8 @@ class DevotionalView implements View
         $this->content = $content;
         $this->bibleReading = $bibleReading;
         $this->audioUrl = $audioUrl;
-        $this->author = $author;
-        $this->publisher = $publisher;
+        $this->authorId = $authorId;
+        $this->publisherId = $publisherId;
         $this->topics = $topics;
         $this->status = $status;
     }

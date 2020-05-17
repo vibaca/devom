@@ -66,12 +66,12 @@
                     "content": {
                         "application/xml": {
                             "schema": {
-                                "$ref": "#/components/schemas/DevotionalDefinition"
+                                "$ref": "#/components/schemas/DevotionalView"
                             }
                         },
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/DevotionalDefinition"
+                                "$ref": "#/components/schemas/DevotionalView"
                             }
                         }
                     }
@@ -179,18 +179,18 @@
     },
     "components": {
         "schemas": {
-            "DevotionalDefinition": {
+            "DevotionalView": {
                 "title": "Devotional model",
                 "description": "Devotional model",
                 "required": [
-                    "devotionalId",
+                    "id",
                     "title",
                     "content",
                     "authorId",
                     "publisherId"
                 ],
                 "properties": {
-                    "devotionalId": {
+                    "id": {
                         "type": "string",
                         "format": "uuid"
                     },
@@ -198,7 +198,7 @@
                         "type": "string"
                     },
                     "passage": {
-                        "$ref": "#/components/schemas/PassageDefinition"
+                        "$ref": "#/components/schemas/PassageView"
                     },
                     "content": {
                         "type": "string"
@@ -222,118 +222,6 @@
                         "items": {
                             "type": "string"
                         }
-                    }
-                },
-                "type": "object",
-                "xml": {
-                    "name": "devotional"
-                }
-            },
-            "PassageDefinition": {
-                "title": "Devotional passage",
-                "description": "Devotional passage",
-                "required": [
-                    "text",
-                    "reference"
-                ],
-                "properties": {
-                    "text": {
-                        "type": "string"
-                    },
-                    "reference": {
-                        "type": "string"
-                    }
-                },
-                "type": "object",
-                "xml": {
-                    "name": "passage"
-                }
-            },
-            "PassageReferenceDefinition": {
-                "title": "Passage reference",
-                "description": "Passage reference",
-                "required": [
-                    "bookName",
-                    "chapterNumber",
-                    "verseReference",
-                    "versionId"
-                ],
-                "properties": {
-                    "bookName": {
-                        "type": "string"
-                    },
-                    "chapterNumber": {
-                        "type": "integer"
-                    },
-                    "verseReference": {
-                        "type": "string"
-                    },
-                    "versionId": {
-                        "type": "string"
-                    }
-                },
-                "type": "object",
-                "xml": {
-                    "name": "passageReference"
-                },
-                "example": {
-                    "bookName": "Mateo",
-                    "chapterNumber": 6,
-                    "verseReference": "36",
-                    "versionId": "RV1960"
-                }
-            },
-            "TopicDefinition": {
-                "title": "Devotional Topic",
-                "description": "Devotional Topic Model",
-                "required": [
-                    "id",
-                    "title"
-                ],
-                "properties": {
-                    "id": {
-                        "type": "string",
-                        "format": "uuid"
-                    },
-                    "title": {
-                        "type": "string"
-                    }
-                },
-                "type": "object",
-                "xml": {
-                    "name": "topic"
-                }
-            },
-            "DevotionalView": {
-                "title": "DevotionalView model",
-                "description": "Devotional model",
-                "properties": {
-                    "id": {
-                        "type": "string",
-                        "format": "uuid"
-                    },
-                    "title": {
-                        "type": "string"
-                    },
-                    "passage": {
-                        "$ref": "#/components/schemas/PassageView"
-                    },
-                    "content": {
-                        "type": "string"
-                    },
-                    "bibleReading": {
-                        "type": "string"
-                    },
-                    "audioUrl": {
-                        "type": "string"
-                    },
-                    "author": {},
-                    "publisher": {},
-                    "topics": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/TopicView"
-                        }
                     },
                     "status": {
                         "type": "integer"
@@ -345,8 +233,12 @@
                 }
             },
             "PassageView": {
-                "title": "PassageView model",
-                "description": "PassageView model",
+                "title": "Devotional passage",
+                "description": "Devotional passage",
+                "required": [
+                    "text",
+                    "reference"
+                ],
                 "properties": {
                     "text": {
                         "type": "string"

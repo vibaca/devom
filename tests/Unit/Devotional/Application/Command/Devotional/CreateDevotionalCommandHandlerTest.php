@@ -4,9 +4,9 @@ namespace Appto\Tests\Unit\Devotional\Application\Command\Devotional;
 
 use Appto\Devotional\Application\Command\Devotional\CreateDevotionalCommand;
 use Appto\Devotional\Application\Command\Devotional\CreateDevotionalCommandHandler;
-use Appto\Devotional\Application\Command\Devotional\Definition\PassageDefinition;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
 use Appto\Devotional\Domain\Topic\Topic;
+use Appto\Devotional\View\Devotional\PassageView;
 use Appto\Tests\Unit\Devotional\Domain\Devotional\DevotionalMother;
 use Appto\Tests\Unit\Devotional\Infrastructure\Persistence\DevotionalRepositoryMock;
 use Appto\Tests\Unit\HandlerUnitTest;
@@ -40,7 +40,7 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
             $devotional->audioUrl(),
             $devotional->authorId(),
             $devotional->publisherId(),
-            new PassageDefinition($devotional->passage()->text(), $devotional->passage()->reference()),
+            new PassageView($devotional->passage()->text(), $devotional->passage()->reference()),
             $devotional->topics(),
         );
 
@@ -61,7 +61,7 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
             $devotional->audioUrl(),
             $devotional->authorId(),
             $devotional->publisherId(),
-            new PassageDefinition($devotional->passage()->text(), $devotional->passage()->reference()),
+            new PassageView($devotional->passage()->text(), $devotional->passage()->reference()),
             $devotional->topics(),
         );
 
@@ -82,7 +82,7 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
             $devotional->audioUrl(),
             $devotional->authorId(),
             $devotional->publisherId(),
-            new PassageDefinition($devotional->passage()->text(), $devotional->passage()->reference()),
+            new PassageView($devotional->passage()->text(), $devotional->passage()->reference()),
             $devotional->topics(),
         );
 
@@ -103,7 +103,7 @@ class CreateDevotionalCommandHandlerTest extends HandlerUnitTest
             $devotional->audioUrl(),
             $devotional->authorId(),
             $devotional->publisherId(),
-            new PassageDefinition($devotional->passage()->text(), $devotional->passage()->reference()),
+            new PassageView($devotional->passage()->text(), $devotional->passage()->reference()),
             $devotional->topics()
         );
 

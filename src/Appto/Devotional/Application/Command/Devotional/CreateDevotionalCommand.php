@@ -2,8 +2,8 @@
 
 namespace Appto\Devotional\Application\Command\Devotional;
 
-use Appto\Devotional\Application\Command\Devotional\Definition\PassageDefinition;
-use Appto\Devotional\Application\Command\Topic\Definition\TopicDefinition;
+use Appto\Devotional\View\Devotional\PassageView;
+use Appto\Devotional\View\Devotional\TopicView;
 use Appto\Shared\Application\Command\Command;
 
 class CreateDevotionalCommand implements Command
@@ -19,7 +19,7 @@ class CreateDevotionalCommand implements Command
     private $topics;
 
     /**
-     * @var null|TopicDefinition[] $topics
+     * @var null|TopicView[] $topics
      */
     public function __construct(
         string $devotionalId,
@@ -29,7 +29,7 @@ class CreateDevotionalCommand implements Command
         ?string $audioUrl,
         string $authorId,
         string $publisherId,
-        PassageDefinition $passage,
+        PassageView $passage,
         ?array $topics
     ) {
         $this->devotionalId = $devotionalId;
@@ -53,7 +53,7 @@ class CreateDevotionalCommand implements Command
         return $this->title;
     }
 
-    public function passage() : ?PassageDefinition
+    public function passage() : ?PassageView
     {
         return $this->passage;
     }

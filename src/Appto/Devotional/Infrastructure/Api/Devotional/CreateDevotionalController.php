@@ -3,9 +3,7 @@
 namespace Appto\Devotional\Infrastructure\Api\Devotional;
 
 use Appto\Devotional\Application\Command\Devotional\CreateDevotionalCommand;
-use Appto\Devotional\Application\Command\Devotional\Definition\PassageDefinition;
-use Appto\Devotional\Application\Command\Devotional\Definition\PassageReferenceDefinition;
-use Appto\Devotional\Application\Command\Topic\Definition\TopicDefinition;
+use Appto\Devotional\View\Devotional\PassageView;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -42,10 +40,10 @@ class CreateDevotionalController extends AbstractController
      *          request="Devotional",
      *          description="Devotional object",
      *          required=true,
-     *          @OA\JsonContent(ref="#/components/schemas/DevotionalDefinition"),
+     *          @OA\JsonContent(ref="#/components/schemas/DevotionalView"),
      *          @OA\MediaType(
      *              mediaType="application/xml",
-     *              @OA\Schema(ref="#/components/schemas/DevotionalDefinition")
+     *              @OA\Schema(ref="#/components/schemas/DevotionalView")
      *          )
      *      )
      * )
@@ -54,7 +52,7 @@ class CreateDevotionalController extends AbstractController
     {
         $body = json_decode((string)$request->getContent());
         $commandBus->dispatch(new CreateDevotionalCommand(
-            $body->devotionalId,
+            $body->id,
             $body->title,
             $body->content,
             $body->bibleReading,
@@ -62,7 +60,7 @@ class CreateDevotionalController extends AbstractController
             $body->authorId,
             $body->publisherId,
             $body->passage
-                ? new PassageDefinition($body->passage->text, $body->passage->reference)
+                ? new PassageView($body->passage->text, $body->passage->reference)
                 : null,
             $body->topics
         ));
