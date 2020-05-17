@@ -27,7 +27,7 @@ class PlanLoader extends FixtureLoader implements FixtureGroupInterface
 
             array_map(
                 function ($dailyDevotional) use ($plan) {
-                    $plan->addDevotional(
+                    $plan->addDailyDevotional(
                         new DevotionalId($dailyDevotional['devotional_id']),
                         $dailyDevotional['day']
                     );

@@ -4,6 +4,6 @@
                           https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
         <embeddable name="Appto\Common\Domain\DateTime\YearlyDay">
                 <embedded name="year" class="Appto\Common\Domain\DateTime\Year"/>
-                <field name="day" type="integer"/>
+                <field name="value" type="integer" column="day"/>
         </embeddable>
 </doctrine-mapping>
