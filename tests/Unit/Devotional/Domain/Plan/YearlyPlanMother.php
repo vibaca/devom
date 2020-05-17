@@ -3,9 +3,9 @@
 namespace Appto\Tests\Unit\Devotional\Domain\Plan;
 
 use Appto\Common\Domain\DateTime\Year;
+use Appto\Common\Infrastructure\PHPUnit\Mother;
 use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
-use Appto\Tests\Unit\Mother;
 
 class YearlyPlanMother extends Mother
 {

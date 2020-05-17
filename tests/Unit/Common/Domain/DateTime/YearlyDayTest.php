@@ -5,7 +5,7 @@ namespace Appto\Tests\Unit\Common\Domain\DateTime;
 use Appto\Common\Domain\DateTime\InvalidYearlyDayException;
 use Appto\Common\Domain\DateTime\Year;
 use Appto\Common\Domain\DateTime\YearlyDay;
-use Appto\Tests\Unit\UnitTest;
+use Appto\Common\Infrastructure\PHPUnit\UnitTest;
 
 class YearlyDayTest extends UnitTest
 {

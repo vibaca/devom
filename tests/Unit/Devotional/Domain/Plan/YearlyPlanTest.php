@@ -3,6 +3,8 @@
 namespace Appto\Tests\Unit\Devotional\Domain\Plan;
 
 use Appto\Common\Domain\DateTime\Year;
+use Appto\Common\Infrastructure\PHPUnit\Mother\UuidMother;
+use Appto\Common\Infrastructure\PHPUnit\UnitTest;
 use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Devotional\Domain\Plan\Exception\DayAlreadyExistsException;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
@@ -10,8 +12,6 @@ use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
 use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Devotional\Domain\Plan\PlanStatus;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
-use Appto\Tests\Unit\Shared\Domain\Identity\UuidMother;
-use Appto\Tests\Unit\UnitTest;
 
 class YearlyPlanTest extends UnitTest
 {

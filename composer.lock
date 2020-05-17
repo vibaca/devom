@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c120f04794ab331f578b6f170677aba5",
+    "content-hash": "064cca0de69da8b3119a7a8ad9503db5",
     "packages": [
         {
             "name": "appto/php-value-objects",
-            "version": "0.3.1",
+            "version": "0.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/amelendres/php-value-objects.git",
-                "reference": "1abb81c2837d22df1607572133fffb39a4d50db7"
+                "reference": "09d39f709557c9acc3683930807f0bfb58189b36"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/amelendres/php-value-objects/zipball/1abb81c2837d22df1607572133fffb39a4d50db7",
-                "reference": "1abb81c2837d22df1607572133fffb39a4d50db7",
+                "url": "https://api.github.com/repos/amelendres/php-value-objects/zipball/09d39f709557c9acc3683930807f0bfb58189b36",
+                "reference": "09d39f709557c9acc3683930807f0bfb58189b36",
                 "shasum": ""
             },
             "require": {
@@ -44,7 +44,7 @@
                 }
             ],
             "description": "PHP value objects",
-            "time": "2020-05-17T04:57:15+00:00"
+            "time": "2020-05-17T09:14:41+00:00"
         },
         {
             "name": "doctrine/annotations",

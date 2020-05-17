@@ -4,7 +4,7 @@ namespace Appto\Tests\Unit\Common\Domain\DateTime;
 
 use Appto\Common\Domain\DateTime\InvalidYearException;
 use Appto\Common\Domain\DateTime\Year;
-use Appto\Tests\Unit\UnitTest;
+use Appto\Common\Infrastructure\PHPUnit\UnitTest;
 
 class YearTest extends UnitTest
 {
