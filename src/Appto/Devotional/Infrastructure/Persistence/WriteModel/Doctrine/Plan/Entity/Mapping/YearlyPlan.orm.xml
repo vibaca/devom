@@ -7,7 +7,7 @@
         <embedded name="id" class="Appto\Devotional\Domain\Plan\PlanId" use-column-prefix="false"/>
         <embedded name="year" class="Appto\Common\Domain\DateTime\Year"/>
         <embedded name="status" class="Appto\Devotional\Domain\Plan\PlanStatus" use-column-prefix="false"/>
-        <many-to-many field="devotionals" target-entity="Appto\Devotional\Domain\Plan\DailyDevotional">
+        <many-to-many field="dailyDevotionals" target-entity="Appto\Devotional\Domain\Plan\DailyDevotional">
             <join-table name="dev_yearly_plan_daily_devotionals">
                 <join-columns>
                     <join-column name="plan_id" referenced-column-name="id"/>

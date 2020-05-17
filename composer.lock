@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "appto/php-value-objects",
-            "version": "0.3",
+            "version": "0.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/amelendres/php-value-objects.git",
-                "reference": "de99e4946c99a978d5fbfc5e230f225f197cde8c"
+                "reference": "1abb81c2837d22df1607572133fffb39a4d50db7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/amelendres/php-value-objects/zipball/de99e4946c99a978d5fbfc5e230f225f197cde8c",
-                "reference": "de99e4946c99a978d5fbfc5e230f225f197cde8c",
+                "url": "https://api.github.com/repos/amelendres/php-value-objects/zipball/1abb81c2837d22df1607572133fffb39a4d50db7",
+                "reference": "1abb81c2837d22df1607572133fffb39a4d50db7",
                 "shasum": ""
             },
             "require": {
@@ -27,7 +27,7 @@
             },
             "require-dev": {
                 "fzaninotto/faker": "^1.9",
-                "phpstan/phpstan": "^0.12.11",
+                "phpstan/phpstan": "^0.12.25",
                 "phpunit/phpunit": "^9.0"
             },
             "type": "library",
@@ -44,7 +44,7 @@
                 }
             ],
             "description": "PHP value objects",
-            "time": "2020-03-17T10:42:44+00:00"
+            "time": "2020-05-17T04:57:15+00:00"
         },
         {
             "name": "doctrine/annotations",
