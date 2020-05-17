@@ -52,7 +52,7 @@ class CreateDevotionalController extends AbstractController
     {
         $body = json_decode((string)$request->getContent());
         $commandBus->dispatch(new CreateDevotionalCommand(
-            $body->devotionalId,
+            $body->id,
             $body->title,
             $body->content,
             $body->bibleReading,

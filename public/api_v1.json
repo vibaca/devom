@@ -179,64 +179,16 @@
     },
     "components": {
         "schemas": {
-            "PassageReferenceDefinition": {
-                "title": "Passage reference",
-                "description": "Passage reference",
-                "required": [
-                    "bookName",
-                    "chapterNumber",
-                    "verseReference",
-                    "versionId"
-                ],
-                "properties": {
-                    "bookName": {
-                        "type": "string"
-                    },
-                    "chapterNumber": {
-                        "type": "integer"
-                    },
-                    "verseReference": {
-                        "type": "string"
-                    },
-                    "versionId": {
-                        "type": "string"
-                    }
-                },
-                "type": "object",
-                "xml": {
-                    "name": "passageReference"
-                },
-                "example": {
-                    "bookName": "Mateo",
-                    "chapterNumber": 6,
-                    "verseReference": "36",
-                    "versionId": "RV1960"
-                }
-            },
-            "TopicDefinition": {
-                "title": "Devotional Topic",
-                "description": "Devotional Topic Model",
+            "DevotionalView": {
+                "title": "Devotional model",
+                "description": "Devotional model",
                 "required": [
                     "id",
-                    "title"
+                    "title",
+                    "content",
+                    "authorId",
+                    "publisherId"
                 ],
-                "properties": {
-                    "id": {
-                        "type": "string",
-                        "format": "uuid"
-                    },
-                    "title": {
-                        "type": "string"
-                    }
-                },
-                "type": "object",
-                "xml": {
-                    "name": "topic"
-                }
-            },
-            "DevotionalView": {
-                "title": "DevotionalView model",
-                "description": "Devotional model",
                 "properties": {
                     "id": {
                         "type": "string",
@@ -257,12 +209,18 @@
                     "audioUrl": {
                         "type": "string"
                     },
-                    "author": {},
-                    "publisher": {},
+                    "authorId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "publisherId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
                     "topics": {
                         "type": "array",
                         "items": {
-                            "$ref": "#/components/schemas/TopicView"
+                            "type": "string"
                         }
                     },
                     "status": {
@@ -275,8 +233,12 @@
                 }
             },
             "PassageView": {
-                "title": "PassageView model",
-                "description": "PassageView model",
+                "title": "Devotional passage",
+                "description": "Devotional passage",
+                "required": [
+                    "text",
+                    "reference"
+                ],
                 "properties": {
                     "text": {
                         "type": "string"
