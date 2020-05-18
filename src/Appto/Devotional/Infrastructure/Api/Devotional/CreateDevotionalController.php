@@ -40,11 +40,7 @@ class CreateDevotionalController extends AbstractController
      *          request="Devotional",
      *          description="Devotional object",
      *          required=true,
-     *          @OA\JsonContent(ref="#/components/schemas/DevotionalView"),
-     *          @OA\MediaType(
-     *              mediaType="application/xml",
-     *              @OA\Schema(ref="#/components/schemas/DevotionalView")
-     *          )
+     *          @OA\JsonContent(ref="#/components/schemas/DevotionalView")
      *      )
      * )
      */

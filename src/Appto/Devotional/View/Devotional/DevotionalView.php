@@ -71,7 +71,14 @@ class DevotionalView implements View
     public $publisherId;
 
     /**
-     * @OA\Property()
+     * @OA\Property(
+     *     type="array",
+     *      @OA\Items(
+     *          type="string",
+     *          format="uuid"
+     *      ),
+     *      description="Topic Ids"
+     * )
      * @var string[]
      */
     public $topics;

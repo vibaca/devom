@@ -64,11 +64,6 @@
                     "description": "Devotional object",
                     "required": true,
                     "content": {
-                        "application/xml": {
-                            "schema": {
-                                "$ref": "#/components/schemas/DevotionalView"
-                            }
-                        },
                         "application/json": {
                             "schema": {
                                 "$ref": "#/components/schemas/DevotionalView"
@@ -218,9 +213,11 @@
                         "format": "uuid"
                     },
                     "topics": {
+                        "description": "Topic Ids",
                         "type": "array",
                         "items": {
-                            "type": "string"
+                            "type": "string",
+                            "format": "uuid"
                         }
                     },
                     "status": {
@@ -233,8 +230,8 @@
                 }
             },
             "PassageView": {
-                "title": "Devotional passage",
-                "description": "Devotional passage",
+                "title": "Devotional Passage Model",
+                "description": "Devotional passage model",
                 "required": [
                     "text",
                     "reference"
@@ -253,8 +250,8 @@
                 }
             },
             "TopicView": {
-                "title": "TopicView model",
-                "description": "TopicView model",
+                "title": "Topic model",
+                "description": "Topic model",
                 "properties": {
                     "id": {
                         "type": "string",
@@ -267,7 +264,7 @@
                 },
                 "type": "object",
                 "xml": {
-                    "name": "TopicView"
+                    "name": "Topic"
                 }
             },
             "CategoryView": {

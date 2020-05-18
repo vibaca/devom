@@ -8,8 +8,8 @@ use Appto\Shared\View\View;
  * @author  Alfredo Melendres <alfredo.melendres@gmail.com>
  *
  * @OA\Schema(
- *     title="Devotional passage",
- *     description="Devotional passage",
+ *     title="Devotional Passage Model",
+ *     description="Devotional passage model",
  *     required={"text", "reference"},
  *     @OA\Xml(
  *         name="PassageView"
