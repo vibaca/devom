@@ -1,6 +1,6 @@
 <?php
 
-use Appto\Shared\Infrastructure\Symfony\Kernel;
+use Appto\Common\Infrastructure\Symfony\Kernel;
 use Symfony\Component\Debug\Debug;
 use Symfony\Component\HttpFoundation\Request;
 
