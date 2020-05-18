@@ -34,6 +34,10 @@ Run Tests
 make test
 ```
 
+```
+make coverage
+```
+
 ### API DOC
 
 http://localhost:8030/doc/index.html

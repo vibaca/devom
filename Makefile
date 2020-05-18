@@ -39,14 +39,22 @@ reload:
 
 # ✅ Tests
 
-test:
+test: ## test your application
 	@docker exec -it devom-php make run-tests
+
+coverage: ## phpunit code coverage
+	@docker exec -it devom-php make run-coverage
 
 run-tests:
 	mkdir -p build/test_results/phpunit
 	./vendor/bin/phpstan analyse -l 5 -c etc/phpstan/phpstan.neon src
 	./vendor/bin/phpunit --exclude-group='disabled' --log-junit build/test_results/phpunit/junit.xml tests
 	#./vendor/bin/behat -p devom_api --format=progress -v
+
+run-coverage:
+	mkdir -p build/test_results/phpunit/coverage
+	./vendor/bin/phpunit --coverage-html build/test_results/phpunit/coverage
+
 
 # 🐳 Docker Compose
 

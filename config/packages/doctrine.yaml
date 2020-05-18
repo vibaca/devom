@@ -49,10 +49,3 @@ doctrine:
                 dir: "%kernel.root_dir%/../../../../Appto/Taxonomy/Infrastructure/Persistence/Doctrine/Category/Entity/Mapping"
                 prefix: Appto\Taxonomy\Domain
                 is_bundle: false
-
-#            shared:
-#                type: xml
-#                dir: "%kernel.root_dir%/../../../Shared/Infrastructure/Persistence/Doctrine/Mapping"
-#                prefix: Appto\Shared\Domain
-#                is_bundle: false
-
