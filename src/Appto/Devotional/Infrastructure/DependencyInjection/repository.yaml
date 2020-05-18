@@ -9,10 +9,12 @@ services:
         resource: '%kernel.project_dir%/src/Appto/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/**/{Entity,*Repository.php}'
         autoconfigure: true
 
-
     #Devotional
     Appto\Devotional\Domain\Devotional\DevotionalRepository: '@Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\DoctrineDevotionalRepository'
 
     #Category
     Appto\Taxonomy\Domain\Category\CategoryRepository: '@Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\DoctrineCategoryRepository'
+
+    #YearlyPlan
+    Appto\Devotional\Domain\Plan\YearlyPlanRepository: '@Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Plan\DoctrineYearlyPlanRepository'
 
