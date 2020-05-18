@@ -7,7 +7,7 @@
         <embedded name="id" class="Appto\Taxonomy\Domain\Category\CategoryId" use-column-prefix="false"/>
         <embedded name="title" class="Appto\Taxonomy\Domain\Category\Title" use-column-prefix="false"/>
         <field name="description"/>
-        <embedded name="position" class="Appto\Shared\Domain\Number\NaturalNumber"/>
+        <embedded name="position" class="Appto\Common\Domain\Number\NaturalNumber"/>
         <one-to-one field="parent" target-entity="Appto\Taxonomy\Domain\Category\Category">
             <join-column name="parent_id" referenced-column-name="id" />
         </one-to-one>

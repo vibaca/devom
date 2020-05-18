@@ -26,10 +26,10 @@
  *     )
  * )
  * @OA\Tag(
- *     name="Program",
- *     description="Everything about Devotional Programs",
+ *     name="Plan",
+ *     description="Everything about Devotional Plans",
  *     @OA\ExternalDocumentation(
- *         description="Find out more about programs",
+ *         description="Find out more about plans",
  *         url="http://appto.eu/devom"
  *     )
  * )
