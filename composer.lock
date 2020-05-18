@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "appto/php-value-objects",
-            "version": "0.4.1",
+            "version": "0.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/amelendres/php-value-objects.git",
-                "reference": "09d39f709557c9acc3683930807f0bfb58189b36"
+                "reference": "f361b65d02e9ee3c302fe2023bb29e8ab9f718da"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/amelendres/php-value-objects/zipball/09d39f709557c9acc3683930807f0bfb58189b36",
-                "reference": "09d39f709557c9acc3683930807f0bfb58189b36",
+                "url": "https://api.github.com/repos/amelendres/php-value-objects/zipball/f361b65d02e9ee3c302fe2023bb29e8ab9f718da",
+                "reference": "f361b65d02e9ee3c302fe2023bb29e8ab9f718da",
                 "shasum": ""
             },
             "require": {
@@ -44,7 +44,7 @@
                 }
             ],
             "description": "PHP value objects",
-            "time": "2020-05-17T09:14:41+00:00"
+            "time": "2020-05-18T17:50:41+00:00"
         },
         {
             "name": "doctrine/annotations",

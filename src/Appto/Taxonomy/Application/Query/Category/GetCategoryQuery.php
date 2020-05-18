@@ -2,7 +2,7 @@
 
 namespace Appto\Taxonomy\Application\Query\Category;
 
-use Appto\Shared\Application\Query\Query;
+use Appto\Common\Application\Query\Query;
 
 class GetCategoryQuery implements Query
 {

@@ -2,7 +2,7 @@
 
 namespace Appto\Devotional\Domain\Devotional;
 
-use Appto\Shared\Domain\IntegerValueObject;
+use Appto\Common\Domain\IntegerValueObject;
 
 class DevotionalStatus extends IntegerValueObject
 {

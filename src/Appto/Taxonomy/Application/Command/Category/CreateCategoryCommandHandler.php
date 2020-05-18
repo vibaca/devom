@@ -2,8 +2,8 @@
 
 namespace Appto\Taxonomy\Application\Command\Category;
 
-use Appto\Shared\Application\Command\CommandHandler;
-use Appto\Shared\Domain\Number\NaturalNumber;
+use Appto\Common\Application\Command\CommandHandler;
+use Appto\Common\Domain\Number\NaturalNumber;
 use Appto\Taxonomy\Domain\Category\Category;
 use Appto\Taxonomy\Domain\Category\CategoryId;
 use Appto\Taxonomy\Domain\Category\Title;

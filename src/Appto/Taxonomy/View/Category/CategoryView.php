@@ -2,7 +2,7 @@
 
 namespace Appto\Taxonomy\View\Category;
 
-use Appto\Shared\View\View;
+use Appto\Common\View\View;
 
 /**
  * @author  Alfredo Melendres <alfredo.melendres@gmail.com>

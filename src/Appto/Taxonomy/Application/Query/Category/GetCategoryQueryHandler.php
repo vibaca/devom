@@ -1,9 +1,8 @@
 <?php
 
-
 namespace Appto\Taxonomy\Application\Query\Category;
 
-use Appto\Shared\Application\Query\QueryHandler;
+use Appto\Common\Application\Query\QueryHandler;
 use Appto\Taxonomy\View\Category\CategoryView;
 use Appto\Taxonomy\View\Category\CategoryViewRepository;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

@@ -2,9 +2,9 @@
 
 namespace Appto\Devotional\Application\Query\Devotional;
 
+use Appto\Common\Application\Query\QueryHandler;
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Devotional\DevotionalViewRepository;
-use Appto\Shared\Application\Query\QueryHandler;
 
 class GetDevotionalQueryHandler implements QueryHandler
 {

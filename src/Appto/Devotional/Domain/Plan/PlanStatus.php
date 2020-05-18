@@ -2,7 +2,7 @@
 
 namespace Appto\Devotional\Domain\Plan;
 
-use Appto\Shared\Domain\IntegerValueObject;
+use Appto\Common\Domain\IntegerValueObject;
 
 class PlanStatus extends IntegerValueObject
 {

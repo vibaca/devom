@@ -1,12 +1,11 @@
 <?php
 
-
 namespace Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Fixture;
 
+use Appto\Common\Domain\Number\NaturalNumber;
 use Appto\Taxonomy\Domain\Category\Category;
 use Appto\Taxonomy\Domain\Category\CategoryId;
 use Appto\Taxonomy\Domain\Category\Title;
-use Appto\Shared\Domain\Number\NaturalNumber;
 use Appto\Common\Infrastructure\Persistence\Doctrine\FixtureLoader;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\Yaml\Yaml;

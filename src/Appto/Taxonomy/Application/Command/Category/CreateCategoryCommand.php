@@ -2,7 +2,7 @@
 
 namespace Appto\Taxonomy\Application\Command\Category;
 
-use Appto\Shared\Application\Command\Command;
+use Appto\Common\Application\Command\Command;
 use Appto\Taxonomy\Domain\Category\Title;
 
 class CreateCategoryCommand implements Command

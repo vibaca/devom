@@ -2,7 +2,7 @@
 
 namespace Appto\Devotional\Application\Query\Devotional;
 
-use Appto\Shared\Application\Query\Query;
+use Appto\Common\Application\Query\Query;
 
 class GetDevotionalQuery implements Query
 {

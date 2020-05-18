@@ -2,8 +2,8 @@
 
 namespace Appto\Devotional\Application\Command\Devotional;
 
+use Appto\Common\Application\Command\Command;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
-use Appto\Shared\Application\Command\Command;
 
 class PublishDevotionalCommand implements Command
 {

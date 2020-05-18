@@ -2,6 +2,7 @@
 
 namespace Appto\Devotional\Application\Command\Devotional;
 
+use Appto\Common\Application\Command\CommandHandler;
 use Appto\Devotional\Domain\Devotional\Content;
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
@@ -12,7 +13,6 @@ use Appto\Devotional\Domain\Devotional\Url;
 use Appto\Devotional\Domain\Devotional\AuthorId;
 use Appto\Devotional\Domain\Devotional\PublisherId;
 use Appto\Devotional\Domain\Devotional\TopicId;
-use Appto\Shared\Application\Command\CommandHandler;
 
 class CreateDevotionalCommandHandler implements CommandHandler
 {

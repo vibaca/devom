@@ -20,7 +20,7 @@ Appto/[BoundedContext]/Infrastructure/[Aggregate]
 - Appto/Common
     - The Common Value Objects for your Bounded Context
     - The General Common Value Objects Candidate
-        > When the Value Object is generic, and it is tested should move to the appto/php-value-objects repository
+        > When the Value Object is generic, and it is tested you should move to the appto/php-value-objects repository
     - Other libraries separated by layers (application, infrastructure)
      
 
@@ -29,10 +29,13 @@ Appto/[BoundedContext]/Infrastructure/[Aggregate]
 Our tests, try to cover the most fundamentals parts of the application
 
 Unit Test:
-- Domain 
+
+Test files need to have the same folder structure than code structure
+
+- Domain
 - Application services if there is complexity
 
-Acceptance:
+Acceptance Test:
 - Behat for endpoints. 
 
 

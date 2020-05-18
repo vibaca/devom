@@ -1,8 +1,6 @@
 <?php
 
-
 namespace Appto\Taxonomy\View\Category;
-
 
 interface CategoryViewRepository
 {

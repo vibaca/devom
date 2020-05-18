@@ -28,7 +28,7 @@
 		"post-install-cmd": [
 			"./etc/hooks/install-hooks.sh"
 		],
-			"phpunit": "vendor/bin/phpunit --exclude-group='disabled'",
+		"phpunit": "vendor/bin/phpunit --exclude-group='disabled'",
 	    "phpstan": "vendor/bin/phpstan analyse -l 5 -c etc/phpstan/phpstan.neon src --quiet",
 	    "test": ["@phpstan", "@phpunit"]
 	  },
@@ -43,13 +43,12 @@
 	},
 	"autoload" : {
 		"psr-4" : {
-			"Appto\\" : "src/Appto/",
-			"Appto\\Shared\\" : "src/Shared/"
+			"Appto\\" : "src/Appto/"
 		}
 	},
 	"autoload-dev" : {
 		"psr-4" : {
-			"Appto\\Tests\\" : "tests/"
+			"Test\\Unit\\": "tests/Unit/"
 		}
 	},
 	"replace" : {
