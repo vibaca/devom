@@ -2,9 +2,9 @@
 
 namespace Appto\Devotional\Application\Command\Devotional;
 
+use Appto\Common\Application\Command\Command;
 use Appto\Devotional\View\Devotional\PassageView;
 use Appto\Devotional\View\Devotional\TopicView;
-use Appto\Shared\Application\Command\Command;
 
 class CreateDevotionalCommand implements Command
 {

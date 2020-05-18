@@ -2,7 +2,7 @@
 
 namespace Appto\Devotional\Domain\BibleReference\Exception;
 
-use Appto\Shared\Domain\Exception\DomainException;
+use Appto\Common\Domain\Exception\DomainException;
 
 class InvalidVerseNumberException extends DomainException
 {

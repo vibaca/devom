@@ -2,7 +2,7 @@
 
 namespace Appto\Devotional\View\Devotional;
 
-use Appto\Shared\View\PaginatedView;
+use Appto\Common\View\PaginatedView;
 
 class PaginatedDevotionalView extends PaginatedView
 {

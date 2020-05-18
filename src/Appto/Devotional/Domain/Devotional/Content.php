@@ -2,8 +2,8 @@
 
 namespace Appto\Devotional\Domain\Devotional;
 
+use Appto\Common\Domain\StringValueObject;
 use Appto\Devotional\Domain\Devotional\Exception\InvalidContentException;
-use Appto\Shared\Domain\StringValueObject;
 
 class Content extends StringValueObject
 {

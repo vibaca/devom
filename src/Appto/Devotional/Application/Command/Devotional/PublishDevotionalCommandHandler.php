@@ -2,8 +2,8 @@
 
 namespace Appto\Devotional\Application\Command\Devotional;
 
+use Appto\Common\Application\Command\CommandHandler;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
-use Appto\Shared\Application\Command\CommandHandler;
 
 class PublishDevotionalCommandHandler implements CommandHandler
 {

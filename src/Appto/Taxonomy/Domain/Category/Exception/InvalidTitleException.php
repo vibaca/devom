@@ -1,10 +1,8 @@
 <?php
 
-
 namespace Appto\Taxonomy\Domain\Category\Exception;
 
-
-use Appto\Shared\Domain\Exception\DomainException;
+use Appto\Common\Domain\Exception\DomainException;
 
 class InvalidTitleException extends DomainException
 {

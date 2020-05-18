@@ -1,9 +1,8 @@
 <?php
 
-
 namespace Appto\Devotional\Domain\Devotional\Exception;
 
-use Appto\Shared\Domain\Exception\DomainException;
+use Appto\Common\Domain\Exception\DomainException;
 
 class InvalidContentException extends DomainException
 {

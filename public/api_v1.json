@@ -306,10 +306,10 @@
             }
         },
         {
-            "name": "Program",
-            "description": "Everything about Devotional Programs",
+            "name": "Plan",
+            "description": "Everything about Devotional Plans",
             "externalDocs": {
-                "description": "Find out more about programs",
+                "description": "Find out more about plans",
                 "url": "http://appto.eu/devom"
             }
         },

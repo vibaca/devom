@@ -2,8 +2,8 @@
 
 namespace Appto\Devotional\Domain\BibleReference;
 
+use Appto\Common\Domain\IntegerValueObject;
 use Appto\Devotional\Domain\BibleReference\Exception\InvalidVerseNumberException;
-use Appto\Shared\Domain\IntegerValueObject;
 
 class VerseNumber extends IntegerValueObject
 {

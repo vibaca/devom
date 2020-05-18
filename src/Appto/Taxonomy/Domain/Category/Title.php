@@ -1,10 +1,9 @@
 <?php
 
-
 namespace Appto\Taxonomy\Domain\Category;
 
+use Appto\Common\Domain\StringValueObject;
 use Appto\Taxonomy\Domain\Category\Exception\InvalidTitleException;
-use Appto\Shared\Domain\StringValueObject;
 
 class Title extends StringValueObject
 {
