@@ -8,10 +8,10 @@ use Appto\Shared\View\View;
  * @author  Alfredo Melendres <alfredo.melendres@gmail.com>
  *
  * @OA\Schema(
- *     title="TopicView model",
- *     description="TopicView model",
+ *     title="Topic model",
+ *     description="Topic model",
  *     @OA\Xml(
- *         name="TopicView"
+ *         name="Topic"
  *     )
  * )
  **/

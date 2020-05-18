@@ -6,7 +6,6 @@ use Appto\Devotional\Domain\Devotional\TopicId;
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Devotional\DevotionalViewAssembler;
 use Appto\Devotional\View\Devotional\PassageView;
-use Appto\Devotional\View\Devotional\TopicView;
 use Appto\Devotional\View\Devotional\TopicViewAssembler;
 
 class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
@@ -27,7 +26,7 @@ class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
             $devotional->content(),
             $devotional->bibleReading(),
             $devotional->audioUrl() ? $devotional->audioUrl(): null,
-            $this->assembleTopics($devotional->topics()),
+            $this->assembleTopicIds($devotional->topics()),
             $devotional->status()->value(),
             $devotional->authorId(),
             $devotional->publisherId()
@@ -36,13 +35,13 @@ class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
 
     /**
      * @param TopicId[] $topics
-     * @return TopicView[]
+     * @return string[]
      */
-    private function assembleTopics(array $topics): array
+    private function assembleTopicIds(array $topics): array
     {
         return array_map(
             function (string $topicId) {
-                return $this->topicViewAssembler->assemble($topicId);
+                return $topicId;
             },
             $topics
         );
