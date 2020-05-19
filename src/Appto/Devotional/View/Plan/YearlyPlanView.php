@@ -2,7 +2,7 @@
 
 namespace Appto\Devotional\View\Plan;
 
-use Appto\Shared\View\View;
+use Appto\Common\View\View;
 
 /**
  * @author  Isaí Baca <isaionline@gmail.com>

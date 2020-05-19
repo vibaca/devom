@@ -2,7 +2,7 @@
 
 namespace Appto\Devotional\Application\Command\Plan;
 
-use Appto\Shared\Application\Command\Command;
+use Appto\Common\Application\Command\Command;
 
 class CreateYearlyPlanCommand implements Command
 {
