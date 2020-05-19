@@ -31,7 +31,7 @@ class CreateYearlyPlanController extends AbstractController
      *     tags={"YearlyPlan"},
      *     summary="Create YearlyPlan",
      *     description="Create YearlyPlan",
-     *     operationId="CreateYearlyplan",
+     *     operationId="CreateYearlyPlan",
      *     @OA\Response(
      *          response=200,
      *          description="Success"
