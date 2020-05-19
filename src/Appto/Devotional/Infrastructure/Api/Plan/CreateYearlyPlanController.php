@@ -1,9 +1,9 @@
 <?php
 
 
-namespace Appto\Devotional\Infrastructure\Api\YearlyPlan;
+namespace Appto\Devotional\Infrastructure\Api\Plan;
 
-use Appto\Devotional\Application\Command\YearlyPlan\CreateYearlyPlanCommand;
+use Appto\Devotional\Application\Command\Plan\CreateYearlyPlanCommand;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -30,8 +30,8 @@ class CreateYearlyPlanController extends AbstractController
      *     path="/yearlyplans",
      *     tags={"YearlyPlan"},
      *     summary="Create YearlyPlan",
-     *     description="Create yearlyPlan",
-     *     operationId="addYearlyplan",
+     *     description="Create YearlyPlan",
+     *     operationId="CreateYearlyplan",
      *     @OA\Response(
      *          response=200,
      *          description="Success"

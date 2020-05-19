@@ -1,12 +1,12 @@
 <?php
 
-namespace Appto\Devotional\Application\Command\YearlyPlan;
+namespace Appto\Devotional\Application\Command\Plan;
 
 use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
 use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Common\Domain\DateTime\Year;
-use Appto\Shared\Application\Command\CommandHandler;
+use Appto\Common\Application\Command\CommandHandler;
 
 class CreateYearlyPlanCommandHandler implements CommandHandler
 {

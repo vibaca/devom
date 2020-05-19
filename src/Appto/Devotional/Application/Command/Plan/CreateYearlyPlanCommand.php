@@ -1,6 +1,6 @@
 <?php
 
-namespace Appto\Devotional\Application\Command\YearlyPlan;
+namespace Appto\Devotional\Application\Command\Plan;
 
 use Appto\Shared\Application\Command\Command;
 
@@ -27,7 +27,4 @@ class CreateYearlyPlanCommand implements Command
     {
         return $this->year;
     }
-
-
-
 }

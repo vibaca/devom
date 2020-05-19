@@ -84,8 +84,8 @@
                     "YearlyPlan"
                 ],
                 "summary": "Create YearlyPlan",
-                "description": "Create yearlyPlan",
-                "operationId": "addYearlyplan",
+                "description": "Create YearlyPlan",
+                "operationId": "CreateYearlyplan",
                 "requestBody": {
                     "request": "YearlyPlan",
                     "description": "YearlyPlan object",
