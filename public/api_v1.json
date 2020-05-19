@@ -78,6 +78,33 @@
                 }
             }
         },
+        "/yearlyplans": {
+            "post": {
+                "tags": [
+                    "YearlyPlan"
+                ],
+                "summary": "Create YearlyPlan",
+                "description": "Create YearlyPlan",
+                "operationId": "CreateYearlyplan",
+                "requestBody": {
+                    "request": "YearlyPlan",
+                    "description": "YearlyPlan object",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/YearlyPlanView"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
         "/categories": {
             "get": {
                 "tags": [
@@ -265,6 +292,27 @@
                 "type": "object",
                 "xml": {
                     "name": "Topic"
+                }
+            },
+            "YearlyPlanView": {
+                "title": "YearlyPlan model",
+                "description": "YearlyPlan model",
+                "required": [
+                    "id",
+                    "year"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "year": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "yearlyPlanView"
                 }
             },
             "CategoryView": {
