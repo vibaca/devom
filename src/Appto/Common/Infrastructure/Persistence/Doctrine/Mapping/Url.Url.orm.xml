@@ -2,7 +2,7 @@
                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
                           https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
-        <embeddable name="Appto\Devotional\Domain\Devotional\Url">
-                <field name="value" column="audioUrl" nullable="true" />
+        <embeddable name="Appto\Common\Domain\Url\Url">
+                <field name="value" column="audioUrl" nullable="true"/>
         </embeddable>
 </doctrine-mapping>

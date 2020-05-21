@@ -1,10 +1,9 @@
 <?php
 
-namespace Appto\Devotional\Domain\Devotional;
+namespace Appto\Common\Domain\Url;
 
 use Appto\Common\Domain\Nullable;
 use Appto\Common\Domain\StringValueObject;
-use Appto\Devotional\Domain\Devotional\Exception\InvalidUrlException;
 
 class Url extends StringValueObject implements Nullable
 {
