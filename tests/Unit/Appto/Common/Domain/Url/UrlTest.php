@@ -14,7 +14,7 @@ class UrlTest extends UnitTest
      */
     public function testCreateUrlSuccess($validUrl) : void
     {
-        $url = new Url($this->faker->url);
+        $url = new Url($validUrl);
         self::assertEquals($validUrl, $url->value());
     }
 
