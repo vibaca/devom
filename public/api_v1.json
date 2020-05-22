@@ -85,7 +85,7 @@
                 ],
                 "summary": "Create YearlyPlan",
                 "description": "Create YearlyPlan",
-                "operationId": "CreateYearlyplan",
+                "operationId": "CreateYearlyPlan",
                 "requestBody": {
                     "request": "YearlyPlan",
                     "description": "YearlyPlan object",
@@ -94,6 +94,33 @@
                         "application/json": {
                             "schema": {
                                 "$ref": "#/components/schemas/YearlyPlanView"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/dailydevotionals": {
+            "post": {
+                "tags": [
+                    "DailyDevotional"
+                ],
+                "summary": "Add dailyDevotional to yearlyPlan",
+                "description": "Add dailyDevotional",
+                "operationId": "AddDailyDevotional",
+                "requestBody": {
+                    "request": "dailyDevotional",
+                    "description": "DailyDevotional object",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DailyDevotionalView"
                             }
                         }
                     }
@@ -292,6 +319,32 @@
                 "type": "object",
                 "xml": {
                     "name": "Topic"
+                }
+            },
+            "DailyDevotionalView": {
+                "title": "DailyDevotional model",
+                "description": "DailyDevotional model",
+                "required": [
+                    "planId",
+                    "devotionalId",
+                    "day"
+                ],
+                "properties": {
+                    "planId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "devotionalId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "day": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "dailyDevotionalView"
                 }
             },
             "YearlyPlanView": {
