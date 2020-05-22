@@ -12,10 +12,10 @@ class UrlTest extends UnitTest
     /**
      * @dataProvider validUrlProvider
      */
-    public function testCreateUrlSuccess($validYear) : void
+    public function testCreateUrlSuccess($validUrl) : void
     {
-        $url = new Url($validYear);
-        self::assertEquals($validYear, $url->value());
+        $url = new Url($this->faker->url);
+        self::assertEquals($validUrl, $url->value());
     }
 
     /**
@@ -30,16 +30,16 @@ class UrlTest extends UnitTest
     public function validUrlProvider() : array
     {
         return [
-            ['http://'],
-            ['https://']
+            ['http://www.appto.eu'],
+            ['https://www.appto.eu']
         ];
     }
 
     public function invalidUrlProvider() : array
     {
         return [
-            ['www.'],
-            ['.com']
+            ['www.appto.eu'],
+            ['appto.eu']
         ];
     }
 
