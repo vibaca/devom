@@ -9,37 +9,28 @@ use Appto\Common\Infrastructure\PHPUnit\UnitTest;
 
 class UrlTest extends UnitTest
 {
-    /**
-     * @dataProvider validUrlProvider
-     */
-    public function testCreateUrlSuccess($validUrl) : void
+    public function testCreateUrlSuccess() : void
     {
-        $url = new Url($validUrl);
-        self::assertEquals($validUrl, $url->value());
+        $url = new Url($this->faker->url);
+        self::assertNotNull($url->value());
     }
 
     /**
      * @dataProvider invalidUrlProvider
      */
-    public function testCreateUrlFailWithInvalidUrl($invalidUrl) : void
+    public function testCreateUrlFailsWithInvalidUrl($invalidUrl) : void
     {
         $this->expectException(InvalidUrlException::class);
         $url = new Url($invalidUrl);
     }
 
-    public function validUrlProvider() : array
-    {
-        return [
-            ['http://www.appto.eu'],
-            ['https://www.appto.eu']
-        ];
-    }
-
     public function invalidUrlProvider() : array
     {
         return [
-            ['www.appto.eu'],
-            ['appto.eu']
+            ['www..eu'],
+            ['.eu'],
+            ['abc'],
+            ['www.prueba']
         ];
     }
 
