@@ -9,7 +9,7 @@ use Appto\Devotional\Domain\Devotional\DevotionalId;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
 use Appto\Devotional\Domain\Devotional\Passage;
 use Appto\Devotional\Domain\Devotional\Title;
-use Appto\Devotional\Domain\Devotional\Url;
+use Appto\Common\Domain\Url\Url;
 use Appto\Devotional\Domain\Devotional\AuthorId;
 use Appto\Devotional\Domain\Devotional\PublisherId;
 use Appto\Devotional\Domain\Devotional\TopicId;

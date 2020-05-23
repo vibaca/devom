@@ -3,6 +3,7 @@
 namespace Appto\Devotional\Domain\Devotional;
 
 use Appto\Common\Domain\Nullable;
+use Appto\Common\Domain\Url\Url;
 
 class Devotional
 {
