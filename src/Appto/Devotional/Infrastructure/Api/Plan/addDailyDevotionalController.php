@@ -14,7 +14,7 @@ use Symfony\Component\Routing\Annotation\Route;
 
 /**
  * @Route(
- *     "/dailydevotionals", name="dailydevotionals_"
+ *     "/daily-devotionals", name="dailydevotionals_"
  * )
  */
 class addDailyDevotionalController extends AbstractController
@@ -27,7 +27,7 @@ class addDailyDevotionalController extends AbstractController
      * )
      *
      * @OA\Post(
-     *     path="/dailydevotionals",
+     *     path="/daily-devotionals",
      *     tags={"DailyDevotional"},
      *     summary="Add dailyDevotional to yearlyPlan",
      *     description="Add dailyDevotional",

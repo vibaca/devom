@@ -78,7 +78,7 @@
                 }
             }
         },
-        "/yearlyplans": {
+        "/yearly-plans": {
             "post": {
                 "tags": [
                     "YearlyPlan"
@@ -105,7 +105,7 @@
                 }
             }
         },
-        "/dailydevotionals": {
+        "/daily-devotionals": {
             "post": {
                 "tags": [
                     "DailyDevotional"
