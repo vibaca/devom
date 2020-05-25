@@ -23,17 +23,27 @@ class CreateDevotionalAddDailyDevotionalForYearlyPlanController extends Abstract
 {
     /**
      * @Route(
-     *     "/devotionals",
+     *     "/{id}/devotionals",
      *     methods={"POST"},
      *     name="add"
      * )
      *
      * @OA\Post(
-     *     path="/yearly-plans/devotionals",
+     *     path="/yearly-plans/{id}/devotionals",
      *     tags={"CreateDevotionalAddDailyDevotional"},
      *     summary="Create devotional Add DailyDevotional to YearlyPlan",
      *     description="Create devotional Add DailyDevotional to YearlyPlan",
      *     operationId="CreateDevotionalAddDailyDevotional",
+     *      @OA\Parameter(
+     *          name="id",
+     *          in="path",
+     *          description="ID of Plan",
+     *          required=true,
+     *              @OA\Schema(
+     *                  type="string",
+     *                  format="uuid"
+     *              )
+     *      ),
      *     @OA\Response(
      *          response=200,
      *          description="Success"
@@ -46,7 +56,7 @@ class CreateDevotionalAddDailyDevotionalForYearlyPlanController extends Abstract
      *      )
      * )
      */
-    public function add(Request $request, MessageBusInterface $commandBus)
+    public function add(Request $request, MessageBusInterface $commandBus, string $id)
     {
         $body = json_decode((string)$request->getContent());
 
@@ -65,7 +75,7 @@ class CreateDevotionalAddDailyDevotionalForYearlyPlanController extends Abstract
         ));
 
         $commandBus->dispatch(new addDailyDevotionalCommand(
-            $body->planId,
+            $id,
             $body->devotionalId,
             $body->day
         ));

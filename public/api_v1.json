@@ -78,7 +78,7 @@
                 }
             }
         },
-        "/yearly-plans/devotionals": {
+        "/yearly-plans/{id}/devotionals": {
             "post": {
                 "tags": [
                     "CreateDevotionalAddDailyDevotional"
@@ -86,6 +86,18 @@
                 "summary": "Create devotional Add DailyDevotional to YearlyPlan",
                 "description": "Create devotional Add DailyDevotional to YearlyPlan",
                 "operationId": "CreateDevotionalAddDailyDevotional",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of Plan",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
                 "requestBody": {
                     "request": "CreateDevotionalAddDailyDevotional",
                     "description": "CreateDevotionalAddDailyDevotional object",
