@@ -11,7 +11,7 @@ use Appto\Devotional\View\Devotional\PassageView;
  * @OA\Schema(
  *     title="CreateDevotionalAddDailyDevotionalView model",
  *     description="CreateDevotionalAddDailyDevotionalView model",
- *     required={"planId", "devotionalId", "day", "title", "content","authorId", "publisherId"},
+ *     required={"day", "devotionalId", "title", "content","authorId", "publisherId"},
  *     @OA\Xml(
  *         name="CreateDevotionalAddDailyDevotionalView"
  *     )
@@ -20,22 +20,16 @@ use Appto\Devotional\View\Devotional\PassageView;
 class CreateDevotionalAddDailyDevotionalView implements View
 {
     /**
-     * @OA\Property(format="uuid")
-     * @var string
+     * @OA\Property()
+     * @var integer
      */
-    public $planId;
+    public $day;
 
     /**
      * @OA\Property(format="uuid")
      * @var string
      */
     public $devotionalId;
-
-    /**
-     * @OA\Property()
-     * @var integer
-     */
-    public $day;
 
     /**
      * @OA\Property()
@@ -103,9 +97,8 @@ class CreateDevotionalAddDailyDevotionalView implements View
     public $status;
 
     public function __construct(
-        string $planId,
-        string $devotionalId,
         int $day,
+        string $devotionalId,
         string $title,
         PassageView $passage,
         string $content,
@@ -116,9 +109,8 @@ class CreateDevotionalAddDailyDevotionalView implements View
         string $authorId,
         string $publisherId
     ) {
-        $this->planId = $planId;
-        $this->devotionalId = $devotionalId;
         $this->day = $day;
+        $this->devotionalId = $devotionalId;
         $this->title = $title;
         $this->passage = $passage;
         $this->content = $content;
