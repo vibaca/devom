@@ -3,9 +3,7 @@
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
-use Appto\Devotional\Application\Command\Devotional\CreateDevotionalCommand;
-use Appto\Devotional\Application\Command\Plan\addDailyDevotionalCommand;
-use Appto\Devotional\View\Devotional\PassageView;
+use Appto\Devotional\Application\Command\Plan\AddDailyDevotionalCommand;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -19,7 +17,7 @@ use Symfony\Component\Routing\Annotation\Route;
  *     "/yearly-plans", name="yearlyplans_"
  * )
  */
-class CreateDevotionalAddDailyDevotionalForYearlyPlanController extends AbstractController
+class AddDailyDevotionalController extends AbstractController
 {
     /**
      * @Route(
@@ -30,10 +28,10 @@ class CreateDevotionalAddDailyDevotionalForYearlyPlanController extends Abstract
      *
      * @OA\Post(
      *     path="/yearly-plans/{id}/devotionals",
-     *     tags={"CreateDevotionalAddDailyDevotional"},
-     *     summary="Create devotional Add DailyDevotional to YearlyPlan",
-     *     description="Create devotional Add DailyDevotional to YearlyPlan",
-     *     operationId="CreateDevotionalAddDailyDevotional",
+     *     tags={"DailyDevotional"},
+     *     summary="Add DailyDevotional to YearlyPlan",
+     *     description="Add DailyDevotional to YearlyPlan",
+     *     operationId="AddDailyDevotional",
      *      @OA\Parameter(
      *          name="id",
      *          in="path",
@@ -49,10 +47,10 @@ class CreateDevotionalAddDailyDevotionalForYearlyPlanController extends Abstract
      *          description="Success"
      *     ),
      *     @OA\RequestBody(
-     *          request="CreateDevotionalAddDailyDevotional",
-     *          description="CreateDevotionalAddDailyDevotional object",
+     *          request="AddDailyDevotional",
+     *          description="AddDailyDevotional object",
      *          required=true,
-     *          @OA\JsonContent(ref="#/components/schemas/CreateDevotionalAddDailyDevotionalView")
+     *          @OA\JsonContent(ref="#/components/schemas/AddDailyDevotionalView")
      *      )
      * )
      */
@@ -60,21 +58,7 @@ class CreateDevotionalAddDailyDevotionalForYearlyPlanController extends Abstract
     {
         $body = json_decode((string)$request->getContent());
 
-        $commandBus->dispatch(new CreateDevotionalCommand(
-            $body->devotionalId,
-            $body->title,
-            $body->content,
-            $body->bibleReading,
-            $body->audioUrl,
-            $body->authorId,
-            $body->publisherId,
-            $body->passage
-                ? new PassageView($body->passage->text, $body->passage->reference)
-                : null,
-            $body->topics
-        ));
-
-        $commandBus->dispatch(new addDailyDevotionalCommand(
+        $commandBus->dispatch(new AddDailyDevotionalCommand(
             $id,
             $body->devotionalId,
             $body->day

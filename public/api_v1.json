@@ -81,11 +81,11 @@
         "/yearly-plans/{id}/devotionals": {
             "post": {
                 "tags": [
-                    "CreateDevotionalAddDailyDevotional"
+                    "DailyDevotional"
                 ],
-                "summary": "Create devotional Add DailyDevotional to YearlyPlan",
-                "description": "Create devotional Add DailyDevotional to YearlyPlan",
-                "operationId": "CreateDevotionalAddDailyDevotional",
+                "summary": "Add DailyDevotional to YearlyPlan",
+                "description": "Add DailyDevotional to YearlyPlan",
+                "operationId": "AddDailyDevotional",
                 "parameters": [
                     {
                         "name": "id",
@@ -99,13 +99,13 @@
                     }
                 ],
                 "requestBody": {
-                    "request": "CreateDevotionalAddDailyDevotional",
-                    "description": "CreateDevotionalAddDailyDevotional object",
+                    "request": "AddDailyDevotional",
+                    "description": "AddDailyDevotional object",
                     "required": true,
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/CreateDevotionalAddDailyDevotionalView"
+                                "$ref": "#/components/schemas/AddDailyDevotionalView"
                             }
                         }
                     }
@@ -333,63 +333,25 @@
                     "name": "Topic"
                 }
             },
-            "CreateDevotionalAddDailyDevotionalView": {
-                "title": "CreateDevotionalAddDailyDevotionalView model",
-                "description": "CreateDevotionalAddDailyDevotionalView model",
+            "AddDailyDevotionalView": {
+                "title": "DailyDevotional model",
+                "description": "DailyDevotional model",
                 "required": [
-                    "day",
                     "devotionalId",
-                    "title",
-                    "content",
-                    "authorId",
-                    "publisherId"
+                    "day"
                 ],
                 "properties": {
-                    "day": {
-                        "type": "integer"
-                    },
                     "devotionalId": {
                         "type": "string",
                         "format": "uuid"
                     },
-                    "title": {
-                        "type": "string"
-                    },
-                    "passage": {
-                        "$ref": "#/components/schemas/PassageView"
-                    },
-                    "content": {
-                        "type": "string"
-                    },
-                    "bibleReading": {
-                        "type": "string"
-                    },
-                    "audioUrl": {
-                        "type": "string"
-                    },
-                    "authorId": {
-                        "type": "string",
-                        "format": "uuid"
-                    },
-                    "publisherId": {
-                        "type": "string",
-                        "format": "uuid"
-                    },
-                    "topics": {
-                        "description": "Topic Ids",
-                        "type": "array",
-                        "items": {
-                            "type": "string",
-                            "format": "uuid"
-                        }
-                    },
-                    "status": {
+                    "day": {
                         "type": "integer"
                     }
                 },
                 "type": "object",
                 "xml": {
-                    "name": "CreateDevotionalAddDailyDevotionalView"
+                    "name": "AddDailyDevotionalView"
                 }
             },
             "YearlyPlanView": {
