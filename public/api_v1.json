@@ -99,13 +99,13 @@
                     }
                 ],
                 "requestBody": {
-                    "request": "AddDailyDevotional",
-                    "description": "AddDailyDevotional object",
+                    "request": "DailyDevotional",
+                    "description": "DailyDevotional object",
                     "required": true,
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/AddDailyDevotionalView"
+                                "$ref": "#/components/schemas/DailyDevotionalView"
                             }
                         }
                     }
@@ -333,7 +333,7 @@
                     "name": "Topic"
                 }
             },
-            "AddDailyDevotionalView": {
+            "DailyDevotionalView": {
                 "title": "DailyDevotional model",
                 "description": "DailyDevotional model",
                 "required": [
@@ -351,7 +351,7 @@
                 },
                 "type": "object",
                 "xml": {
-                    "name": "AddDailyDevotionalView"
+                    "name": "DailyDevotionalView"
                 }
             },
             "YearlyPlanView": {

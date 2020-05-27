@@ -3,7 +3,6 @@
 namespace Appto\Devotional\View\Plan;
 
 use Appto\Common\View\View;
-use Appto\Devotional\View\Devotional\PassageView;
 
 /**
  * @author  Isaí Baca <isaionline@gmail.com>
@@ -13,11 +12,11 @@ use Appto\Devotional\View\Devotional\PassageView;
  *     description="DailyDevotional model",
  *     required={"devotionalId", "day"},
  *     @OA\Xml(
- *         name="AddDailyDevotionalView"
+ *         name="DailyDevotionalView"
  *     )
  * )
  **/
-class AddDailyDevotionalView implements View
+class DailyDevotionalView implements View
 {
     /**
      * @OA\Property(format="uuid")
