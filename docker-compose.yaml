@@ -22,7 +22,7 @@ services:
         image: ci-php-fpm
         build:
             context: .
-            dockerfile: Dockerfile
+            dockerfile: docker/prod/Dockerfile
         restart: unless-stopped
         expose:
             - '9000'

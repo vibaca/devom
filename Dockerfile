@@ -51,3 +51,6 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get remove --purge -y \
 #EXPOSE 9000
 
 #COPY etc/infrastructure/php/ /usr/local/etc/php/
+
+RUN adduser -D appto
+USER appto
