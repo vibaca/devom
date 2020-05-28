@@ -3,7 +3,7 @@
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
-use Appto\Devotional\Application\Command\Plan\addDailyDevotionalCommand;
+use Appto\Devotional\Application\Command\Plan\AddDailyDevotionalCommand;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -14,41 +14,52 @@ use Symfony\Component\Routing\Annotation\Route;
 
 /**
  * @Route(
- *     "/dailydevotionals", name="dailydevotionals_"
+ *     "/yearly-plans", name="yearlyplans_"
  * )
  */
-class addDailyDevotionalController extends AbstractController
+class AddDailyDevotionalController extends AbstractController
 {
     /**
      * @Route(
-     *     "",
+     *     "/{id}/devotionals",
      *     methods={"POST"},
      *     name="add"
      * )
      *
      * @OA\Post(
-     *     path="/dailydevotionals",
+     *     path="/yearly-plans/{id}/devotionals",
      *     tags={"DailyDevotional"},
-     *     summary="Add dailyDevotional to yearlyPlan",
-     *     description="Add dailyDevotional",
+     *     summary="Add DailyDevotional to YearlyPlan",
+     *     description="Add DailyDevotional to YearlyPlan",
      *     operationId="AddDailyDevotional",
+     *      @OA\Parameter(
+     *          name="id",
+     *          in="path",
+     *          description="ID of Plan",
+     *          required=true,
+     *              @OA\Schema(
+     *                  type="string",
+     *                  format="uuid"
+     *              )
+     *      ),
      *     @OA\Response(
      *          response=200,
      *          description="Success"
      *     ),
      *     @OA\RequestBody(
-     *          request="dailyDevotional",
+     *          request="DailyDevotional",
      *          description="DailyDevotional object",
      *          required=true,
      *          @OA\JsonContent(ref="#/components/schemas/DailyDevotionalView")
      *      )
      * )
      */
-    public function add(Request $request, MessageBusInterface $commandBus)
+    public function add(Request $request, MessageBusInterface $commandBus, string $id)
     {
         $body = json_decode((string)$request->getContent());
-        $commandBus->dispatch(new addDailyDevotionalCommand(
-            $body->planId,
+
+        $commandBus->dispatch(new AddDailyDevotionalCommand(
+            $id,
             $body->devotionalId,
             $body->day
         ));

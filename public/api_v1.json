@@ -78,7 +78,46 @@
                 }
             }
         },
-        "/yearlyplans": {
+        "/yearly-plans/{id}/devotionals": {
+            "post": {
+                "tags": [
+                    "DailyDevotional"
+                ],
+                "summary": "Add DailyDevotional to YearlyPlan",
+                "description": "Add DailyDevotional to YearlyPlan",
+                "operationId": "AddDailyDevotional",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of Plan",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "request": "DailyDevotional",
+                    "description": "DailyDevotional object",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DailyDevotionalView"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/yearly-plans": {
             "post": {
                 "tags": [
                     "YearlyPlan"
@@ -94,33 +133,6 @@
                         "application/json": {
                             "schema": {
                                 "$ref": "#/components/schemas/YearlyPlanView"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "Success"
-                    }
-                }
-            }
-        },
-        "/dailydevotionals": {
-            "post": {
-                "tags": [
-                    "DailyDevotional"
-                ],
-                "summary": "Add dailyDevotional to yearlyPlan",
-                "description": "Add dailyDevotional",
-                "operationId": "AddDailyDevotional",
-                "requestBody": {
-                    "request": "dailyDevotional",
-                    "description": "DailyDevotional object",
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/DailyDevotionalView"
                             }
                         }
                     }
@@ -325,15 +337,10 @@
                 "title": "DailyDevotional model",
                 "description": "DailyDevotional model",
                 "required": [
-                    "planId",
                     "devotionalId",
                     "day"
                 ],
                 "properties": {
-                    "planId": {
-                        "type": "string",
-                        "format": "uuid"
-                    },
                     "devotionalId": {
                         "type": "string",
                         "format": "uuid"
@@ -344,7 +351,7 @@
                 },
                 "type": "object",
                 "xml": {
-                    "name": "dailyDevotionalView"
+                    "name": "DailyDevotionalView"
                 }
             },
             "YearlyPlanView": {

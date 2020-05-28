@@ -6,7 +6,7 @@ use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Common\Application\Command\CommandHandler;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
 
-class addDailyDevotionalCommandHandler implements CommandHandler
+class AddDailyDevotionalCommandHandler implements CommandHandler
 {
     private $yearlyPlanRepository;
 
@@ -15,7 +15,7 @@ class addDailyDevotionalCommandHandler implements CommandHandler
         $this->yearlyPlanRepository = $yearlyPlanRepository;
     }
 
-    public function __invoke(addDailyDevotionalCommand $command) : void
+    public function __invoke(AddDailyDevotionalCommand $command) : void
     {
         $yearlyPlan = $this->yearlyPlanRepository->get($command->planId());
         $yearlyPlan->addDailyDevotional(new DevotionalId($command->devotionalId()), $command->day());

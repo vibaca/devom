@@ -14,7 +14,7 @@ use Symfony\Component\Routing\Annotation\Route;
 
 /**
  * @Route(
- *     "/yearlyplans", name="yearlyplan_"
+ *     "/yearly-plans", name="yearlyplan_"
  * )
  */
 class CreateYearlyPlanController extends AbstractController
@@ -27,7 +27,7 @@ class CreateYearlyPlanController extends AbstractController
      * )
      *
      * @OA\Post(
-     *     path="/yearlyplans",
+     *     path="/yearly-plans",
      *     tags={"YearlyPlan"},
      *     summary="Create YearlyPlan",
      *     description="Create YearlyPlan",
