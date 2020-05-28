@@ -5,6 +5,7 @@ namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Plan\E
 use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class DoctrineYearlyPlanEntityRepository extends ServiceEntityRepository
 {

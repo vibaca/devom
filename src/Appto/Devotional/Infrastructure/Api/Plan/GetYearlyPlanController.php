@@ -1,0 +1,63 @@
+<?php
+
+
+namespace Appto\Devotional\Infrastructure\Api\Plan;
+
+use Appto\Common\Infrastructure\Symfony\Messenger\QueryBus;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use OpenApi\Annotations as OA;
+use Appto\Devotional\Application\Query\Plan\GetYearlyPlanQuery;
+
+/**
+ * @Route(
+ *     "/yearly-plans", name="yearly-plans_"
+ * )
+ */
+class GetYearlyPlanController extends AbstractController
+{
+    /**
+     * @Route(
+     *     "/{id}",
+     *     methods={"GET"},
+     *     name="get_one"
+     * )
+     *
+     * @OA\Get(
+     *     path="/yearly-plans/{id}",
+     *     tags={"Yearly Plan"},
+     *     summary="Get Yearly Plan",
+     *     description="Get Yearly Plan",
+     *     operationId="getYearlyPlan",
+     *      @OA\Parameter(
+     *          name="id",
+     *          in="path",
+     *          description="ID of yearly plan to return",
+     *          required=true,
+     *              @OA\Schema(
+     *                  type="string",
+     *                  format="uuid"
+     *              )
+     *      ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(
+     *             type="array",
+     *             @OA\Items(ref="#/components/schemas/YearlyPlanView")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=400,
+     *         description="bad request"
+     *     )
+     * )
+     */
+    public function getOne(Request $request, QueryBus $queryBus, string $id)
+    {
+        return new JsonResponse($queryBus->query(new GetYearlyPlanQuery($id)), Response::HTTP_OK);
+    }
+}

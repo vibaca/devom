@@ -144,6 +144,46 @@
                 }
             }
         },
+        "/yearly-plans/{id}": {
+            "get": {
+                "tags": [
+                    "Yearly Plan"
+                ],
+                "summary": "Get Yearly Plan",
+                "description": "Get Yearly Plan",
+                "operationId": "getYearlyPlan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of yearly plan to return",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/YearlyPlanView"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "bad request"
+                    }
+                }
+            }
+        },
         "/categories": {
             "get": {
                 "tags": [
