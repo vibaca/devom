@@ -40,7 +40,7 @@ pipelines:
       - step:
           name: Production Deployment
           script:
-             - echo "You made a commit to PRODUCTION"
+             - git push https://heroku:$HEROKU_API_KEY@git.heroku.com/$HEROKU_APP_NAME.git master
 #            - yes | ./alfred_majordomo -a $ALFRED_APP_PRODUCTION -c $BITBUCKET_COMMIT
     #feature/*:
     #  - step:
