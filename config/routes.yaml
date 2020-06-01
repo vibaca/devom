@@ -2,7 +2,6 @@
 #    path: /
 #    controller: App\Controller\DefaultController::index
 api:
-#    resource: '@Appto/Devotional/Infrastructure/Api/**/*Controller.php'
     resource: '../src/Appto/**/Infrastructure/Api/**/*Controller.php'
     type: annotation
 #    host: '%router.request_context.host%'

@@ -11,15 +11,15 @@
     },
     "servers": [
         {
-            "url": "{schema}://localhost:8030/api/v1",
+            "url": "{server}/api/v1",
             "description": "Appto Devotional API Mocking",
             "variables": {
-                "schema": {
+                "server": {
                     "enum": [
-                        "https",
-                        "http"
+                        "https://proservant.herokuapp.com",
+                        "http://localhost:8030"
                     ],
-                    "default": "http"
+                    "default": "http://localhost:8030"
                 }
             }
         }
@@ -265,10 +265,12 @@
                         "type": "string"
                     },
                     "bibleReading": {
-                        "type": "string"
+                        "type": "string",
+                        "nullable": true
                     },
                     "audioUrl": {
-                        "type": "string"
+                        "type": "string",
+                        "nullable": true
                     },
                     "authorId": {
                         "type": "string",
@@ -407,35 +409,19 @@
     "tags": [
         {
             "name": "Devotional",
-            "description": "Everything about Devotionals",
-            "externalDocs": {
-                "description": "Find out more",
-                "url": "http://appto.eu/devom"
-            }
+            "description": "Everything about Devotionals"
         },
         {
             "name": "Plan",
-            "description": "Everything about Devotional Plans",
-            "externalDocs": {
-                "description": "Find out more about plans",
-                "url": "http://appto.eu/devom"
-            }
+            "description": "Everything about Devotional Plans"
         },
         {
             "name": "Editorial",
-            "description": "Operations about Editorial",
-            "externalDocs": {
-                "description": "Find out more about editorial",
-                "url": "http://appto.eu/devom"
-            }
+            "description": "Operations about Editorial"
         },
         {
             "name": "Taxonomy",
-            "description": "Everything about Taxonomy",
-            "externalDocs": {
-                "description": "Find out more",
-                "url": "http://appto.eu/devom"
-            }
+            "description": "Everything about Taxonomy"
         }
     ],
     "externalDocs": {
