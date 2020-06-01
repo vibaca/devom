@@ -19,35 +19,23 @@
 /**
  * @OA\Tag(
  *     name="Devotional",
- *     description="Everything about Devotionals",
- *     @OA\ExternalDocumentation(
- *         description="Find out more",
- *         url="http://appto.eu/devom"
- *     )
+ *     description="Everything about Devotionals"
  * )
  * @OA\Tag(
  *     name="Plan",
- *     description="Everything about Devotional Plans",
- *     @OA\ExternalDocumentation(
- *         description="Find out more about plans",
- *         url="http://appto.eu/devom"
- *     )
+ *     description="Everything about Devotional Plans"
  * )
  * @OA\Tag(
  *     name="Editorial",
- *     description="Operations about Editorial",
- *     @OA\ExternalDocumentation(
- *         description="Find out more about editorial",
- *         url="http://appto.eu/devom"
- *     )
+ *     description="Operations about Editorial"
  * )
  * @OA\Server(
- *      url="{schema}://localhost:8030/api/v1",
+ *      url="{server}/api/v1",
  *      description="Appto Devotional API Mocking",
  *      @OA\ServerVariable(
- *          serverVariable="schema",
- *          enum={"https", "http"},
- *          default="http"
+ *          serverVariable="server",
+ *          enum={"https://proservant.herokuapp.com", "http://localhost:8030"},
+ *          default="http://localhost:8030"
  *      )
  * )
  *

@@ -20,12 +20,5 @@ build/
 var
 vendor/*
 docker
-!docker/prod/php
-!docker/prod/nginx/*.conf
-etc/
-!etc/hooks
-!etc/infrastructure/prod
-!etc/infrastructure/prod/nginx/heroku.conf
-!etc/phpstan
 data
 
