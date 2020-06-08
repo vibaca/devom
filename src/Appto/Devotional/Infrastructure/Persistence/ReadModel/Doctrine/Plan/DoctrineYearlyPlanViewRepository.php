@@ -25,18 +25,4 @@ class DoctrineYearlyPlanViewRepository implements YearlyPlanViewRepository
     {
         return $this->yearlyPlanViewAssembler->assemble($this->repository->find($planId));
     }
-
-
-    public function all() : array
-    {
-        //WIP custom query with all required view fields
-        $yearlyPlans = $this->repository->findAll();
-
-        return array_map(
-            function (YearlyPlan $yearlyPlan) {
-                return $this->yearlyPlanViewAssembler->assemble($yearlyPlan);
-            },
-            $yearlyPlans
-        );
-    }
 }
