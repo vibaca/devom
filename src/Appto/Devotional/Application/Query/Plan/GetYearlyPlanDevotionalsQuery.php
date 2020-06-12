@@ -4,7 +4,7 @@ namespace Appto\Devotional\Application\Query\Plan;
 
 use Appto\Common\Application\Query\Query;
 
-class GetYearlyPlanQuery implements Query
+class GetYearlyPlanDevotionalsQuery implements Query
 {
     private $planId;
 

@@ -3,6 +3,7 @@
 namespace Appto\Devotional\View\Plan;
 
 use Appto\Common\View\View;
+use Appto\Devotional\View\Devotional\DevotionalView;
 
 /**
  * @author  Isaí Baca <isaionline@gmail.com>
@@ -19,10 +20,10 @@ use Appto\Common\View\View;
 class DailyDevotionalView implements View
 {
     /**
-     * @OA\Property(format="uuid")
-     * @var string
+     * @OA\Property()
+     * @var DevotionalView
      */
-    public $devotionalId;
+    public $devotional;
 
     /**
      * @OA\Property()
@@ -32,13 +33,12 @@ class DailyDevotionalView implements View
 
 
 
-
     public function __construct(
-        string $devotionalId,
+        DevotionalView $devotional,
         int $day
 
     ) {
-        $this->devotionalId = $devotionalId;
+        $this->devotional = $devotional;
         $this->day = $day;
     }
 }

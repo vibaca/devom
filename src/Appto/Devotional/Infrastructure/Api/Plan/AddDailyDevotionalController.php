@@ -50,7 +50,7 @@ class AddDailyDevotionalController extends AbstractController
      *          request="DailyDevotional",
      *          description="DailyDevotional object",
      *          required=true,
-     *          @OA\JsonContent(ref="#/components/schemas/DailyDevotionalView")
+     *          @OA\JsonContent(ref="#/components/schemas/AddDailyDevotionalView")
      *      )
      * )
      */

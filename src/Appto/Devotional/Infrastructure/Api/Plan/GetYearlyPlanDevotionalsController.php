@@ -10,24 +10,24 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use OpenApi\Annotations as OA;
-use Appto\Devotional\Application\Query\Plan\GetYearlyPlanQuery;
+use Appto\Devotional\Application\Query\Plan\GetYearlyPlanDevotionalsQuery;
 
 /**
  * @Route(
  *     "/yearly-plans", name="yearly-plans_"
  * )
  */
-class GetYearlyPlanController extends AbstractController
+class GetYearlyPlanDevotionalsController extends AbstractController
 {
     /**
      * @Route(
-     *     "/{id}",
+     *     "/{id}/devotionals",
      *     methods={"GET"},
      *     name="get_one"
      * )
      *
      * @OA\Get(
-     *     path="/yearly-plans/{id}",
+     *     path="/yearly-plans/{id}/devotionals",
      *     tags={"Yearly Plan"},
      *     summary="Get Yearly Plan",
      *     description="Get Yearly Plan",
@@ -47,7 +47,7 @@ class GetYearlyPlanController extends AbstractController
      *         description="Success",
      *         @OA\JsonContent(
      *             type="array",
-     *             @OA\Items(ref="#/components/schemas/YearlyPlanView")
+     *             @OA\Items(ref="#/components/schemas/DailyDevotionalView")
      *         )
      *     ),
      *     @OA\Response(
@@ -58,6 +58,6 @@ class GetYearlyPlanController extends AbstractController
      */
     public function getOne(Request $request, QueryBus $queryBus, string $id)
     {
-        return new JsonResponse($queryBus->query(new GetYearlyPlanQuery($id)), Response::HTTP_OK);
+        return new JsonResponse($queryBus->query(new GetYearlyPlanDevotionalsQuery($id)), Response::HTTP_OK);
     }
 }

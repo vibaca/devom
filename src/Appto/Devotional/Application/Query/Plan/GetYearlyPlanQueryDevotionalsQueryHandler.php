@@ -3,11 +3,12 @@
 namespace Appto\Devotional\Application\Query\Plan;
 
 use Appto\Common\Application\Query\QueryHandler;
+use Appto\Devotional\View\Plan\DailyDevotionalView;
 use Appto\Devotional\View\Plan\YearlyPlanView;
 use Appto\Devotional\View\Plan\YearlyPlanViewRepository;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
-class GetYearlyPlanQueryHandler implements QueryHandler
+class GetYearlyPlanQueryDevotionalsQueryHandler implements QueryHandler
 {
     private $repository;
 
@@ -16,10 +17,13 @@ class GetYearlyPlanQueryHandler implements QueryHandler
         $this->repository = $repository;
     }
 
-    public function __invoke(GetYearlyPlanQuery $query): YearlyPlanView
+    /**
+     * @return DailyDevotionalView[]
+     */
+    public function __invoke(GetYearlyPlanDevotionalsQuery $query): array
     {
         try {
-            return $this->repository->get($query->planId());
+            return $this->repository->dailyDevotionals($query->planId());
         }catch (\Exception $exception){
 
             throw new BadRequestHttpException();
