@@ -28,7 +28,7 @@ class AddDailyDevotionalController extends AbstractController
      *
      * @OA\Post(
      *     path="/yearly-plans/{id}/devotionals",
-     *     tags={"DailyDevotional"},
+     *     tags={"YearlyPlan"},
      *     summary="Add DailyDevotional to YearlyPlan",
      *     description="Add DailyDevotional to YearlyPlan",
      *     operationId="AddDailyDevotional",
@@ -46,12 +46,22 @@ class AddDailyDevotionalController extends AbstractController
      *          response=200,
      *          description="Success"
      *     ),
-     *     @OA\RequestBody(
-     *          request="DailyDevotional",
-     *          description="DailyDevotional object",
-     *          required=true,
-     *          @OA\JsonContent(ref="#/components/schemas/AddDailyDevotionalView")
-     *      )
+     *    @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="devotionalId",
+     *                     type="uuid"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="day",
+     *                     type="integer"
+     *                 ),
+     *                 example={"devotionalId": "848de040-95ef-4636-9cc6-c2b3d7beaf55", "day": 1}
+     *             )
+     *         )
+     *     )
      * )
      */
     public function add(Request $request, MessageBusInterface $commandBus, string $id)

@@ -81,7 +81,7 @@
         "/yearly-plans/{id}/devotionals": {
             "get": {
                 "tags": [
-                    "Yearly Plan"
+                    "YearlyPlan"
                 ],
                 "summary": "Get Yearly Plan",
                 "description": "Get Yearly Plan",
@@ -119,7 +119,7 @@
             },
             "post": {
                 "tags": [
-                    "DailyDevotional"
+                    "YearlyPlan"
                 ],
                 "summary": "Add DailyDevotional to YearlyPlan",
                 "description": "Add DailyDevotional to YearlyPlan",
@@ -137,13 +137,22 @@
                     }
                 ],
                 "requestBody": {
-                    "request": "DailyDevotional",
-                    "description": "DailyDevotional object",
-                    "required": true,
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/AddDailyDevotionalView"
+                                "properties": {
+                                    "devotionalId": {
+                                        "type": "uuid"
+                                    },
+                                    "day": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "devotionalId": "848de040-95ef-4636-9cc6-c2b3d7beaf55",
+                                    "day": 1
+                                }
                             }
                         }
                     }
@@ -371,27 +380,6 @@
                 "type": "object",
                 "xml": {
                     "name": "Topic"
-                }
-            },
-            "AddDailyDevotionalView": {
-                "title": "AddDailyDevotional model",
-                "description": "AddDailyDevotional model",
-                "required": [
-                    "devotionalId",
-                    "day"
-                ],
-                "properties": {
-                    "devotionalId": {
-                        "type": "string",
-                        "format": "uuid"
-                    },
-                    "day": {
-                        "type": "integer"
-                    }
-                },
-                "type": "object",
-                "xml": {
-                    "name": "AddDailyDevotionalView"
                 }
             },
             "DailyDevotionalView": {
