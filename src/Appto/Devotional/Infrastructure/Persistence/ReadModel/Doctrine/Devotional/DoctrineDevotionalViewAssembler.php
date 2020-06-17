@@ -6,17 +6,9 @@ use Appto\Devotional\Domain\Devotional\TopicId;
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Devotional\DevotionalViewAssembler;
 use Appto\Devotional\View\Devotional\PassageView;
-use Appto\Devotional\View\Devotional\TopicViewAssembler;
 
 class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
 {
-    private $topicViewAssembler;
-
-    public function __construct(TopicViewAssembler $topicViewAssembler)
-    {
-        $this->topicViewAssembler = $topicViewAssembler;
-    }
-
     public function assemble($devotional) : DevotionalView
     {
         return new DevotionalView(
