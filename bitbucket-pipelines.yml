@@ -29,7 +29,7 @@ pipelines:
            - docker exec devom-php-ci composer phpunit
   tags:
     '*':    # specify the tag
-      - step:
+        - step:
             name: Release Deployment
             script:
                 - git fetch --unshallow
