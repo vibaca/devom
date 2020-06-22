@@ -2,7 +2,7 @@
     "openapi": "3.0.0",
     "info": {
         "title": "Appto Devotional",
-        "description": "This is an DEVOM server.  You can find out more about Devotionals at [http://appto.eu/devom](http://appto.eu/devom)",
+        "description": "This is a DEVOM server.  You can find out more about Devotionals at [http://appto.eu/devom](http://appto.eu/devom)",
         "contact": {
             "name": "Devom Team",
             "email": "devom@appto.eu"
@@ -16,7 +16,7 @@
             "variables": {
                 "server": {
                     "enum": [
-                        "https://proservant.herokuapp.com",
+                        "https://proservant-staging.herokuapp.com",
                         "http://localhost:8030"
                     ],
                     "default": "http://localhost:8030"
@@ -458,12 +458,8 @@
             "description": "Everything about Devotionals"
         },
         {
-            "name": "Plan",
-            "description": "Everything about Devotional Plans"
-        },
-        {
-            "name": "Editorial",
-            "description": "Operations about Editorial"
+            "name": "YearlyPlan",
+            "description": "Everything about Yearly Plans"
         },
         {
             "name": "Taxonomy",
