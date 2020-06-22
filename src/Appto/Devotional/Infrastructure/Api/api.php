@@ -6,7 +6,7 @@
 
 /**
  * @OA\Info(
- *     description="This is an DEVOM server.  You can find out more about Devotionals at [http://appto.eu/devom](http://appto.eu/devom)",
+ *     description="This is a DEVOM server.  You can find out more about Devotionals at [http://appto.eu/devom](http://appto.eu/devom)",
  *     version="1.0.0",
  *     title="Appto Devotional",
  *     @OA\Contact(
@@ -22,19 +22,15 @@
  *     description="Everything about Devotionals"
  * )
  * @OA\Tag(
- *     name="Plan",
- *     description="Everything about Devotional Plans"
- * )
- * @OA\Tag(
- *     name="Editorial",
- *     description="Operations about Editorial"
+ *     name="YearlyPlan",
+ *     description="Everything about Yearly Plans"
  * )
  * @OA\Server(
  *      url="{server}/api/v1",
  *      description="Appto Devotional API Mocking",
  *      @OA\ServerVariable(
  *          serverVariable="server",
- *          enum={"https://proservant.herokuapp.com", "http://localhost:8030"},
+ *          enum={"https://proservant-staging.herokuapp.com", "http://localhost:8030"},
  *          default="http://localhost:8030"
  *      )
  * )
