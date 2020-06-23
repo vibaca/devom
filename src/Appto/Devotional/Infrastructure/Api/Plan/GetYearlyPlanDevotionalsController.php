@@ -29,9 +29,9 @@ class GetYearlyPlanDevotionalsController extends AbstractController
      * @OA\Get(
      *     path="/yearly-plans/{id}/devotionals",
      *     tags={"YearlyPlan"},
-     *     summary="Get Yearly Plan",
-     *     description="Get Yearly Plan",
-     *     operationId="getYearlyPlan",
+     *     summary="YearlyPlan Devotionals",
+     *     description="Get YearlyPlan Devotionals",
+     *     operationId="getYearlyPlanDevotionals",
      *      @OA\Parameter(
      *          name="id",
      *          in="path",

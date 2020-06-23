@@ -83,9 +83,9 @@
                 "tags": [
                     "YearlyPlan"
                 ],
-                "summary": "Get Yearly Plan",
-                "description": "Get Yearly Plan",
-                "operationId": "getYearlyPlan",
+                "summary": "YearlyPlan Devotionals",
+                "description": "Get YearlyPlan Devotionals",
+                "operationId": "getYearlyPlanDevotionals",
                 "parameters": [
                     {
                         "name": "id",
