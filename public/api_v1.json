@@ -191,6 +191,43 @@
                 }
             }
         },
+        "/yearly-plans/{id}/devotionals/{devotionalId}": {
+            "post": {
+                "tags": [
+                    "YearlyPlan"
+                ],
+                "summary": "Remove DailyDevotional from YearlyPlan",
+                "description": "Remove DailyDevotional from YearlyPlan",
+                "operationId": "RemoveDailyDevotional",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of Plan",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "devotionalId",
+                        "in": "path",
+                        "description": "DailyDevotional to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
         "/categories": {
             "get": {
                 "tags": [

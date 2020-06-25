@@ -54,6 +54,25 @@ class YearlyPlan
         }
     }
 
+    public function removeDailyDevotional(DevotionalId $devotionalId) : void
+    {
+        $dailyDevotional = $this->findDailyDevotionalByDevotional($devotionalId);
+        if ($dailyDevotional) {
+            $this->dailyDevotionals()->removeElement($dailyDevotional);
+        }
+    }
+
+    private function findDailyDevotionalByDevotional(DevotionalId $devotionalId) : ?DailyDevotional
+    {
+        foreach ($this->dailyDevotionals() as $dailyDevotional) {
+            if ($dailyDevotional->devotionalId()->equals($devotionalId)) {
+                return $dailyDevotional;
+            }
+        }
+
+        return null;
+    }
+
     public function id() : PlanId
     {
         return $this->id;
