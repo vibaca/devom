@@ -6,7 +6,6 @@ use Appto\Common\Domain\DateTime\Year;
 use Appto\Common\Infrastructure\PHPUnit\Mother\UuidMother;
 use Appto\Common\Infrastructure\PHPUnit\UnitTest;
 use Appto\Devotional\Domain\Plan\DevotionalId;
-use Appto\Devotional\Domain\Plan\Exception\DayAlreadyExistsException;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
 use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
 use Appto\Devotional\Domain\Plan\PlanId;
@@ -34,15 +33,6 @@ class YearlyPlanTest extends UnitTest
         $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 3);
 
         self::assertEquals(3, \count($plan->dailyDevotionals()));
-    }
-
-    public function testAddDailyDevotionalFailWithRepeatedDay(): void
-    {
-        $this->expectException(DayAlreadyExistsException::class);
-
-        $plan = YearlyPlanMother::random();
-        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
-        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
     }
 
     public function testAddDailyDevotionalFailWithRepeatedDevotionalId(): void
