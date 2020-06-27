@@ -192,7 +192,7 @@
             }
         },
         "/yearly-plans/{id}/devotionals/{devotionalId}": {
-            "post": {
+            "delete": {
                 "tags": [
                     "YearlyPlan"
                 ],

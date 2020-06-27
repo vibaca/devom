@@ -4,8 +4,9 @@ namespace Appto\Devotional\Domain\Plan;
 
 use Appto\Common\Domain\DateTime\Year;
 use Appto\Common\Domain\DateTime\YearlyDay;
-use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
+use Appto\Devotional\Domain\Plan\Exception\InvalidDailyDevotionalIdException;
+use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 
@@ -56,21 +57,15 @@ class YearlyPlan
 
     public function removeDailyDevotional(DevotionalId $devotionalId) : void
     {
-        $dailyDevotional = $this->findDailyDevotionalByDevotional($devotionalId);
-        if ($dailyDevotional) {
+        $dailyDevotional = $this->dailyDevotionals()->last();
+
+        if ($dailyDevotional
+            && $dailyDevotional->devotionalId()->equals($devotionalId) ) {
             $this->dailyDevotionals()->removeElement($dailyDevotional);
-        }
-    }
-
-    private function findDailyDevotionalByDevotional(DevotionalId $devotionalId) : ?DailyDevotional
-    {
-        foreach ($this->dailyDevotionals() as $dailyDevotional) {
-            if ($dailyDevotional->devotionalId()->equals($devotionalId)) {
-                return $dailyDevotional;
-            }
+            return;
         }
 
-        return null;
+        throw new InvalidDailyDevotionalIdException($dailyDevotional->devotionalId());
     }
 
     public function id() : PlanId

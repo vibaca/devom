@@ -26,7 +26,7 @@ class RemoveDailyDevotionalController extends AbstractController
      *     name="RemoveDailyDevotional"
      * )
      *
-     * @OA\Post(
+     * @OA\Delete(
      *     path="/yearly-plans/{id}/devotionals/{devotionalId}",
      *     tags={"YearlyPlan"},
      *     summary="Remove DailyDevotional from YearlyPlan",

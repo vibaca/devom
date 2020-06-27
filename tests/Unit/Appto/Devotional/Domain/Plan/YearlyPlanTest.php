@@ -7,6 +7,7 @@ use Appto\Common\Infrastructure\PHPUnit\Mother\UuidMother;
 use Appto\Common\Infrastructure\PHPUnit\UnitTest;
 use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
+use Appto\Devotional\Domain\Plan\Exception\InvalidDailyDevotionalIdException;
 use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
 use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Devotional\Domain\Plan\PlanStatus;
@@ -60,5 +61,31 @@ class YearlyPlanTest extends UnitTest
 
         $plan = YearlyPlanMother::random();
         $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 5);
+    }
+
+    public function testRemoveDailyDevotionalSuccessWhenDayIsLastDay(): void
+    {
+        $plan = YearlyPlanMother::random();
+        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
+        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 2);
+        $devotionalId = UuidMother::random(DevotionalId::class);
+        $plan->addDailyDevotional($devotionalId, 3);
+
+        $plan->removeDailyDevotional($devotionalId);
+
+        self::assertEquals(2, \count($plan->dailyDevotionals()));
+    }
+
+    public function testRemoveDailyDevotionalFailWhenDayIsNotLastDay(): void
+    {
+        $this->expectException(InvalidDailyDevotionalIdException::class);
+
+        $plan = YearlyPlanMother::random();
+        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
+        $devotionalId = UuidMother::random(DevotionalId::class);
+        $plan->addDailyDevotional($devotionalId, 2);
+        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 3);
+
+        $plan->removeDailyDevotional($devotionalId);
     }
 }
