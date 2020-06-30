@@ -5,7 +5,7 @@ namespace Appto\Devotional\Domain\Plan;
 use Appto\Common\Domain\DateTime\Year;
 use Appto\Common\Domain\DateTime\YearlyDay;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
-use Appto\Devotional\Domain\Plan\Exception\InvalidDailyDevotionalIdException;
+use Appto\Devotional\Domain\Plan\Exception\CannotRemoveDevotionalDoesNotTheLastException;
 use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -65,7 +65,7 @@ class YearlyPlan
             return;
         }
 
-        throw new InvalidDailyDevotionalIdException($dailyDevotional->devotionalId());
+        throw new CannotRemoveDevotionalDoesNotTheLastException($dailyDevotional->devotionalId());
     }
 
     public function id() : PlanId
