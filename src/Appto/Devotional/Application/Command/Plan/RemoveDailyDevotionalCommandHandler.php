@@ -19,6 +19,6 @@ class RemoveDailyDevotionalCommandHandler implements CommandHandler
     public function __invoke(RemoveDailyDevotionalCommand $command) : void
     {
         $yearlyPlan = $this->yearlyPlanRepository->get($command->planId());
-        $yearlyPlan->RemoveDailyDevotional(new DevotionalId($command->devotionalId()));
+        $yearlyPlan->removeLastDailyDevotional(new DevotionalId($command->devotionalId()));
     }
 }

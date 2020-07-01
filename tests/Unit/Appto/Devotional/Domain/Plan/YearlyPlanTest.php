@@ -71,7 +71,7 @@ class YearlyPlanTest extends UnitTest
         $devotionalId = UuidMother::random(DevotionalId::class);
         $plan->addDailyDevotional($devotionalId, 3);
 
-        $plan->removeDailyDevotional($devotionalId);
+        $plan->removeLastDailyDevotional($devotionalId);
 
         self::assertEquals(2, \count($plan->dailyDevotionals()));
     }
@@ -86,18 +86,6 @@ class YearlyPlanTest extends UnitTest
         $plan->addDailyDevotional($devotionalId, 2);
         $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 3);
 
-        $plan->removeDailyDevotional($devotionalId);
-    }
-
-    public function testRemoveDailyDevotionalDoesNotExists(): void
-    {
-        $this->expectException(CannotRemoveDevotionalDoesNotTheLastException::class);
-
-        $plan = YearlyPlanMother::random();
-        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
-        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 2);
-        $devotionalId = UuidMother::random(DevotionalId::class);
-
-        $plan->removeDailyDevotional($devotionalId);
+        $plan->removeLastDailyDevotional($devotionalId);
     }
 }
