@@ -6,8 +6,8 @@ use Appto\Common\Domain\DateTime\Year;
 use Appto\Common\Infrastructure\PHPUnit\Mother\UuidMother;
 use Appto\Common\Infrastructure\PHPUnit\UnitTest;
 use Appto\Devotional\Domain\Plan\DevotionalId;
-use Appto\Devotional\Domain\Plan\Exception\DayAlreadyExistsException;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
+use Appto\Devotional\Domain\Plan\Exception\CannotRemoveDevotionalDoesNotTheLastException;
 use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
 use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Devotional\Domain\Plan\PlanStatus;
@@ -36,15 +36,6 @@ class YearlyPlanTest extends UnitTest
         self::assertEquals(3, \count($plan->dailyDevotionals()));
     }
 
-    public function testAddDailyDevotionalFailWithRepeatedDay(): void
-    {
-        $this->expectException(DayAlreadyExistsException::class);
-
-        $plan = YearlyPlanMother::random();
-        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
-        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
-    }
-
     public function testAddDailyDevotionalFailWithRepeatedDevotionalId(): void
     {
         $this->expectException(DevotionalIdAlreadyExistsException::class);
@@ -70,5 +61,31 @@ class YearlyPlanTest extends UnitTest
 
         $plan = YearlyPlanMother::random();
         $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 5);
+    }
+
+    public function testRemoveDailyDevotionalSuccessWhenIsTheLastDevotional(): void
+    {
+        $plan = YearlyPlanMother::random();
+        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
+        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 2);
+        $devotionalId = UuidMother::random(DevotionalId::class);
+        $plan->addDailyDevotional($devotionalId, 3);
+
+        $plan->removeLastDailyDevotional($devotionalId);
+
+        self::assertEquals(2, \count($plan->dailyDevotionals()));
+    }
+
+    public function testRemoveDailyDevotionalFailsDoesNotTheLastDevotional(): void
+    {
+        $this->expectException(CannotRemoveDevotionalDoesNotTheLastException::class);
+
+        $plan = YearlyPlanMother::random();
+        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
+        $devotionalId = UuidMother::random(DevotionalId::class);
+        $plan->addDailyDevotional($devotionalId, 2);
+        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 3);
+
+        $plan->removeLastDailyDevotional($devotionalId);
     }
 }
