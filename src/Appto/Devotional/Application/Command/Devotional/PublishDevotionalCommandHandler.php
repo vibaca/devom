@@ -16,8 +16,6 @@ class PublishDevotionalCommandHandler implements CommandHandler
 
     public function __invoke(PublishDevotionalCommand $command) : void
     {
-//        $devotional = $this->devotionalRepository->get($command->devotionalId());
-//        $devotional->publish();
-//        $this->devotionalRepository->save($devotional);
+
     }
 }

@@ -10,4 +10,6 @@ interface YearlyPlanViewRepository
      * @return DailyDevotionalView[]
      */
     public function dailyDevotionals(string $planId): array;
+
+    public function dailyDevotionalsByDevotionalId(string $devotionalId): bool;
 }

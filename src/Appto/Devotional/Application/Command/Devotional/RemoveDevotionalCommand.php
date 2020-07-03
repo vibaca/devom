@@ -1,0 +1,20 @@
+<?php
+
+namespace Appto\Devotional\Application\Command\Devotional;
+
+use Appto\Common\Application\Command\Command;
+
+class RemoveDevotionalCommand implements Command
+{
+    private $devotionalId;
+
+    public function __construct(string $devotionalId)
+    {
+        $this->devotionalId = $devotionalId;
+    }
+
+    public function devotionalId() : string
+    {
+        return $this->devotionalId;
+    }
+}

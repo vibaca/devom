@@ -78,6 +78,33 @@
                 }
             }
         },
+        "/devotionals/{id}": {
+            "delete": {
+                "tags": [
+                    "Devotional"
+                ],
+                "summary": "Remove Devotional",
+                "description": "Remove Devotional",
+                "operationId": "RemoveDevotional",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of Devotional",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
         "/yearly-plans/{id}/devotionals": {
             "get": {
                 "tags": [
