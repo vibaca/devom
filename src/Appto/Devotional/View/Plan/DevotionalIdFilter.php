@@ -8,9 +8,6 @@ class DevotionalIdFilter implements Filter
     private $name;
     private $value;
 
-    /**
-     * DevotionalIdFilter constructor.
-     */
     public function __construct($value)
     {
         $this->name = 'devotionalId';

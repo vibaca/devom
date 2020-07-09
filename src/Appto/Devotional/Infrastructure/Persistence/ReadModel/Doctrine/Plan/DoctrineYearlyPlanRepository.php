@@ -36,6 +36,10 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
          }, $dailyDevotionals);
     }
 
+    /**
+     * @param Filter $filter
+     * @return array
+     */
     public function findByFilter(Filter $filter): array
     {
         $plans = $this->repository->findByDevotionalId($filter->value());
