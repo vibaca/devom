@@ -4,7 +4,7 @@ namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan;
 
 use Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\Entity\DoctrineYearlyPlanViewRepository;
 use Appto\Devotional\View\Plan\DailyDevotionalView;
-use Appto\Devotional\View\Plan\YearlyPlanView;
+use Appto\Devotional\View\Plan\Filter;
 use Appto\Devotional\View\Plan\YearlyPlanViewAssembler;
 use Appto\Devotional\View\Plan\DailyDevotionalViewAssembler;
 use Appto\Devotional\View\Plan\YearlyPlanViewRepository;
@@ -25,11 +25,6 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
         $this->dailyDevotionalViewAssembler = $dailyDevotionalViewAssembler;
     }
 
-    public function get(string $planId) : YearlyPlanView
-    {
-        return $this->yearlyPlanViewAssembler->assemble($this->repository->find($planId));
-    }
-
     /**
      * @return DailyDevotionalView[]
      */
@@ -41,14 +36,11 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
          }, $dailyDevotionals);
     }
 
-    public function dailyDevotionalsByDevotionalId(string $devotionalId) : bool
+    public function findByFilter(Filter $filter): array
     {
-        $dailyDevotionals = $this->repository->findDailyDevotionalsByDevotionalId($devotionalId);
-
-        if($dailyDevotionals) {
-            return true;
-        }
-
-        return false;
+        $plans = $this->repository->findByDevotionalId($filter->value());
+        return array_map(function ($yearlyPlan){
+            return $this->yearlyPlanViewAssembler->assemble($yearlyPlan);
+        }, $plans);
     }
 }

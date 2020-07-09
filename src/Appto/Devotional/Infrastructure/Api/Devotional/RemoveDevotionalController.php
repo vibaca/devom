@@ -4,6 +4,7 @@ namespace Appto\Devotional\Infrastructure\Api\Devotional;
 
 use Appto\Common\Infrastructure\Symfony\Messenger\QueryBus;
 use Appto\Devotional\Application\Command\Devotional\RemoveDevotionalCommand;
+use Appto\Devotional\Application\Query\Plan\ListYearlyPlanQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -46,22 +47,26 @@ class RemoveDevotionalController extends AbstractController
      *     @OA\Response(
      *          response=200,
      *          description="Success"
+     *     ),
+     *     @OA\Response(
+     *          response=400,
+     *          description="Bad Request - You cannot delete a devotional used in a plan"
      *     )
      * )
      */
     public function remove(Request $request, MessageBusInterface $commandBus, QueryBus $queryBus, string $id)
     {
-        $dailyDevotional = $queryBus->query(new GetYearlyPlansByDevotionalIdQuery($id));
+        $yearlyPlans = $queryBus->query(new ListYearlyPlanQuery($id));
 
-        if($dailyDevotional) {
+        if($yearlyPlans) {
             return new JsonResponse(null, Response::HTTP_BAD_REQUEST);
         }
-        else {
-            $commandBus->dispatch(new RemoveDevotionalCommand(
-                $id
-            ));
 
-            return new JsonResponse(null, Response::HTTP_OK);
-        }
+        $commandBus->dispatch(new RemoveDevotionalCommand(
+            $id
+        ));
+
+        return new JsonResponse(null, Response::HTTP_OK);
+
     }
 }
