@@ -250,6 +250,54 @@
             }
         },
         "/yearly-plans/{id}/devotionals/{devotionalId}": {
+            "get": {
+                "tags": [
+                    "YearlyPlan"
+                ],
+                "summary": "Show YearlyPlan Devotional by url",
+                "description": "Show YearlyPlan Devotional by url",
+                "operationId": "ShowYearlyPlanDevotional",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of yearly plan",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "devotionalId",
+                        "in": "path",
+                        "description": "ID of devotional to return",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/DailyDevotionalView"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "bad request"
+                    }
+                }
+            },
             "delete": {
                 "tags": [
                     "YearlyPlan"

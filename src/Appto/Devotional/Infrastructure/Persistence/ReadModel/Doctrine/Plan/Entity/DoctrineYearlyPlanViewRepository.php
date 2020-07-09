@@ -40,6 +40,30 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
         return $stmt->fetchAll(FetchMode::STANDARD_OBJECT);
     }
 
+    public function findDailyDevotionalsByPlanIdAndDevotionalId(string $planId, string $devotionalId): array
+    {
+        $conn = $this->getEntityManager()->getConnection();
+
+        $sql = "SELECT d.id, d.title, d.passage_text as passageText, 
+                d.passage_reference as passageReference, d.content, d.bible_reading as bibleReading, 
+                d.audio_url_value as audioUrl, d.author_id as authorId, d.publisher_id as publisherId, 
+                d.topics, d.status, dd.day 
+                FROM dev_yearly_plan y
+                JOIN dev_yearly_plan_daily_devotionals yd
+                ON y.id = yd.plan_id
+                JOIN dev_daily_devotional dd
+                ON dd.entity_id = yd.daily_devotional_id
+                JOIN dev_devotional d
+                ON d.id = dd.devotional_id
+                WHERE y.id = ? AND dd.devotional_id = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue(1, $planId);
+        $stmt->bindValue(2, $devotionalId);
+        $stmt->execute();
+
+        return $stmt->fetchAll(FetchMode::STANDARD_OBJECT);
+    }
+
     public function findByDevotionalId(string $devotionalId): array
     {
         $conn = $this->getEntityManager()->getConnection();
