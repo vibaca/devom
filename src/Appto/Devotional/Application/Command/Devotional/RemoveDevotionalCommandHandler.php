@@ -5,7 +5,7 @@ namespace Appto\Devotional\Application\Command\Devotional;
 use Appto\Common\Application\Command\CommandHandler;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
 
-class PublishDevotionalCommandHandler implements CommandHandler
+class RemoveDevotionalCommandHandler implements CommandHandler
 {
     private $devotionalRepository;
 
@@ -14,10 +14,12 @@ class PublishDevotionalCommandHandler implements CommandHandler
         $this->devotionalRepository = $devotionalRepository;
     }
 
-    public function __invoke(PublishDevotionalCommand $command) : void
+    public function __invoke(RemoveDevotionalCommand $command) : void
     {
-//        $devotional = $this->devotionalRepository->get($command->devotionalId());
-//        $devotional->publish();
-//        $this->devotionalRepository->save($devotional);
+        $devotional = $this->devotionalRepository->find($command->devotionalId());
+
+        if($devotional) {
+            $this->devotionalRepository->remove($devotional);
+        }
     }
 }

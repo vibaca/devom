@@ -78,6 +78,36 @@
                 }
             }
         },
+        "/devotionals/{id}": {
+            "delete": {
+                "tags": [
+                    "Devotional"
+                ],
+                "summary": "Remove Devotional",
+                "description": "Remove Devotional",
+                "operationId": "RemoveDevotional",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of Devotional",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    },
+                    "400": {
+                        "description": "Bad Request - You cannot delete a devotional used in a plan"
+                    }
+                }
+            }
+        },
         "/yearly-plans/{id}/devotionals": {
             "get": {
                 "tags": [
@@ -187,6 +217,34 @@
                 "responses": {
                     "200": {
                         "description": "Success"
+                    }
+                }
+            },
+            "head": {
+                "tags": [
+                    "YearlyPlan"
+                ],
+                "summary": "YearlyPlan Devotionals",
+                "description": "Check if Exists YearlyPlan Devotionals",
+                "operationId": "existsYearlyPlan",
+                "parameters": [
+                    {
+                        "name": "devotionalId",
+                        "in": "query",
+                        "description": "Devotional ID to Find",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Exists"
+                    },
+                    "204": {
+                        "description": "Not Exists"
                     }
                 }
             }

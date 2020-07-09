@@ -37,4 +37,9 @@ class DoctrineDevotionalRepository implements DevotionalRepository
     {
         $this->repository->save($devotional);
     }
+
+    public function remove(Devotional $devotional) : void
+    {
+        $this->repository->remove($devotional);
+    }
 }
