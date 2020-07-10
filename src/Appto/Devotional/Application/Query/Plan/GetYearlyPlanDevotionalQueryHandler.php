@@ -6,7 +6,7 @@ use Appto\Common\Application\Query\QueryHandler;
 use Appto\Devotional\View\Plan\DailyDevotionalView;
 use Appto\Devotional\View\Plan\YearlyPlanViewRepository;
 
-class ShowYearlyPlanDevotionalQueryHandler implements QueryHandler
+class GetYearlyPlanDevotionalQueryHandler implements QueryHandler
 {
     private $repository;
 
@@ -15,10 +15,7 @@ class ShowYearlyPlanDevotionalQueryHandler implements QueryHandler
         $this->repository = $repository;
     }
 
-    /**
-     * @return DailyDevotionalView[]
-     */
-    public function __invoke(ShowYearlyPlanDevotionalQuery $query): array
+    public function __invoke(GetYearlyPlanDevotionalQuery $query): DailyDevotionalView
     {
         return $this->repository->dailyDevotional($query->planId(), $query->devotionalId());
     }

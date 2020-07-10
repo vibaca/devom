@@ -113,9 +113,9 @@
                 "tags": [
                     "YearlyPlan"
                 ],
-                "summary": "YearlyPlan Devotionals",
-                "description": "Get YearlyPlan Devotionals",
-                "operationId": "getYearlyPlanDevotionals",
+                "summary": "YearlyPlan Daily Devotionals",
+                "description": "Get YearlyPlan Daily Devotionals",
+                "operationId": "getYearlyPlanDailyDevotionals",
                 "parameters": [
                     {
                         "name": "id",
@@ -254,9 +254,9 @@
                 "tags": [
                     "YearlyPlan"
                 ],
-                "summary": "Show YearlyPlan Devotional by url",
-                "description": "Show YearlyPlan Devotional by url",
-                "operationId": "ShowYearlyPlanDevotional",
+                "summary": "Get Daily Devotional",
+                "description": "Get Daily Devotional",
+                "operationId": "GetDailyDevotional",
                 "parameters": [
                     {
                         "name": "id",
@@ -271,7 +271,7 @@
                     {
                         "name": "devotionalId",
                         "in": "path",
-                        "description": "ID of devotional to return",
+                        "description": "ID of devotional",
                         "required": true,
                         "schema": {
                             "type": "string",

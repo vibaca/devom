@@ -17,21 +17,21 @@ use Appto\Devotional\Application\Query\Plan\GetYearlyPlanDevotionalsQuery;
  *     "/yearly-plans", name="yearly-plans_"
  * )
  */
-class GetYearlyPlanDevotionalsController extends AbstractController
+class GetYearlyPlanDailyDevotionalsController extends AbstractController
 {
     /**
      * @Route(
      *     "/{id}/devotionals",
      *     methods={"GET"},
-     *     name="get_one"
+     *     name="get_yearly_plan_daily_devotionals"
      * )
      *
      * @OA\Get(
      *     path="/yearly-plans/{id}/devotionals",
      *     tags={"YearlyPlan"},
-     *     summary="YearlyPlan Devotionals",
-     *     description="Get YearlyPlan Devotionals",
-     *     operationId="getYearlyPlanDevotionals",
+     *     summary="YearlyPlan Daily Devotionals",
+     *     description="Get YearlyPlan Daily Devotionals",
+     *     operationId="getYearlyPlanDailyDevotionals",
      *      @OA\Parameter(
      *          name="id",
      *          in="path",
@@ -56,7 +56,7 @@ class GetYearlyPlanDevotionalsController extends AbstractController
      *     )
      * )
      */
-    public function getOne(Request $request, QueryBus $queryBus, string $id)
+    public function getDailyDevotionals(Request $request, QueryBus $queryBus, string $id)
     {
         return new JsonResponse($queryBus->query(new GetYearlyPlanDevotionalsQuery($id)), Response::HTTP_OK);
     }
