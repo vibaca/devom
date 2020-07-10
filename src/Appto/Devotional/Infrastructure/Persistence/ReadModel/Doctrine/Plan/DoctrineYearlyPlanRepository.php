@@ -30,10 +30,18 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
      */
     public function dailyDevotionals(string $planId) : array
     {
-         $dailyDevotionals = $this->repository->findDailyDevotionalsByPlanId($planId);
+         $dailyDevotionals = $this->repository->getDailyDevotionals($planId);
          return array_map(function ($dailyDevotional){
              return $this->dailyDevotionalViewAssembler->assemble($dailyDevotional);
          }, $dailyDevotionals);
+    }
+
+    public function dailyDevotional(string $planId, string $devotionalId) : DailyDevotionalView
+    {
+        $dailyDevotional = $this->repository->getDailyDevotional($planId, $devotionalId);
+
+        return $this->dailyDevotionalViewAssembler->assemble($dailyDevotional);
+
     }
 
     /**
