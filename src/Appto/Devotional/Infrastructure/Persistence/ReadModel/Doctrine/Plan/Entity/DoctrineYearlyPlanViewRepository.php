@@ -17,7 +17,7 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
         parent::__construct($registry, YearlyPlan::class);
     }
 
-    public function findDailyDevotionalsByPlanId(string $planId): array
+    public function getDailyDevotionals(string $planId): array
     {
         $conn = $this->getEntityManager()->getConnection();
 
@@ -26,15 +26,57 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
                 d.audio_url_value as audioUrl, d.author_id as authorId, d.publisher_id as publisherId, 
                 d.topics, d.status, dd.day 
                 FROM dev_yearly_plan y
-                JOIN dev_yearly_plan_daily_devotionals yd
+                LEFT JOIN dev_yearly_plan_daily_devotionals yd
                 ON y.id = yd.plan_id
-                JOIN dev_daily_devotional dd
+                LEFT JOIN dev_daily_devotional dd
                 ON dd.entity_id = yd.daily_devotional_id
-                JOIN dev_devotional d
+                LEFT JOIN dev_devotional d
                 ON d.id = dd.devotional_id
                 WHERE y.id = ?";
         $stmt = $conn->prepare($sql);
         $stmt->bindValue(1, $planId);
+        $stmt->execute();
+
+        return $stmt->fetchAll(FetchMode::STANDARD_OBJECT);
+    }
+
+    public function getDailyDevotional(string $planId, string $devotionalId): \stdClass
+    {
+        $conn = $this->getEntityManager()->getConnection();
+
+        $sql = "SELECT d.id, d.title, d.passage_text as passageText, 
+                d.passage_reference as passageReference, d.content, d.bible_reading as bibleReading, 
+                d.audio_url_value as audioUrl, d.author_id as authorId, d.publisher_id as publisherId, 
+                d.topics, d.status, dd.day 
+                FROM dev_yearly_plan y
+                LEFT JOIN dev_yearly_plan_daily_devotionals yd
+                ON y.id = yd.plan_id
+                LEFT JOIN dev_daily_devotional dd
+                ON dd.entity_id = yd.daily_devotional_id
+                LEFT JOIN dev_devotional d
+                ON d.id = dd.devotional_id
+                WHERE y.id = ? AND dd.devotional_id = ? LIMIT 1";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue(1, $planId);
+        $stmt->bindValue(2, $devotionalId);
+        $stmt->execute();
+
+        return $stmt->fetch(FetchMode::STANDARD_OBJECT);
+    }
+
+    public function findByDevotionalId(string $devotionalId): array
+    {
+        $conn = $this->getEntityManager()->getConnection();
+
+        $sql = "SELECT y.id, y.year_value as year
+                FROM dev_yearly_plan y
+                LEFT JOIN dev_yearly_plan_daily_devotionals yd
+                ON y.id = yd.plan_id
+                LEFT JOIN dev_daily_devotional dd
+                ON dd.entity_id = yd.daily_devotional_id
+                WHERE dd.devotional_id = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue(1, $devotionalId);
         $stmt->execute();
 
         return $stmt->fetchAll(FetchMode::STANDARD_OBJECT);

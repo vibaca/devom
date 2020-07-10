@@ -13,7 +13,6 @@ class DoctrineDailyDevotionalViewAssembler implements DailyDevotionalViewAssembl
 {
     public function assemble($dailyDevotional): DailyDevotionalView
     {
-
         return new DailyDevotionalView(
             new DevotionalView(
                 $dailyDevotional->id,

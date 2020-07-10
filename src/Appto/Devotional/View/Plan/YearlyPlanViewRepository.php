@@ -4,10 +4,15 @@ namespace Appto\Devotional\View\Plan;
 
 interface YearlyPlanViewRepository
 {
-    public function get(string $planId): YearlyPlanView;
-
     /**
      * @return DailyDevotionalView[]
      */
     public function dailyDevotionals(string $planId): array;
+
+    public function dailyDevotional(string $planId, string $devotionalId): DailyDevotionalView;
+
+    /**
+     * @return YearlyPlanView[]
+     */
+    public function findByFilter(Filter $filter): array;
 }

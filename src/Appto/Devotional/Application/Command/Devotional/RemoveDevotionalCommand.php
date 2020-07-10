@@ -3,18 +3,17 @@
 namespace Appto\Devotional\Application\Command\Devotional;
 
 use Appto\Common\Application\Command\Command;
-use Appto\Devotional\Domain\Devotional\DevotionalId;
 
-class PublishDevotionalCommand implements Command
+class RemoveDevotionalCommand implements Command
 {
     private $devotionalId;
 
-    public function __construct(DevotionalId $devotionalId)
+    public function __construct(string $devotionalId)
     {
         $this->devotionalId = $devotionalId;
     }
 
-    public function devotionalId() : DevotionalId
+    public function devotionalId() : string
     {
         return $this->devotionalId;
     }
