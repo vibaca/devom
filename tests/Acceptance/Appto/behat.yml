@@ -1,0 +1,15 @@
+default:
+  extensions:
+    Behat\MinkExtension:
+      base_url: http://localhost:8030/api/v1
+      goutte: ~
+  suites:
+    devotional_features:
+      paths:    [ '%paths.base%/Features/Bootstrap/Devotional' ]
+      contexts: [ Test\Acceptance\Appto\Features\Bootstrap\Devotional\DevotionalContext ]
+    plan_features:
+      paths:    [ '%paths.base%/Features/Bootstrap/Plan' ]
+      contexts: [ Test\Acceptance\Appto\Features\Bootstrap\Plan\PlanContext ]
+    category_features:
+      paths:    [ '%paths.base%/Features/Bootstrap/Taxonomy/Category' ]
+      contexts: [ Test\Acceptance\Appto\Features\Bootstrap\Taxonomy\Category\CategoryContext ]
