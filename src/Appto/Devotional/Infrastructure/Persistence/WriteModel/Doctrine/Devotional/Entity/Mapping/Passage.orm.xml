@@ -3,7 +3,7 @@
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
                           https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
         <embeddable name="Appto\Devotional\Domain\Devotional\Passage">
-                <field name="text" />
+                <field name="text" type="text"/>
                 <field name="reference" />
         </embeddable>
 </doctrine-mapping>
