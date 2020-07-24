@@ -1,6 +1,13 @@
 default:
   extensions:
+    FriendsOfBehat\SymfonyExtension:
+      kernel:
+        class: Appto\Common\Infrastructure\Symfony\Kernel
+        #bootstrap: bootstrap.php
     Behat\MinkExtension:
+      sessions:
+        symfony:
+          symfony: ~
       base_url: http://localhost:8030/api/v1
       goutte: ~
   suites:

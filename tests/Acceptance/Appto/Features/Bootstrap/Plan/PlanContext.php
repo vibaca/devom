@@ -3,57 +3,119 @@
 
 namespace Test\Acceptance\Appto\Features\Bootstrap\Plan;
 
-use Behat\Behat\Context\Context;
 use Behat\Gherkin\Node\PyStringNode;
-use Behat\Gherkin\Node\TableNode;
-use PHPUnit\Framework\Assert;
+use Behat\Mink\Session;
+use Behat\MinkExtension\Context\RawMinkContext;
+use Test\Shared\Infrastructure\Mink\MinkHelper;
+use Test\Shared\Infrastructure\Mink\MinkSessionRequestHelper;
+use RuntimeException;
 
-class PlanContext implements Context
+class PlanContext extends RawMinkContext
 {
-    private $shelf;
-    private $basket;
+    private $sessionHelper;
+    private $minkSession;
+    private $request;
 
-    public function __construct()
+    public function __construct(Session $minkSession)
     {
-        $this->shelf = new Shelf();
-        $this->basket = new Basket($this->shelf);
+        $this->minkSession   = $minkSession;
+        $this->sessionHelper = new MinkHelper($this->minkSession);
+        $this->request       = new MinkSessionRequestHelper(new MinkHelper($minkSession));
     }
 
     /**
-     * @Given there is a :product, which costs £:price
+     * @Given I send a :method request to :url
      */
-    public function thereIsAWhichCostsPs($product, $price)
+    public function iSendARequestTo($method, $url): void
     {
-        $this->shelf->setProductPrice($product, floatval($price));
+        $this->request->sendRequest($method, $this->locatePath($url));
     }
 
     /**
-     * @When I add the :product to the basket
+     * @Given I send a :method request to :url with body:
      */
-    public function iAddTheToTheBasket($product)
+    public function iSendARequestToWithBody($method, $url, PyStringNode $body): void
     {
-        $this->basket->addProduct($product);
+        $this->request->sendRequestWithPyStringNode($method, $this->locatePath($url), $body);
     }
 
     /**
-     * @Then I should have :count product(s) in the basket
+     * @Then the response content should be:
      */
-    public function iShouldHaveProductInTheBasket($count)
+    public function theResponseContentShouldBe(PyStringNode $expectedResponse): void
     {
-        Assert::assertEquals(
-            intval($count),
-            $this->basket->count()
-        );
+        $expected = $this->sanitizeOutput($expectedResponse->getRaw());
+        $actual   = $this->sanitizeOutput($this->sessionHelper->getResponse());
+
+        if ($expected !== $actual) {
+            throw new RuntimeException(
+                sprintf("The outputs does not match!\n\n-- Expected:\n%s\n\n-- Actual:\n%s", $expected, $actual)
+            );
+        }
     }
 
     /**
-     * @Then the overall basket price should be £:price
+     * @Then the response should be empty
      */
-    public function theOverallBasketPriceShouldBePs($price)
+    public function theResponseShouldBeEmpty(): void
     {
-        Assert::assertSame(
-            floatval($price),
-            $this->basket->getTotalPrice()
-        );
+        $actual = trim($this->sessionHelper->getResponse());
+
+        if (!empty($actual)) {
+            throw new RuntimeException(
+                sprintf("The outputs is not empty, Actual:\n%s", $actual)
+            );
+        }
+    }
+
+    /**
+     * @Then print last api response
+     */
+    public function printApiResponse(): void
+    {
+        print_r($this->sessionHelper->getResponse());
+    }
+
+    /**
+     * @Then print response headers
+     */
+    public function printResponseHeaders(): void
+    {
+        print_r($this->sessionHelper->getResponseHeaders());
+    }
+
+    /**
+     * @Then the response status code should be :expectedResponseCode
+     */
+    public function theResponseStatusCodeShouldBe($expectedResponseCode): void
+    {
+        if ($this->minkSession->getStatusCode() !== (int) $expectedResponseCode) {
+            throw new RuntimeException(
+                sprintf(
+                    'The status code <%s> does not match the expected <%s>',
+                    $this->minkSession->getStatusCode(),
+                    $expectedResponseCode
+                )
+            );
+        }
+    }
+
+    private function sanitizeOutput(string $output)
+    {
+        return json_encode(json_decode(trim($output), true));
+    }
+
+    /**
+     * @Then the response should not be empty
+     */
+    public function theResponseShouldNotBeEmpty()
+    {
+        $xml = $this->getSession()->getDriver()->getContent();
+
+        if ($xml === '[]') {
+            throw new RuntimeException(
+                sprintf("The output is empty, xml:\n%s", $xml)
+            );
+        }
     }
 }

@@ -23,6 +23,7 @@
 		"behat/mink-extension": "^2.3",
 		"behat/mink-goutte-driver": "^1.2",
 		"doctrine/doctrine-fixtures-bundle": "^3.3",
+		"friends-of-behat/symfony-extension": "^2.0",
 		"fzaninotto/faker": "^1.8",
 		"heroku/heroku-buildpack-php": "^176.0",
 		"phpstan/phpstan": "^0.11.15",
