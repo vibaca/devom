@@ -52,7 +52,7 @@ class CreateYearlyPlanController extends AbstractController
             $body->year
         ));
 
-        return new JsonResponse(null, Response::HTTP_OK);
+        return new Response(null, Response::HTTP_OK);
     }
 
 }
