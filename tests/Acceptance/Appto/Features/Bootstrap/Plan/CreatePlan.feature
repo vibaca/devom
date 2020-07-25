@@ -4,13 +4,6 @@ Feature: Create a new yearly plan
   I want to create a new yearly plan
 
   Scenario: A valid non existing yearly plan
-#    Given I have the payload:
-#      """
-#      {
-#        "id": "5e0b15ed-b89a-47d5-8a06-9f39720fa71b",
-#        "year": 2024
-#      }
-#      """
     Given I send a POST request to "http://localhost:8030/api/v1/yearly-plans" with body:
     """
     {

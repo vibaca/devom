@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Test\Shared\Infrastructure\Mink;
+namespace Test\Common\Infrastructure\Mink;
 
 use Behat\Gherkin\Node\PyStringNode;
 use Symfony\Component\DomCrawler\Crawler;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Test\Shared\Infrastructure\Mink;
+namespace Test\Common\Infrastructure\Mink;
 
 use Behat\Mink\Driver\DriverInterface;
 use Behat\Mink\Session;

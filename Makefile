@@ -56,7 +56,6 @@ run-tests:
 
 run-acceptance-tests:
 	#make init-db-test
-	#./vendor/bin/behat -p devom_php --format=progress -v
 	vendor/bin/behat --config tests/Acceptance/Appto/behat.yml --suite=plan_features
 	#make delete-db-test
 

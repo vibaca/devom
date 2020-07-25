@@ -17,6 +17,3 @@ default:
     plan_features:
       paths:    [ '%paths.base%/Features/Bootstrap/Plan' ]
       contexts: [ Test\Acceptance\Appto\Features\Bootstrap\Plan\PlanContext ]
-    category_features:
-      paths:    [ '%paths.base%/Features/Bootstrap/Taxonomy/Category' ]
-      contexts: [ Test\Acceptance\Appto\Features\Bootstrap\Taxonomy\Category\CategoryContext ]

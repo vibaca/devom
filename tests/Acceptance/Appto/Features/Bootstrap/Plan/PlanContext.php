@@ -6,8 +6,8 @@ namespace Test\Acceptance\Appto\Features\Bootstrap\Plan;
 use Behat\Gherkin\Node\PyStringNode;
 use Behat\Mink\Session;
 use Behat\MinkExtension\Context\RawMinkContext;
-use Test\Shared\Infrastructure\Mink\MinkHelper;
-use Test\Shared\Infrastructure\Mink\MinkSessionRequestHelper;
+use Test\Common\Infrastructure\Mink\MinkHelper;
+use Test\Common\Infrastructure\Mink\MinkSessionRequestHelper;
 use RuntimeException;
 
 class PlanContext extends RawMinkContext
