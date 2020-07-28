@@ -43,7 +43,6 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
         $dailyDevotional = $this->repository->getDailyDevotional($planId, $devotionalId);
 
         return $this->dailyDevotionalViewAssembler->assemble($dailyDevotional);
-
     }
 
     /**
@@ -58,13 +57,10 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
         }, $plans);
     }
 
-    public function get(string $planId) : YearlyPlanView
+    public function yearlyPlan(string $id) : YearlyPlanView
     {
-        $plan = $this->repository->find($planId);
-        if (is_null($plan)){
-            throw new NotFoundHttpException();
-        }
+        $yearlyPlan = $this->repository->getYearlyPlan($id);
 
-        return $this->yearlyPlanViewAssembler->assemble($plan);
+        return $this->yearlyPlanViewAssembler->assemble($yearlyPlan);
     }
 }

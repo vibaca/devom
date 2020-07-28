@@ -23,7 +23,7 @@ class GetYearlyPlanController extends AbstractController
      * @Route(
      *     "/{id}",
      *     methods={"GET"},
-     *     name="get_one"
+     *     name="get"
      * )
      *
      * @OA\Get(

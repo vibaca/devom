@@ -81,4 +81,19 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
 
         return $stmt->fetchAll(FetchMode::STANDARD_OBJECT);
     }
+
+    public function getYearlyPlan(string $planId): \stdClass
+    {
+        $conn = $this->getEntityManager()->getConnection();
+
+        $sql = "SELECT y.id, y.year_value as year
+                FROM dev_yearly_plan y
+                
+                WHERE y.id = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue(1, $planId);
+        $stmt->execute();
+
+        return $stmt->fetch(FetchMode::STANDARD_OBJECT);
+    }
 }

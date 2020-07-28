@@ -12,8 +12,8 @@ class DoctrineYearlyPlanViewAssembler implements YearlyPlanViewAssembler
     public function assemble($yearlyPlan): YearlyPlanView
     {
         return new YearlyPlanView(
-            $yearlyPlan->id(),
-            2025
+            $yearlyPlan->id,
+            $yearlyPlan->year
         );
     }
 }
