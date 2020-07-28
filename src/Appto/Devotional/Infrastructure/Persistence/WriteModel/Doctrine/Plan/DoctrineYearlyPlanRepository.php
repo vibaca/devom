@@ -21,16 +21,6 @@ class DoctrineYearlyPlanRepository implements YearlyPlanRepository
         $this->repository->save($yearlyPlan);
     }
 
-    public function get(string $planId) : YearlyPlan
-    {
-        $yearlyPlan = $this->find($planId);
-        if (is_null($yearlyPlan)){
-            throw new NotFoundHttpException();
-        }
-
-        return $yearlyPlan;
-    }
-
     public function find(string $planId) : ?YearlyPlan
     {
         /** @var null|YearlyPlan $yearlyPlan */

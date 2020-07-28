@@ -31,7 +31,7 @@ Feature: Create a new yearly plan
         "year": 2025
      }
     """
-    Then the response status code should be 500
+    Then the response status code should be 400
 
   Scenario: Create a Yearly Plan, Conflict with invalid year
     Given I send a POST request to "/yearly-plans" with body:
