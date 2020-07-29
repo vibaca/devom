@@ -39,6 +39,10 @@ class CreateYearlyPlanController extends AbstractController
      *         response=400,
      *         description="Bad Request"
      *     ),
+     *     @OA\Response(
+     *         response=409,
+     *         description="Conflict"
+     *     ),
      *     @OA\RequestBody(
      *          request="YearlyPlan",
      *          description="YearlyPlan object",

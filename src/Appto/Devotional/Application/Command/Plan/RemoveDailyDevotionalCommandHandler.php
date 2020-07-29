@@ -3,10 +3,9 @@
 namespace Appto\Devotional\Application\Command\Plan;
 
 use Appto\Devotional\Domain\Plan\DevotionalId;
-use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Common\Application\Command\CommandHandler;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
-use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class RemoveDailyDevotionalCommandHandler implements CommandHandler
 {
@@ -22,7 +21,7 @@ class RemoveDailyDevotionalCommandHandler implements CommandHandler
         $yearlyPlan = $this->yearlyPlanRepository->find($command->planId());
         if(!$yearlyPlan)
         {
-            throw new BadRequestHttpException();
+            throw new ConflictHttpException();
         }
 
         $yearlyPlan->removeLastDailyDevotional(new DevotionalId($command->devotionalId()));
