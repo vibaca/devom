@@ -25,7 +25,11 @@ class YearlyPlanView implements View
     public $id;
 
     /**
-     * @OA\Property()
+     * @OA\Property(
+     *     format="int",
+     *     description="year > 0",
+     *     title="year",
+     * )
      * @var integer
      */
     public $year;

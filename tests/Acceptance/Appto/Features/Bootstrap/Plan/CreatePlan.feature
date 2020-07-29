@@ -31,22 +31,14 @@ Feature: Create a new yearly plan
         "year": 2025
      }
     """
-    Then the response status code should be 400
+    Then the response status code should be 409
 
-  Scenario: Create a Yearly Plan, Conflict with invalid year
+  Scenario: Create a Yearly Plan, Bad Request with invalid year
     Given I send a POST request to "/yearly-plans" with body:
     """
     {
         "id": "1a9e7993-df97-4de4-a240-cf76e31f2cc3",
-        "year":
+        "year": -2000
      }
     """
-    Then the response status code should be 500
-    Given I send a POST request to "/yearly-plans" with body:
-    """
-    {
-        "id": "1a9e7993-df97-4de4-a240-cf76e31f2cc3",
-        "year": ''
-     }
-    """
-    Then the response status code should be 500
+    Then the response status code should be 400

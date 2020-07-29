@@ -601,7 +601,10 @@
                         "format": "uuid"
                     },
                     "year": {
-                        "type": "integer"
+                        "title": "year",
+                        "description": "year > 0",
+                        "type": "integer",
+                        "format": "int"
                     }
                 },
                 "type": "object",
