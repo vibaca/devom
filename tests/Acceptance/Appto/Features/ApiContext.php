@@ -1,7 +1,7 @@
 <?php
 
 
-namespace Test\Acceptance\Appto\Features\Bootstrap\Plan;
+namespace Test\Acceptance\Appto\Features;
 
 use Behat\Gherkin\Node\PyStringNode;
 use Behat\Mink\Session;
@@ -10,7 +10,7 @@ use Test\Common\Infrastructure\Mink\MinkHelper;
 use Test\Common\Infrastructure\Mink\MinkSessionRequestHelper;
 use RuntimeException;
 
-class PlanContext extends RawMinkContext
+class ApiContext extends RawMinkContext
 {
     private $sessionHelper;
     private $minkSession;

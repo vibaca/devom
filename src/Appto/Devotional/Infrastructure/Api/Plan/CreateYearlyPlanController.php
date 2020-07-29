@@ -6,7 +6,6 @@ namespace Appto\Devotional\Infrastructure\Api\Plan;
 use Appto\Devotional\Application\Command\Plan\CreateYearlyPlanCommand;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use OpenApi\Annotations as OA;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -35,6 +34,14 @@ class CreateYearlyPlanController extends AbstractController
      *     @OA\Response(
      *          response=200,
      *          description="Success"
+     *     ),
+     *     @OA\Response(
+     *         response=400,
+     *         description="Bad Request"
+     *     ),
+     *     @OA\Response(
+     *         response=409,
+     *         description="Conflict"
      *     ),
      *     @OA\RequestBody(
      *          request="YearlyPlan",

@@ -13,4 +13,4 @@ default:
   suites:
     plan_features:
       paths:    [ '%paths.base%/Features/Bootstrap/Plan' ]
-      contexts: [ Test\Acceptance\Appto\Features\Bootstrap\Plan\PlanContext ]
+      contexts: [ Test\Acceptance\Appto\Features\ApiContext ]

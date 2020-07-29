@@ -5,6 +5,7 @@ namespace Appto\Devotional\Application\Command\Plan;
 use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Common\Application\Command\CommandHandler;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class AddDailyDevotionalCommandHandler implements CommandHandler
 {
@@ -17,7 +18,11 @@ class AddDailyDevotionalCommandHandler implements CommandHandler
 
     public function __invoke(AddDailyDevotionalCommand $command) : void
     {
-        $yearlyPlan = $this->yearlyPlanRepository->get($command->planId());
+        $yearlyPlan = $this->yearlyPlanRepository->find($command->planId());
+        if(!$yearlyPlan)
+        {
+            throw new ConflictHttpException();
+        }
         $yearlyPlan->addDailyDevotional(new DevotionalId($command->devotionalId()), $command->day());
         $this->yearlyPlanRepository->save($yearlyPlan);
     }
