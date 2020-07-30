@@ -79,6 +79,44 @@
             }
         },
         "/devotionals/{id}": {
+            "get": {
+                "tags": [
+                    "Devotional"
+                ],
+                "summary": "Get Devotional",
+                "description": "Get devotional",
+                "operationId": "getDevotional",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of yearly plan to return",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/DevotionalView"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "NOT FOUND"
+                    }
+                }
+            },
             "delete": {
                 "tags": [
                     "Devotional"
@@ -506,6 +544,7 @@
                     },
                     "audioUrl": {
                         "type": "string",
+                        "format": "url",
                         "nullable": true
                     },
                     "authorId": {

@@ -13,6 +13,7 @@ use Appto\Common\Domain\Url\Url;
 use Appto\Devotional\Domain\Devotional\AuthorId;
 use Appto\Devotional\Domain\Devotional\PublisherId;
 use Appto\Devotional\Domain\Devotional\TopicId;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 class CreateDevotionalCommandHandler implements CommandHandler
 {
@@ -25,27 +26,32 @@ class CreateDevotionalCommandHandler implements CommandHandler
 
     public function __invoke(CreateDevotionalCommand $command) : void
     {
-        $this->devotionalRepository->save(
-            new Devotional(
-                new DevotionalId($command->devotionalId()),
-                new Title($command->title()),
-                new Content($command->content()),
-                $command->bibleReading(),
-                $command->audioUrl() ? new Url($command->audioUrl()): null,
-                new AuthorId($command->authorId()),
-                new PublisherId($command->publisherId()),
-                !empty($command->passage())
-                    ? new Passage($command->passage()->text, $command->passage()->reference)
-                    : null,
-                $command->topics()
-                    ? array_map(
-                    function (string $topicId) {
-                        return new TopicId($topicId);
-                    },
+        try {
+            $this->devotionalRepository->save(
+                new Devotional(
+                    new DevotionalId($command->devotionalId()),
+                    new Title($command->title()),
+                    new Content($command->content()),
+                    $command->bibleReading(),
+                    $command->audioUrl() ? new Url($command->audioUrl()): null,
+                    new AuthorId($command->authorId()),
+                    new PublisherId($command->publisherId()),
+                    !empty($command->passage())
+                        ? new Passage($command->passage()->text, $command->passage()->reference)
+                        : null,
                     $command->topics()
+                        ? array_map(
+                        function (string $topicId) {
+                            return new TopicId($topicId);
+                        },
+                        $command->topics()
+                    )
+                        : []
                 )
-                    : []
-            )
-        );
+            );
+        }
+        catch (\DomainException $e){
+            throw new BadRequestHttpException($e->getMessage());
+        }
     }
 }
