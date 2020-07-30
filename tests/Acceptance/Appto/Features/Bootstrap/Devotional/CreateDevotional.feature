@@ -49,7 +49,7 @@ Feature: Create a new Devotional
     }
     """
 
-  Scenario: Create a Devotional, Bad Request without title
+  Scenario: Create an invalid Devotional with invalid title
     Given I send a POST request to "/devotionals" with body:
     """
     {
@@ -72,7 +72,7 @@ Feature: Create a new Devotional
     """
     Then the response status code should be 400
 
-  Scenario: Create a Devotional, Bad Request without content
+  Scenario: Create an invalid Devotional with invalid content
     Given I send a POST request to "/devotionals" with body:
     """
     {
@@ -95,7 +95,7 @@ Feature: Create a new Devotional
     """
     Then the response status code should be 400
 
-  Scenario: Create a Devotional, Bad Request without invalid audioUrl
+  Scenario: Create an invalid Devotional with invalid audioUrl
     Given I send a POST request to "/devotionals" with body:
     """
     {
@@ -112,6 +112,29 @@ Feature: Create a new Devotional
       "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "topics": [
           "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      ],
+      "status": 100
+    }
+    """
+    Then the response status code should be 400
+
+  Scenario: Create an invalid Devotional with invalid topics
+    Given I send a POST request to "/devotionals" with body:
+    """
+    {
+      "id": "1ddda12c-132e-4190-8a61-caef7341b73d",
+      "title": "string",
+      "passage": {
+          "text": "string",
+          "reference": "string"
+      },
+      "content": "string",
+      "bibleReading": "string",
+      "audioUrl": "www.yahoo.com",
+      "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "topics": [
+          ""
       ],
       "status": 100
     }
