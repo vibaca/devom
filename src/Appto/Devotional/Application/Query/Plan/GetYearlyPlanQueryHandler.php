@@ -18,6 +18,6 @@ class GetYearlyPlanQueryHandler implements QueryHandler
 
     public function __invoke(GetYearlyPlanQuery $query): YearlyPlanView
     {
-        return $this->repository->yearlyPlan($query->planId());
+        return $this->repository->get($query->planId());
     }
 }

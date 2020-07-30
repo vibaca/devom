@@ -374,8 +374,8 @@
                             }
                         }
                     },
-                    "400": {
-                        "description": "bad request"
+                    "404": {
+                        "description": "NOT FOUND"
                     }
                 }
             }
