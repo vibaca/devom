@@ -23,7 +23,7 @@ Feature: Create a new yearly plan
     }
     """
 
-  Scenario: Create a Yearly Plan, Conflict with duplicated id
+  Scenario: A invalid Yearly Plan, Conflict with duplicated id
     Given I send a POST request to "/yearly-plans" with body:
     """
     {
@@ -33,7 +33,7 @@ Feature: Create a new yearly plan
     """
     Then the response status code should be 409
 
-  Scenario: Create a Yearly Plan, Bad Request with invalid year
+  Scenario: A invalid, Bad Request with invalid year
     Given I send a POST request to "/yearly-plans" with body:
     """
     {

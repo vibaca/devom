@@ -14,6 +14,7 @@ use Appto\Devotional\Domain\Devotional\AuthorId;
 use Appto\Devotional\Domain\Devotional\PublisherId;
 use Appto\Devotional\Domain\Devotional\TopicId;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class CreateDevotionalCommandHandler implements CommandHandler
 {
@@ -26,6 +27,10 @@ class CreateDevotionalCommandHandler implements CommandHandler
 
     public function __invoke(CreateDevotionalCommand $command) : void
     {
+        if($this->devotionalRepository->find($command->devotionalId())){
+            throw new ConflictHttpException("Duplicated resource with id <{$command->devotionalId()}>");
+        }
+
         try {
             $devotional = new Devotional(
                 new DevotionalId($command->devotionalId()),
@@ -52,9 +57,7 @@ class CreateDevotionalCommandHandler implements CommandHandler
             throw new BadRequestHttpException($e->getMessage());
         }
 
-        $this->devotionalRepository->save(
-          $devotional
-        );
+        $this->devotionalRepository->save($devotional);
 
     }
 }
