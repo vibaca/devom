@@ -24,19 +24,33 @@ make build
 
 Create database
 ```
-make init-database
+make db
 ```
 
 ### HOW TO RUN 
-
-Run Tests 
+*Docker:*
+UNIT TEST
+Run Unit Tests
 ```
 make test
 ```
 
+Test Coverave
+1. run coverage
 ```
 make coverage
 ```
+2. Open report
+```
+./build/test_results/phpunit/coverage/index.html
+```
+
+ACCEPTANCE TEST
+```
+make build-test
+make acceptance 
+```
+
 
 ### API DOC
 
