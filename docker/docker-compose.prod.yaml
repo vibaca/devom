@@ -39,7 +39,7 @@ services:
 
 
     pgsql:
-        container_name: devom-pgsql
+        container_name: devom-pgsql-prod
         image: postgres
         restart: unless-stopped
         ports:

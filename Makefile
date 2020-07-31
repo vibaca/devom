@@ -9,7 +9,7 @@ current-dir := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 # 👌 Main targets
 
 build: deps start ## Build docker container, composer install and up containers
-build-prod: deps start-prod ## Build docker container for production
+build-prod: composer-install-prod start-prod ## Build docker container for production
 build-test: deps start-test ## Build docker container for testing
 
 deps: composer-install
@@ -26,7 +26,10 @@ composer composer-install composer-update:
 			--ignore-platform-reqs \
 			--no-ansi \
 			--no-interaction
-			
+
+composer-install-prod:
+	composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+				
 #composer global require hirak/prestissimo \
 #gsingh1/prestissimo $(CMD) \
 
