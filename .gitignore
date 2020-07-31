@@ -9,7 +9,8 @@ build/
 src/Controller/
 src/Entity/
 src/Repository/
-.env
+.env*
+!.env.dist
 
 ###> symfony/framework-bundle ###
 /.env
