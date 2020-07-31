@@ -18,12 +18,17 @@
 		"zircote/swagger-php": "^3.0"
 	},
 	"require-dev" : {
-		"symfony/dotenv": "4.4.*",
+		"behat/behat": "^3.7",
+		"behat/mink": "^1.8",
+		"behat/mink-extension": "^2.3",
+		"behat/mink-goutte-driver": "^1.2",
 		"doctrine/doctrine-fixtures-bundle": "^3.3",
+		"friends-of-behat/symfony-extension": "^2.0",
 		"fzaninotto/faker": "^1.8",
 		"heroku/heroku-buildpack-php": "^176.0",
 		"phpstan/phpstan": "^0.11.15",
-		"phpunit/phpunit": "^8.3"
+		"phpunit/phpunit": "^8.3",
+		"symfony/dotenv": "4.4.*"
 	},
 	"scripts": {
 		"post-install-cmd": [
@@ -49,7 +54,7 @@
 	},
 	"autoload-dev" : {
 		"psr-4" : {
-			"Test\\Unit\\": "tests/Unit/"
+			"Test\\": "tests/"
 		}
 	},
 	"replace" : {

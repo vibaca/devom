@@ -15,4 +15,6 @@ interface YearlyPlanViewRepository
      * @return YearlyPlanView[]
      */
     public function findByFilter(Filter $filter): array;
+
+    public function yearlyPlan(string $id): YearlyPlanView;
 }

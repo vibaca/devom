@@ -42,6 +42,10 @@ reload:
 test: ## test your application
 	@docker exec -it devom-php make run-tests
 
+test-acceptance: ## Acceptance Test application
+	@docker exec -it devom-php make run-acceptance-tests
+
+
 coverage: ## phpunit code coverage
 	@docker exec -it devom-php make run-coverage
 
@@ -49,7 +53,11 @@ run-tests:
 	mkdir -p build/test_results/phpunit
 	./vendor/bin/phpstan analyse -l 5 -c etc/phpstan/phpstan.neon src
 	./vendor/bin/phpunit --exclude-group='disabled' --log-junit build/test_results/phpunit/junit.xml tests
-	#./vendor/bin/behat -p devom_api --format=progress -v
+
+run-acceptance-tests:
+	#make init-db-test
+	vendor/bin/behat --config tests/Acceptance/Appto/behat.yml --suite=plan_features
+	#make delete-db-test
 
 run-coverage:
 	mkdir -p build/test_results/phpunit/coverage
@@ -102,7 +110,13 @@ regenerate-db:
 		bin/console d:d:c
 		bin/console d:s:u --force
 		bin/console d:f:l -n
-	
+
+init-db-test:
+		bin/console d:d:c
+		bin/console d:s:u --force
+
+delete-db-test:
+		bin/console d:d:d --force
 		
 # 📝 Api commands
 api-doc: ## generate or update swagger API Doc
