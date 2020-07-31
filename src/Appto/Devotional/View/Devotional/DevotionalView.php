@@ -49,7 +49,7 @@ class DevotionalView implements View
     public $bibleReading;
 
     /**
-     * @OA\Property()
+     * @OA\Property(format="url")
      * @var null|string
      */
     public $audioUrl;

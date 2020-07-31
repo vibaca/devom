@@ -26,15 +26,15 @@ class CreateYearlyPlanCommandHandler implements CommandHandler
         }
 
         try {
-            $this->yearlyPlanRepository->save(new YearlyPlan(
-                                                new PlanId($command->id()),
-                                                new Year($command->year())
-                                                ));
+            $yearlyPlan = new YearlyPlan(
+                new PlanId($command->id()),
+                new Year($command->year())
+            );
         }
         catch (\DomainException $e){
             throw new BadRequestHttpException($e->getMessage());
         }
+
+        $this->yearlyPlanRepository->save($yearlyPlan);
     }
-
-
 }

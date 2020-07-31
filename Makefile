@@ -56,6 +56,7 @@ run-tests:
 
 run-acceptance-tests:
 	#make init-db-test
+	vendor/bin/behat --config tests/Acceptance/Appto/behat.yml --suite=devotional_features
 	vendor/bin/behat --config tests/Acceptance/Appto/behat.yml --suite=plan_features
 	#make delete-db-test
 
