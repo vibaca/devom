@@ -44,12 +44,9 @@ class CreateDevotionalCommandHandler implements CommandHandler
                     ? new Passage($command->passage()->text, $command->passage()->reference)
                     : null,
                 $command->topics()
-                    ? array_map(
-                    function (string $topicId) {
-                        return new TopicId($topicId);
-                    },
-                    $command->topics()
-                )
+                    ? array_map(function (string $topicId) {
+                            return new TopicId($topicId);
+                        }, $command->topics())
                     : []
             );
         }

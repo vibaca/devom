@@ -49,7 +49,7 @@ Feature: Create a new Devotional
     }
     """
 
-  Scenario: A invalid Devotional, Conflict with duplicated id
+  Scenario: A valid existing Devotional, Conflict with duplicated id
     Given I send a POST request to "/devotionals" with body:
     """
     {
@@ -72,7 +72,7 @@ Feature: Create a new Devotional
     """
     Then the response status code should be 409
 
-  Scenario: An invalid Devotional with invalid title
+  Scenario: A valid Devotional with invalid title
     Given I send a POST request to "/devotionals" with body:
     """
     {
@@ -95,7 +95,7 @@ Feature: Create a new Devotional
     """
     Then the response status code should be 400
 
-  Scenario: An invalid Devotional with invalid content
+  Scenario: A valid Devotional with invalid content
     Given I send a POST request to "/devotionals" with body:
     """
     {
@@ -118,7 +118,7 @@ Feature: Create a new Devotional
     """
     Then the response status code should be 400
 
-  Scenario: An invalid Devotional with invalid audioUrl
+  Scenario: A valid Devotional with invalid audioUrl
     Given I send a POST request to "/devotionals" with body:
     """
     {
@@ -141,7 +141,7 @@ Feature: Create a new Devotional
     """
     Then the response status code should be 400
 
-  Scenario: An invalid Devotional with invalid topics
+  Scenario: A valid Devotional with invalid topics
     Given I send a POST request to "/devotionals" with body:
     """
     {
