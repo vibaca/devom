@@ -9,7 +9,8 @@ current-dir := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 # 👌 Main targets
 
 build: deps start ## Build docker container, composer install and up containers
-
+build-prod: composer-install-prod start-prod ## Build docker container for production
+build-test: deps start-test ## Build docker container for testing
 
 deps: composer-install
 
@@ -25,7 +26,10 @@ composer composer-install composer-update:
 			--ignore-platform-reqs \
 			--no-ansi \
 			--no-interaction
-			
+
+composer-install-prod:
+	composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+				
 #composer global require hirak/prestissimo \
 #gsingh1/prestissimo $(CMD) \
 
@@ -42,7 +46,7 @@ reload:
 test: ## test your application
 	@docker exec -it devom-php make run-tests
 
-test-acceptance: ## Acceptance Test application
+acceptance: ## Acceptance Test application
 	@docker exec -it devom-php make run-acceptance-tests
 
 
@@ -54,10 +58,8 @@ run-tests:
 	./vendor/bin/phpstan analyse -l 5 -c etc/phpstan/phpstan.neon src
 	./vendor/bin/phpunit --exclude-group='disabled' --log-junit build/test_results/phpunit/junit.xml tests
 
-run-acceptance-tests:
-	#make init-db-test
-	vendor/bin/behat --config tests/Acceptance/Appto/behat.yml --suite=plan_features
-	#make delete-db-test
+run-acceptance-tests: delete-db init-db 
+	vendor/bin/behat --config tests/Acceptance/Appto/behat.yml 
 
 run-coverage:
 	mkdir -p build/test_results/phpunit/coverage
@@ -65,10 +67,14 @@ run-coverage:
 
 
 # 🐳 Docker Compose
-
 start: ## up docker containers
 	#@docker-compose -f ./docker/docker-compose.yaml up -d --no-recreate
 	@docker-compose -f ./docker/docker-compose.yaml up -d
+
+start-prod: ENV=prod
+start-test: ENV=test
+start-prod start-test: ## up docker containers
+	@docker-compose -f ./docker/docker-compose.$(ENV).yaml up -d
 
 start-ci:
 	docker-compose build --build-arg SSH_PRIVATE_KEY="$(cat ~/.ssh/amelendres)"
@@ -93,29 +99,24 @@ build-update:
 	make deps
 	make start
 
-# 🗄️ Data Base
+# 🗄️ Data Base (AVOID in production)
 db: ## create database and load fixtures
 		@docker exec -it devom-php make init-db
+		@docker exec -it devom-php make load-fixtures
 
-refresh-db: ## rebuild database and load fixtures
+dbrefresh: ## rebuild database and load fixtures
 		@docker exec -it devom-php make regenerate-db
 
 init-db:
 		bin/console d:d:c 
 		bin/console d:s:u --force
+		
+load-fixtures:		
 	    bin/console d:f:l -n
 
-regenerate-db:
-		bin/console d:d:d --force
-		bin/console d:d:c
-		bin/console d:s:u --force
-		bin/console d:f:l -n
+regenerate-db: delete-db init-db load-fixtures
 
-init-db-test:
-		bin/console d:d:c
-		bin/console d:s:u --force
-
-delete-db-test:
+delete-db:
 		bin/console d:d:d --force
 		
 # 📝 Api commands

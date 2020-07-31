@@ -9,7 +9,6 @@
 .phpunit.result.cache
 .dockerignore
 .env*
-!.env
 Procfile
 Makefile
 Dockerfile

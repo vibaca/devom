@@ -57,7 +57,7 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
         }, $plans);
     }
 
-    public function yearlyPlan(string $id) : YearlyPlanView
+    public function get(string $id) : YearlyPlanView
     {
         $yearlyPlan = $this->repository->getYearlyPlan($id);
 
