@@ -21,8 +21,7 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
         DoctrineYearlyPlanViewRepository $doctrineRepository,
         YearlyPlanViewAssembler $yearlyPlanViewAssembler,
         DailyDevotionalViewAssembler $dailyDevotionalViewAssembler
-    )
-    {
+    ) {
         $this->repository = $doctrineRepository;
         $this->yearlyPlanViewAssembler = $yearlyPlanViewAssembler;
         $this->dailyDevotionalViewAssembler = $dailyDevotionalViewAssembler;
