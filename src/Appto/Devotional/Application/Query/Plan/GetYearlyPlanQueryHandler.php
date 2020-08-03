@@ -6,6 +6,7 @@ use Appto\Common\Application\Query\QueryHandler;
 use Appto\Devotional\View\Plan\PlanIdFilter;
 use Appto\Devotional\View\Plan\YearlyPlanView;
 use Appto\Devotional\View\Plan\YearlyPlanViewRepository;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class GetYearlyPlanQueryHandler implements QueryHandler
 {
@@ -18,6 +19,10 @@ class GetYearlyPlanQueryHandler implements QueryHandler
 
     public function __invoke(GetYearlyPlanQuery $query): YearlyPlanView
     {
-        return $this->repository->get($query->planId());
+        $yearlyPlan = $this->repository->find($query->planId());
+        if(!$yearlyPlan){
+            throw new NotFoundHttpException("Resource not found with id <{$query->planId()}>");
+        }
+        return $yearlyPlan;
     }
 }

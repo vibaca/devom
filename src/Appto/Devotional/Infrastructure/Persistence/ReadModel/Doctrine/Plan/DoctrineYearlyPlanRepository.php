@@ -21,7 +21,8 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
         DoctrineYearlyPlanViewRepository $doctrineRepository,
         YearlyPlanViewAssembler $yearlyPlanViewAssembler,
         DailyDevotionalViewAssembler $dailyDevotionalViewAssembler
-    ) {
+    )
+    {
         $this->repository = $doctrineRepository;
         $this->yearlyPlanViewAssembler = $yearlyPlanViewAssembler;
         $this->dailyDevotionalViewAssembler = $dailyDevotionalViewAssembler;
@@ -30,15 +31,16 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
     /**
      * @return DailyDevotionalView[]
      */
-    public function dailyDevotionals(string $planId) : array
+    public function dailyDevotionals(string $planId): array
     {
-         $dailyDevotionals = $this->repository->getDailyDevotionals($planId);
-         return array_map(function ($dailyDevotional){
-             return $this->dailyDevotionalViewAssembler->assemble($dailyDevotional);
-         }, $dailyDevotionals);
+        $dailyDevotionals = $this->repository->getDailyDevotionals($planId);
+
+        return array_map(function ($dailyDevotional) {
+            return $this->dailyDevotionalViewAssembler->assemble($dailyDevotional);
+        }, $dailyDevotionals);
     }
 
-    public function dailyDevotional(string $planId, string $devotionalId) : DailyDevotionalView
+    public function dailyDevotional(string $planId, string $devotionalId): DailyDevotionalView
     {
         $dailyDevotional = $this->repository->getDailyDevotional($planId, $devotionalId);
 
@@ -52,15 +54,15 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
     public function findByFilter(Filter $filter): array
     {
         $plans = $this->repository->findByDevotionalId($filter->value());
-        return array_map(function ($yearlyPlan){
+        return array_map(function ($yearlyPlan) {
             return $this->yearlyPlanViewAssembler->assemble($yearlyPlan);
         }, $plans);
     }
 
-    public function get(string $id) : YearlyPlanView
+    public function find(string $id): ?YearlyPlanView
     {
-        $yearlyPlan = $this->repository->getYearlyPlan($id);
+        $yearlyPlan = $this->repository->findById($id);
 
-        return $this->yearlyPlanViewAssembler->assemble($yearlyPlan);
+        return $yearlyPlan ? $this->yearlyPlanViewAssembler->assemble($yearlyPlan) : $yearlyPlan;
     }
 }
