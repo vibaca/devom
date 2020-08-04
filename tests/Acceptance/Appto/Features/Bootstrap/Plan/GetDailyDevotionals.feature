@@ -51,6 +51,15 @@ Feature: Get Daily Devotionals
         "year": 2030
      }
     """
+
+  Scenario: From an empty Plan
+    When I send a "GET" request to "/yearly-plans/5a5e382a-f29b-4538-9bb1-62f22f5c7e17/devotionals"
+    Then the response content should be:
+    """
+      []
+    """
+
+  Scenario: From a Plan with Devotionals
     Given I send a POST request to "/yearly-plans/5a5e382a-f29b-4538-9bb1-62f22f5c7e17/devotionals" with body:
     """
     {
@@ -65,22 +74,9 @@ Feature: Get Daily Devotionals
       "day": 2
     }
     """
-  Scenario: From an empty Plan
-    Given I send a POST request to "/yearly-plans" with body:
-    """
-    {
-        "id": "871ed186-70fc-45d2-81e9-a1c3896a0d3c",
-        "year": 2040
-     }
-    """
-    When I send a "GET" request to "/yearly-plans/871ed186-70fc-45d2-81e9-a1c3896a0d3c/devotionals"
-    Then the response content should be:
-    """
-      []
-    """
-  Scenario: From a Plan with Devotionals
     When I send a "GET" request to "/yearly-plans/5a5e382a-f29b-4538-9bb1-62f22f5c7e17/devotionals"
-    Then the response should not be empty
+    Then the response status code should be 200
+    And the response should not be empty
 
   Scenario: From a not existing Plan
     When I send a "GET" request to "/yearly-plans/a3700e00-9104-45e2-9d5e-df0f2dbceaee/devotionals"
