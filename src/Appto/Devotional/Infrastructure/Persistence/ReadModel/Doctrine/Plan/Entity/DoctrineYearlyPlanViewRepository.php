@@ -43,7 +43,7 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
         return $stmt->fetchAll(FetchMode::STANDARD_OBJECT);
     }
 
-    public function getDailyDevotional(string $planId, string $devotionalId): \stdClass
+    public function findDailyDevotional(string $planId, string $devotionalId): ?\stdClass
     {
         $conn = $this->getEntityManager()->getConnection();
 
@@ -52,9 +52,9 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
                 d.audio_url_value as audioUrl, d.author_id as authorId, d.publisher_id as publisherId, 
                 d.topics, d.status, dd.day 
                 FROM dev_yearly_plan y
-                LEFT JOIN dev_yearly_plan_daily_devotionals yd
+                JOIN dev_yearly_plan_daily_devotionals yd
                 ON y.id = yd.plan_id
-                LEFT JOIN dev_daily_devotional dd
+                JOIN dev_daily_devotional dd
                 ON dd.entity_id = yd.daily_devotional_id
                 LEFT JOIN dev_devotional d
                 ON d.id = dd.devotional_id
@@ -64,7 +64,9 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
         $stmt->bindValue(2, $devotionalId);
         $stmt->execute();
 
-        return $stmt->fetch(FetchMode::STANDARD_OBJECT);
+        $result = $stmt->fetch(FetchMode::STANDARD_OBJECT);
+
+        return $result ? $result : null;
     }
 
     public function findByDevotionalId(string $devotionalId): array
