@@ -35,7 +35,8 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
                 ON dd.entity_id = yd.daily_devotional_id
                 LEFT JOIN dev_devotional d
                 ON d.id = dd.devotional_id
-                WHERE y.id = ?";
+                WHERE y.id = ?
+                ORDER BY dd.day desc";
         $stmt = $conn->prepare($sql);
         $stmt->bindValue(1, $planId);
         $stmt->execute();
