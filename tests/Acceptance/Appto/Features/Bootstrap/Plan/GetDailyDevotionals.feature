@@ -76,15 +76,7 @@ Feature: Get Daily Devotionals
     """
     When I send a "GET" request to "/yearly-plans/5a5e382a-f29b-4538-9bb1-62f22f5c7e17/devotionals"
     Then the response status code should be 200
-    And the response should not be empty
-
-  Scenario: From a not existing Plan
-    When I send a "GET" request to "/yearly-plans/a3700e00-9104-45e2-9d5e-df0f2dbceaee/devotionals"
-    Then the response status code should be 404
-
-  Scenario: From a Plan ordered daily devotional descendant by Day
-    When I send a "GET" request to "/yearly-plans/5a5e382a-f29b-4538-9bb1-62f22f5c7e17/devotionals"
-    Then the response content should be:
+    And the response content should be:
     """
     [
         {
@@ -128,4 +120,8 @@ Feature: Get Daily Devotionals
             "day": 1
         }
     ]
-    """
+    """    
+
+  Scenario: From a not existing Plan
+    When I send a "GET" request to "/yearly-plans/a3700e00-9104-45e2-9d5e-df0f2dbceaee/devotionals"
+    Then the response status code should be 404
