@@ -51,8 +51,8 @@ class GetYearlyPlanDailyDevotionalsController extends AbstractController
      *         )
      *     ),
      *     @OA\Response(
-     *         response=400,
-     *         description="bad request"
+     *         response=404,
+     *         description="NOT FOUND"
      *     )
      * )
      */
