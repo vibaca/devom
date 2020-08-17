@@ -6,6 +6,7 @@ use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Common\Application\Command\CommandHandler;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class AddDailyDevotionalCommandHandler implements CommandHandler
 {
@@ -19,11 +20,16 @@ class AddDailyDevotionalCommandHandler implements CommandHandler
     public function __invoke(AddDailyDevotionalCommand $command) : void
     {
         $yearlyPlan = $this->yearlyPlanRepository->find($command->planId());
-        if(!$yearlyPlan)
-        {
+        if(!$yearlyPlan) {
+            throw new NotFoundHttpException("Resource not found with id <{$command->planId()}>");
+        }
+
+        try {
+            $yearlyPlan->addDailyDevotional(new DevotionalId($command->devotionalId()), $command->day());
+            $this->yearlyPlanRepository->save($yearlyPlan);
+        }catch (\DomainException $exception){
+
             throw new ConflictHttpException();
         }
-        $yearlyPlan->addDailyDevotional(new DevotionalId($command->devotionalId()), $command->day());
-        $this->yearlyPlanRepository->save($yearlyPlan);
     }
 }

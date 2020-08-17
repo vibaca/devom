@@ -9,6 +9,7 @@ use Appto\Devotional\Domain\Plan\Exception\CannotRemoveDevotionalDoesNotTheLastE
 use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class YearlyPlan
 {
