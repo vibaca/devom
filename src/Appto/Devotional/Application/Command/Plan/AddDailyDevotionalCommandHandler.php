@@ -27,7 +27,7 @@ class AddDailyDevotionalCommandHandler implements CommandHandler
         try {
             $yearlyPlan->addDailyDevotional(new DevotionalId($command->devotionalId()), $command->day());
             $this->yearlyPlanRepository->save($yearlyPlan);
-        }catch (\Exception $exception){
+        }catch (\DomainException $exception){
 
             throw new ConflictHttpException();
         }
