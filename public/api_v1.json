@@ -180,8 +180,8 @@
                             }
                         }
                     },
-                    "400": {
-                        "description": "bad request"
+                    "404": {
+                        "description": "NOT FOUND"
                     }
                 }
             },
@@ -228,6 +228,12 @@
                 "responses": {
                     "200": {
                         "description": "Success"
+                    },
+                    "409": {
+                        "description": "Conflict"
+                    },
+                    "404": {
+                        "description": "Not Found"
                     }
                 }
             }
@@ -337,8 +343,8 @@
                             }
                         }
                     },
-                    "400": {
-                        "description": "bad request"
+                    "404": {
+                        "description": "NOT FOUND"
                     }
                 }
             },

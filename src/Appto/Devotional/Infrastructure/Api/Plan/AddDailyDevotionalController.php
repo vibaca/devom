@@ -46,6 +46,14 @@ class AddDailyDevotionalController extends AbstractController
      *          response=200,
      *          description="Success"
      *     ),
+     *     @OA\Response(
+     *          response=409,
+     *          description="Conflict"
+     *     ),
+     *     @OA\Response(
+     *          response=404,
+     *          description="Not Found"
+     *     ),
      *    @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
