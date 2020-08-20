@@ -9,6 +9,9 @@ imports:
 parameters:
 
 services:
+    a0_user_provider:
+        class: Appto\Common\Infrastructure\Symfony\Security\A0UserProvider
+        arguments: ["@jwt_auth.auth0_service"]
     # default configuration for services in *this* file
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
