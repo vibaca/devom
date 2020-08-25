@@ -14,3 +14,8 @@ framework:
     #fragments: true
     php_errors:
         log: true
+
+jwt_auth:
+    domain: '%env(AUTH0_DOMAIN)%'
+    authorized_issuer: https://%env(AUTH0_DOMAIN)%/
+    api_identifier: '%env(AUTH0_AUDIENCE)%'
