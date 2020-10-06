@@ -17,4 +17,9 @@ interface YearlyPlanViewRepository
     public function findByFilter(Filter $filter): array;
 
     public function find(string $id): ?YearlyPlanView;
+
+    /**
+     * @return YearlyPlanView[]
+     */
+    public function all(): array;
 }

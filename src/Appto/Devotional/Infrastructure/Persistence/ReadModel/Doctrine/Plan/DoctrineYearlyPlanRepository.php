@@ -2,6 +2,7 @@
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan;
 
+use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\Entity\DoctrineYearlyPlanViewRepository;
 use Appto\Devotional\View\Plan\DailyDevotionalView;
 use Appto\Devotional\View\Plan\Filter;
@@ -63,5 +64,15 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
         $yearlyPlan = $this->repository->findById($id);
 
         return $yearlyPlan ? $this->yearlyPlanViewAssembler->assemble($yearlyPlan) : $yearlyPlan;
+    }
+
+    public function all() : array
+    {
+        //WIP custom query with all required view fields
+        $yearlyPlans = $this->repository->findByAll();
+
+        return array_map(function ($yearlyPlan) {
+            return $this->yearlyPlanViewAssembler->assemble($yearlyPlan);
+        }, $yearlyPlans);
     }
 }
