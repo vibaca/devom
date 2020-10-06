@@ -105,7 +105,7 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
         return $yearlyPlan ? $yearlyPlan : null;
     }
 
-    public function findByAll(): array
+    public function findAll(): array
     {
         $conn = $this->getEntityManager()->getConnection();
 
