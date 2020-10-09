@@ -1,9 +1,11 @@
 default:
   extensions:
     FriendsOfBehat\SymfonyExtension:
+      #bootstrap: ~
       kernel:
         class: Appto\Common\Infrastructure\Symfony\Kernel
         #bootstrap: bootstrap.php
+        environment: test
     Behat\MinkExtension:
       sessions:
         symfony:
@@ -11,6 +13,9 @@ default:
       base_url: http://localhost:8030/api/v1
       goutte: ~
   suites:
+    #default:
+      #contexts:
+        #- Test\Acceptance\Appto\Features\ApiContext
     devotional_features:
       paths:    [ '%paths.base%/Features/Bootstrap/Devotional' ]
       contexts: [ Test\Acceptance\Appto\Features\ApiContext ]
