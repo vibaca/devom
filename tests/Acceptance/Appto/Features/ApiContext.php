@@ -35,7 +35,7 @@ class ApiContext extends RawMinkContext
     {
         if(self::$container)
             return;
-        $kernel = new Kernel('dev', true);
+        $kernel = new Kernel('test', true);
         $kernel->boot();
         self::$container = $kernel->getContainer();
     }
