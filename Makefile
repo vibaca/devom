@@ -58,7 +58,8 @@ run-tests:
 	./vendor/bin/phpstan analyse -l 5 -c etc/phpstan/phpstan.neon src
 	./vendor/bin/phpunit --exclude-group='disabled' --log-junit build/test_results/phpunit/junit.xml tests
 
-run-acceptance-tests: delete-db init-db 
+run-acceptance-tests:
+    #delete-db init-db
 	#vendor/bin/behat --config tests/Acceptance/Appto/behat.yml --name="Get Daily Devotional"
 	vendor/bin/behat --config tests/Acceptance/Appto/behat.yml
 run-coverage:
