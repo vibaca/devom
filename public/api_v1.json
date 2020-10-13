@@ -667,7 +667,8 @@
                 "description": "YearlyPlan model",
                 "required": [
                     "id",
-                    "year"
+                    "year",
+                    "title"
                 ],
                 "properties": {
                     "id": {
@@ -679,6 +680,14 @@
                         "description": "year > 0",
                         "type": "integer",
                         "format": "int"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "imageUrl": {
+                        "type": "string",
+                        "format": "url",
+                        "nullable": true
                     }
                 },
                 "type": "object",

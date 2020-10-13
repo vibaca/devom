@@ -2,7 +2,7 @@ yearly_plan:
   f889d0c9-baf9-483f-8cfe-da1c5e0e3572:
     year: 2019
     title: 'Plan 2019'
-    imageUrl:
+    imageUrl: 'http://google.com'
     devotionals:
 
   a3f25740-d365-4c0e-8bd7-8dbb0a50cae3:
@@ -20,6 +20,6 @@ yearly_plan:
   23a63256-f264-4d94-b7ed-8ce60f744ae3:
     year: 2021
     title: 'Plan 2021'
-    imageUrl:
+    imageUrl: 'http://google.com'
     devotionals:
 

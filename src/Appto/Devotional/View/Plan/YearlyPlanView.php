@@ -10,7 +10,7 @@ use Appto\Common\View\View;
  * @OA\Schema(
  *     title="YearlyPlan model",
  *     description="YearlyPlan model",
- *     required={"id", "year"},
+ *     required={"id", "year", "title"},
  *     @OA\Xml(
  *         name="yearlyPlanView"
  *     )
@@ -34,12 +34,28 @@ class YearlyPlanView implements View
      */
     public $year;
 
+    /**
+     * @OA\Property()
+     * @var string
+     */
+    public $title;
+
+    /**
+     * @OA\Property(format="url")
+     * @var null|string
+     */
+    public $imageUrl;
+
     public function __construct(
         string $id,
-        int $year
+        int $year,
+        string $title,
+        ?string $imageUrl
     ) {
         $this->id = $id;
         $this->year = $year;
+        $this->title = $title;
+        $this->imageUrl = $imageUrl;
     }
 
 }
