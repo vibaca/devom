@@ -19,18 +19,18 @@ class YearlyPlan
     private $dailyDevotionals;
     private $status;
     private $title;
-    private $imageUrl;
+    private $coverPhotoUrl;
 
     public function __construct(
         PlanId $id,
         Year $year,
         Title $title,
-        ?Url $imageUrl)
+        ?Url $coverPhotoUrl)
     {
         $this->id = $id;
         $this->year = $year;
         $this->title = $title;
-        $this->imageUrl = $imageUrl;
+        $this->coverPhotoUrl = $coverPhotoUrl;
         $this->status = PlanStatus::created();
         $this->dailyDevotionals = new ArrayCollection();
     }
@@ -83,8 +83,8 @@ class YearlyPlan
 
     public function doctrinePostLoad() : void
     {
-        if($this->imageUrl instanceof Nullable && $this->imageUrl->isNull()){
-            $this->imageUrl =  null;
+        if($this->coverPhotoUrl instanceof Nullable && $this->coverPhotoUrl->isNull()){
+            $this->coverPhotoUrl =  null;
         }
     }
 
@@ -103,9 +103,9 @@ class YearlyPlan
         return $this->title;
     }
 
-    public function imageUrl() : ?Url
+    public function coverPhotoUrl() : ?Url
     {
-        return $this->imageUrl;
+        return $this->coverPhotoUrl;
     }
 
     /**

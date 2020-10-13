@@ -2,13 +2,13 @@ yearly_plan:
   f889d0c9-baf9-483f-8cfe-da1c5e0e3572:
     year: 2019
     title: 'Plan 2019'
-    imageUrl: 'http://google.com'
+    coverPhotoUrl:
     devotionals:
 
   a3f25740-d365-4c0e-8bd7-8dbb0a50cae3:
     year: 2020
     title: 'Plan 2020'
-    imageUrl:
+    coverPhotoUrl:
     devotionals:
       - { devotional_id: '05f64eeb-2102-4075-b2a2-a555fef0d540', day: 1 }
       - { devotional_id: '708390b6-7cd9-11ea-bc55-0242ac130004', day: 2 }
@@ -20,6 +20,6 @@ yearly_plan:
   23a63256-f264-4d94-b7ed-8ce60f744ae3:
     year: 2021
     title: 'Plan 2021'
-    imageUrl: 'http://google.com'
+    coverPhotoUrl: 'http://google.com'
     devotionals:
 

@@ -7,7 +7,7 @@
         <embedded name="id" class="Appto\Devotional\Domain\Plan\PlanId" use-column-prefix="false"/>
         <embedded name="year" class="Appto\Common\Domain\DateTime\Year"/>
         <embedded name="title" class="Appto\Devotional\Domain\Plan\Title" use-column-prefix="false"/>
-        <embedded name="imageUrl" class="Appto\Common\Domain\Url\Url"/>
+        <embedded name="coverPhotoUrl" class="Appto\Common\Domain\Url\Url"/>
         <embedded name="status" class="Appto\Devotional\Domain\Plan\PlanStatus" use-column-prefix="false"/>
         <many-to-many field="dailyDevotionals" target-entity="Appto\Devotional\Domain\Plan\DailyDevotional" fetch="EAGER" orphan-removal="true">
             <cascade><cascade-all/></cascade>

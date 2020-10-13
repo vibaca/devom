@@ -11,9 +11,9 @@ use Appto\Common\Domain\Url\Url;
 
 class YearlyPlanMother extends Mother
 {
-    public static function create(string $id, int $year, string $title, ?string $imageUrl) : YearlyPlan
+    public static function create(string $id, int $year, string $title, ?string $coverPhotoUrl) : YearlyPlan
     {
-        return new YearlyPlan(new PlanId($id), new Year($year), new Title($title), $imageUrl ? new Url($imageUrl): null);
+        return new YearlyPlan(new PlanId($id), new Year($year), new Title($title), $coverPhotoUrl ? new Url($coverPhotoUrl): null);
     }
 
     public static function random() : YearlyPlan

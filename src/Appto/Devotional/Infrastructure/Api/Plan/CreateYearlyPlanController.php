@@ -58,7 +58,7 @@ class CreateYearlyPlanController extends AbstractController
             $body->id,
             $body->year,
             $body->title,
-            $body->imageUrl
+            $body->coverPhotoUrl
         ));
 
         return new Response(null, Response::HTTP_OK);

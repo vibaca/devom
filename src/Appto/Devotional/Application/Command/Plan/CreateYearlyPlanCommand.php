@@ -9,19 +9,19 @@ class CreateYearlyPlanCommand implements Command
     private $id;
     private $year;
     private $title;
-    private $imageUrl;
+    private $coverPhotoUrl;
 
     public function __construct(
         string $id,
         int $year,
         string $title,
-        ?string $imageUrl
+        ?string $coverPhotoUrl
     )
     {
         $this->id = $id;
         $this->year = $year;
         $this->title = $title;
-        $this->imageUrl = $imageUrl;
+        $this->coverPhotoUrl = $coverPhotoUrl;
     }
 
     public function id() : string
@@ -39,8 +39,8 @@ class CreateYearlyPlanCommand implements Command
         return $this->title;
     }
 
-    public function imageUrl() : ?string
+    public function coverPhotoUrl() : ?string
     {
-        return $this->imageUrl;
+        return $this->coverPhotoUrl;
     }
 }

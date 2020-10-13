@@ -26,7 +26,7 @@ class PlanLoader extends FixtureLoader implements FixtureGroupInterface
                 new PlanId($id),
                 new Year($data['year']),
                 new Title($data['title']),
-                $data['imageUrl'] ? new Url($data['imageUrl']): null
+                $data['coverPhotoUrl'] ? new Url($data['coverPhotoUrl']): null
             );
 
             array_map(

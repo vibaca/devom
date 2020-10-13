@@ -44,18 +44,18 @@ class YearlyPlanView implements View
      * @OA\Property(format="url")
      * @var null|string
      */
-    public $imageUrl;
+    public $coverPhotoUrl;
 
     public function __construct(
         string $id,
         int $year,
         string $title,
-        ?string $imageUrl
+        ?string $coverPhotoUrl
     ) {
         $this->id = $id;
         $this->year = $year;
         $this->title = $title;
-        $this->imageUrl = $imageUrl;
+        $this->coverPhotoUrl = $coverPhotoUrl;
     }
 
 }
