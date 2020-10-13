@@ -6,12 +6,14 @@ use Appto\Common\Domain\DateTime\Year;
 use Appto\Common\Infrastructure\PHPUnit\Mother\UuidMother;
 use Appto\Common\Infrastructure\PHPUnit\UnitTest;
 use Appto\Devotional\Domain\Plan\DevotionalId;
+use Appto\Devotional\Domain\Plan\Title;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
 use Appto\Devotional\Domain\Plan\Exception\CannotRemoveDevotionalDoesNotTheLastException;
 use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
 use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Devotional\Domain\Plan\PlanStatus;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
+use Appto\Common\Domain\Url\Url;
 
 class YearlyPlanTest extends UnitTest
 {
@@ -19,7 +21,9 @@ class YearlyPlanTest extends UnitTest
     {
         $plan = new YearlyPlan(
             new PlanId($this->faker->uuid),
-            new Year($this->faker->year)
+            new Year($this->faker->year),
+            new Title($this->faker->title),
+            new Url($this->faker->url)
         );
 
         self::assertTrue($plan->dailyDevotionals()->isEmpty());
