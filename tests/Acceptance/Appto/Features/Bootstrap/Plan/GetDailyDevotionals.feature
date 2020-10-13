@@ -48,7 +48,9 @@ Feature: Get Daily Devotionals
     """
     {
         "id": "5a5e382a-f29b-4538-9bb1-62f22f5c7e17",
-        "year": 2030
+        "year": 2030,
+        "title": "plan 2030",
+        "coverPhotoUrl": null
      }
     """
 
