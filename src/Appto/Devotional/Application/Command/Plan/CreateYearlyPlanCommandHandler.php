@@ -32,7 +32,7 @@ class CreateYearlyPlanCommandHandler implements CommandHandler
                 new PlanId($command->id()),
                 new Year($command->year()),
                 new Title($command->title()),
-                    $command->coverPhotoUrl() ? new Url($command->coverPhotoUrl()): null,
+                $command->coverPhotoUrl() ? new Url($command->coverPhotoUrl()): null,
             );
         }
         catch (\DomainException $e){
