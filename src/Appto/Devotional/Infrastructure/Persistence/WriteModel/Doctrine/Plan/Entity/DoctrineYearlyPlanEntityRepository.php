@@ -22,4 +22,9 @@ class DoctrineYearlyPlanEntityRepository extends ServiceEntityRepository
     {
         $this->registry->getManager()->persist($yearlyPlan);
     }
+
+    public function remove(YearlyPlan $yearlyPlan): void
+    {
+        $this->registry->getManager()->remove($yearlyPlan);
+    }
 }

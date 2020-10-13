@@ -28,4 +28,9 @@ class DoctrineYearlyPlanRepository implements YearlyPlanRepository
         $yearlyPlan = $this->repository->find($planId);
         return $yearlyPlan;
     }
+
+    public function remove(YearlyPlan $yearlyPlan) : void
+    {
+        $this->repository->remove($yearlyPlan);
+    }
 }
