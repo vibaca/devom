@@ -56,7 +56,9 @@ class CreateYearlyPlanController extends AbstractController
         $body = json_decode((string)$request->getContent());
         $commandBus->dispatch(new CreateYearlyPlanCommand(
             $body->id,
-            $body->year
+            $body->year,
+            $body->title,
+            $body->coverPhotoUrl
         ));
 
         return new Response(null, Response::HTTP_OK);

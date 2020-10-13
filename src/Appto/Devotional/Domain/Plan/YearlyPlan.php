@@ -9,7 +9,8 @@ use Appto\Devotional\Domain\Plan\Exception\CannotRemoveDevotionalDoesNotTheLastE
 use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
+use Appto\Common\Domain\Nullable;
+use Appto\Common\Domain\Url\Url;
 
 class YearlyPlan
 {
@@ -17,11 +18,19 @@ class YearlyPlan
     private $year;
     private $dailyDevotionals;
     private $status;
+    private $title;
+    private $coverPhotoUrl;
 
-    public function __construct(PlanId $id, Year $year)
+    public function __construct(
+        PlanId $id,
+        Year $year,
+        Title $title,
+        ?Url $coverPhotoUrl)
     {
         $this->id = $id;
         $this->year = $year;
+        $this->title = $title;
+        $this->coverPhotoUrl = $coverPhotoUrl;
         $this->status = PlanStatus::created();
         $this->dailyDevotionals = new ArrayCollection();
     }
@@ -72,6 +81,13 @@ class YearlyPlan
         throw new CannotRemoveDevotionalDoesNotTheLastException($dailyDevotional->devotionalId());
     }
 
+    public function doctrinePostLoad() : void
+    {
+        if($this->coverPhotoUrl instanceof Nullable && $this->coverPhotoUrl->isNull()){
+            $this->coverPhotoUrl =  null;
+        }
+    }
+
     public function id() : PlanId
     {
         return $this->id;
@@ -80,6 +96,16 @@ class YearlyPlan
     public function year() : Year
     {
         return $this->year;
+    }
+
+    public function title() : Title
+    {
+        return $this->title;
+    }
+
+    public function coverPhotoUrl() : ?Url
+    {
+        return $this->coverPhotoUrl;
     }
 
     /**

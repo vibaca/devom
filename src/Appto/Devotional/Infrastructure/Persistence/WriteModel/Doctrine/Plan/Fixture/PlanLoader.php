@@ -6,6 +6,8 @@ use Appto\Common\Domain\DateTime\Year;
 use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
+use Appto\Devotional\Domain\Plan\Title;
+use Appto\Common\Domain\Url\Url;
 use Appto\Common\Infrastructure\Persistence\Doctrine\FixtureLoader;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
@@ -22,7 +24,9 @@ class PlanLoader extends FixtureLoader implements FixtureGroupInterface
         foreach ($content[self::REFERENCE] as $id => $data) {
             $plan = new YearlyPlan(
                 new PlanId($id),
-                new Year($data['year'])
+                new Year($data['year']),
+                new Title($data['title']),
+                $data['coverPhotoUrl'] ? new Url($data['coverPhotoUrl']): null
             );
 
             array_map(

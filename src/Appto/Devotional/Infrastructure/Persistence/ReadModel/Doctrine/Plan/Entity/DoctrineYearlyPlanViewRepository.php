@@ -74,7 +74,7 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
     {
         $conn = $this->getEntityManager()->getConnection();
 
-        $sql = "SELECT y.id, y.year_value as year
+        $sql = "SELECT y.id, y.year_value as year, y.title as title, y.cover_photo_url_value as coverPhotoUrl
                 FROM dev_yearly_plan y
                 LEFT JOIN dev_yearly_plan_daily_devotionals yd
                 ON y.id = yd.plan_id
@@ -92,9 +92,8 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
     {
         $conn = $this->getEntityManager()->getConnection();
 
-        $sql = "SELECT y.id, y.year_value as year
+        $sql = "SELECT y.id, y.year_value as year, y.title as title, y.cover_photo_url_value as coverPhotoUrl
                 FROM dev_yearly_plan y
-                
                 WHERE y.id = ?";
         $stmt = $conn->prepare($sql);
         $stmt->bindValue(1, $planId);
@@ -109,7 +108,7 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
     {
         $conn = $this->getEntityManager()->getConnection();
 
-        $sql = "SELECT y.id, y.year_value as year
+        $sql = "SELECT y.id, y.year_value as year, y.title as title, y.cover_photo_url_value as coverPhotoUrl
                 FROM dev_yearly_plan y";
         $stmt = $conn->prepare($sql);
         $stmt->execute();

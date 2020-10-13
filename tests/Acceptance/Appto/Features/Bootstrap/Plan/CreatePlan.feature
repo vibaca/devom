@@ -8,7 +8,9 @@ Feature: Create a new yearly plan
     """
     {
         "id": "4c0616e6-cae3-42d1-aa43-d3606b70d9b8",
-        "year": 2025
+        "year": 2025,
+        "title": "plan 2025",
+        "coverPhotoUrl": null
      }
     """
     Then the response status code should be 200
@@ -19,7 +21,9 @@ Feature: Create a new yearly plan
     """
     {
         "id": "4c0616e6-cae3-42d1-aa43-d3606b70d9b8",
-        "year": 2025
+        "year": 2025,
+        "title": "plan 2025",
+        "coverPhotoUrl": null
     }
     """
 
@@ -28,7 +32,9 @@ Feature: Create a new yearly plan
     """
     {
         "id": "4c0616e6-cae3-42d1-aa43-d3606b70d9b8",
-        "year": 2025
+        "year": 2025,
+        "title": "plan 2025",
+        "coverPhotoUrl": null
      }
     """
     Then the response status code should be 409
@@ -38,7 +44,9 @@ Feature: Create a new yearly plan
     """
     {
         "id": "1a9e7993-df97-4de4-a240-cf76e31f2cc3",
-        "year": -2000
+        "year": -2000,
+        "title": "plan -2000",
+        "coverPhotoUrl": null
      }
     """
     Then the response status code should be 400

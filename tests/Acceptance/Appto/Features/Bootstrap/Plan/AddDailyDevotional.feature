@@ -48,7 +48,9 @@ Feature: Add Daily Devotional
     """
     {
         "id": "9d48c3cf-d72a-40c5-afd4-7e250b5368f8",
-        "year": 2060
+        "year": 2060,
+        "title": "plan 2060",
+        "coverPhotoUrl": null
      }
     """
 
