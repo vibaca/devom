@@ -471,9 +471,6 @@
                 "responses": {
                     "200": {
                         "description": "Success"
-                    },
-                    "400": {
-                        "description": "Bad Request - You cannot delete a plan with devotionals"
                     }
                 }
             }
