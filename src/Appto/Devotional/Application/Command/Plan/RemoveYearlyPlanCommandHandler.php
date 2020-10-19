@@ -5,7 +5,6 @@ namespace Appto\Devotional\Application\Command\Plan;
 
 use Appto\Common\Application\Command\CommandHandler;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
-use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class RemoveYearlyPlanCommandHandler implements CommandHandler
 {
@@ -19,12 +18,10 @@ class RemoveYearlyPlanCommandHandler implements CommandHandler
     public function __invoke(RemoveYearlyPlanCommand $command) : void
     {
         $yearlyPlan = $this->yearlyPlanRepository->find($command->planId());
-        if(!$yearlyPlan)
+        if($yearlyPlan)
         {
-            throw new ConflictHttpException();
+            $this->yearlyPlanRepository->remove($yearlyPlan);
         }
-
-        $this->yearlyPlanRepository->remove($yearlyPlan);
     }
 
 }

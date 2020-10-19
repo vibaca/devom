@@ -10,9 +10,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
-use Appto\Common\Infrastructure\Symfony\Messenger\QueryBus;
 use Appto\Devotional\Application\Command\Plan\RemoveYearlyPlanCommand;
-use Appto\Devotional\Application\Query\Plan\GetYearlyPlanDevotionalsQuery;
 
 /**
  * @Route(
@@ -47,21 +45,11 @@ class RemoveYearlyPlanController extends AbstractController
      *     @OA\Response(
      *          response=200,
      *          description="Success"
-     *     ),
-     *     @OA\Response(
-     *          response=400,
-     *          description="Bad Request - You cannot delete a plan with devotionals"
      *     )
      * )
      */
-    public function remove(Request $request, MessageBusInterface $commandBus, QueryBus $queryBus, string $id)
+    public function remove(Request $request, MessageBusInterface $commandBus, string $id)
     {
-        $yearlyPlans = $queryBus->query(new GetYearlyPlanDevotionalsQuery($id));
-
-        if($yearlyPlans) {
-            return new JsonResponse(null, Response::HTTP_BAD_REQUEST);
-        }
-
         $commandBus->dispatch(new RemoveYearlyPlanCommand(
             $id
         ));
