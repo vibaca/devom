@@ -43,8 +43,8 @@ class RemoveYearlyPlanController extends AbstractController
      *              )
      *      ),
      *     @OA\Response(
-     *          response=200,
-     *          description="Success"
+     *          response=204,
+     *          description="No Content"
      *     )
      * )
      */
@@ -54,7 +54,7 @@ class RemoveYearlyPlanController extends AbstractController
             $id
         ));
 
-        return new JsonResponse(null, Response::HTTP_OK);
+        return new JsonResponse(null, Response::HTTP_NO_CONTENT);
     }
 
 }

@@ -13,8 +13,10 @@ Feature: Remove a yearly plan
         "coverPhotoUrl": null
      }
     """
+    Given I send a DELETE request to "/yearly-plans/bac62f38-46b8-43f2-9526-f0a757275488"
+
   Scenario: An empty List YearlyPlans
-    When I send a DELETE request to "/yearly-plans/bac62f38-46b8-43f2-9526-f0a757275488"
+    When I send a GET request to "/yearly-plans"
     Then the response status code should be 200
     And the response content should be:
     """
