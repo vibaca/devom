@@ -8,16 +8,14 @@ use DateTimeInterface;
 
 abstract class DevotionalEvent implements DomainEvent
 {
-    private $devotionalId;
-    private $publisherId;
     /** @var DateTimeInterface */
     private $occurredOn;
     private $eventVersion;
-
-    public function __construct(DevotionalId $devotionalId, PublisherId $publisherId)
+    
+    public abstract function eventName():string;
+        
+    public function __construct()
     {
-        $this->devotionalId = $devotionalId;
-        $this->publisherId = $publisherId;
         $this->occurredOn = new DateTime('now');
         $this->eventVersion = '1';
     }
@@ -30,15 +28,5 @@ abstract class DevotionalEvent implements DomainEvent
     public function occurredOn() : DateTimeInterface
     {
         return $this->occurredOn;
-    }
-
-    public function devotionalId() : DevotionalId
-    {
-        return $this->devotionalId;
-    }
-
-    public function publisherId() : PublisherId
-    {
-        return $this->publisherId;
     }
 }

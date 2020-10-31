@@ -2,10 +2,11 @@
 
 namespace Appto\Devotional\Domain\Devotional;
 
+use Appto\Common\Domain\EventSource\AggregateRoot;
 use Appto\Common\Domain\Nullable;
 use Appto\Common\Domain\Url\Url;
 
-class Devotional
+class Devotional extends AggregateRoot
 {
     private $id;
     private $title;
@@ -31,31 +32,44 @@ class Devotional
         PublisherId $publisherId,
         Passage $passage,
         ?array $topics
-    ) {
-        $this->id = $id;
-        $this->title = $title;
-        $this->authorId = $authorId;
-        $this->publisherId = $publisherId;
-        $this->content = $content;
-        $this->bibleReading = $bibleReading;
-        $this->audioUrl = $audioUrl;
-        $this->passage = $passage;
-        $this->status = DevotionalStatus::created();
-
-        $this->topics = [];
-
-        array_map(
-            function (TopicId $topicId) {
-                $this->addTopic($topicId);
-            },
-            $topics
-        );
-
-        //WIP record DevotionalCreated
+    )
+    {
+        $this->record(new DevotionalCreated(
+            $id,
+            $title,
+            $content,
+            $bibleReading,
+            $audioUrl,
+            $authorId,
+            $publisherId,
+            $passage,
+            $topics,
+            DevotionalStatus::created()
+        ));
 
     }
 
-    public function addTopic(TopicId $topicId) : void
+    protected function applyDevotionalCreated(DevotionalCreated $event): void
+    {
+        $this->id = $event->id();
+        $this->title = $event->title();
+        $this->authorId = $event->authorId();
+        $this->publisherId = $event->publisherId();
+        $this->content = $event->content();
+        $this->bibleReading = $event->bibleReading();
+        $this->audioUrl = $event->audioUrl();
+        $this->passage = $event->passage();
+        $this->status = $event->status();
+
+        $this->topics = [];
+        array_map(function (TopicId $topicId) {
+                $this->addTopic($topicId);
+            },
+            $event->topics()
+        );
+    }
+
+    public function addTopic(TopicId $topicId): void
     {
         if (in_array($topicId, $this->topics)) {
             return;
@@ -65,12 +79,12 @@ class Devotional
         //WIP: record TopicAdded
     }
 
-    public function removeTopic(TopicId $topicId) : void
+    public function removeTopic(TopicId $topicId): void
     {
         unset($this->topics[$topicId->value()]);
     }
 
-    public function publish() : void
+    public function publish(): void
     {
         if (!$this->status->isApproved()) {
             return;
@@ -80,12 +94,12 @@ class Devotional
         //WIP record DevotionalPublished
     }
 
-    public function isPublished() : bool
+    public function isPublished(): bool
     {
         return $this->status->isPublished();
     }
 
-    public function doctrinePrePersist() : void
+    public function doctrinePrePersist(): void
     {
         $this->topics = array_map(
             function (TopicId $topicId) {
@@ -95,7 +109,7 @@ class Devotional
         );
     }
 
-    public function doctrinePostLoad() : void
+    public function doctrinePostLoad(): void
     {
         $this->topics = array_map(
             function (string $topicId) {
@@ -104,47 +118,47 @@ class Devotional
             $this->topics
         );
 
-        if($this->audioUrl instanceof Nullable && $this->audioUrl->isNull()){
-            $this->audioUrl =  null;
+        if ($this->audioUrl instanceof Nullable && $this->audioUrl->isNull()) {
+            $this->audioUrl = null;
         }
     }
 
-    public function id() : DevotionalId
+    public function id(): DevotionalId
     {
         return $this->id;
     }
 
-    public function title() : Title
+    public function title(): Title
     {
         return $this->title;
     }
 
-    public function passage() : Passage
+    public function passage(): Passage
     {
         return $this->passage;
     }
 
-    public function authorId() : AuthorId
+    public function authorId(): AuthorId
     {
         return $this->authorId;
     }
 
-    public function publisherId() : PublisherId
+    public function publisherId(): PublisherId
     {
         return $this->publisherId;
     }
 
-    public function content() : Content
+    public function content(): Content
     {
         return $this->content;
     }
 
-    public function bibleReading() : ?string
+    public function bibleReading(): ?string
     {
         return $this->bibleReading;
     }
 
-    public function audioUrl() : ?Url
+    public function audioUrl(): ?Url
     {
         return $this->audioUrl;
     }
@@ -152,12 +166,12 @@ class Devotional
     /**
      * @return TopicId[]
      */
-    public function topics() : array
+    public function topics(): array
     {
         return $this->topics;
     }
 
-    public function status() : DevotionalStatus
+    public function status(): DevotionalStatus
     {
         return $this->status;
     }
