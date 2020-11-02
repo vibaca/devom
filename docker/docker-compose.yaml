@@ -36,8 +36,7 @@ services:
             - ../.env
         depends_on:
             - pgsql
-#            - mysql
-#            - rabbitmq
+            - rabbitmq
 
     pgsql:
         container_name: devom-pgsql
@@ -55,24 +54,15 @@ services:
         volumes:
             - ../data/postgres/pgdata:/var/lib/postgresql/data/pgdata
 
-#    mysql:
-#        container_name: devom-mysql
-#        image: mariadb:10.4
-#        restart: unless-stopped
-#        ports:
-#            - "3330:3306"
-#        env_file:
-#            - .env
-
-#    rabbitmq:
-#        container_name: devom-rabbitmq
-#        image: 'rabbitmq:3.7-management'
-#        restart: unless-stopped
-#        ports:
-#            - 5630:5672
-#            - 15630:15672
-#        env_file:
-#            - .env
+    rabbitmq:
+        container_name: devom-rabbitmq
+        image: 'rabbitmq:3.7-management'
+        restart: unless-stopped
+        ports:
+            - 5630:5672
+            - 15630:15672
+        env_file:
+            - ../.env
 
 volumes:
     db-data:

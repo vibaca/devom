@@ -16,11 +16,11 @@ class DoctrineDevotionalRepository extends EventSourcingRepository implements De
     private $repository;
 
     public function __construct(
+        DoctrineDevotionalEntityRepository $doctrineRepository,
         EventStore $eventStore,
         EventBus $eventBus,
         AggregateFactory $aggregateFactory,
-        array $eventStreamDecorators = [],
-        DoctrineDevotionalEntityRepository $doctrineRepository
+        array $eventStreamDecorators = []
     ) {
         $this->repository = $doctrineRepository;
         parent::__construct(
