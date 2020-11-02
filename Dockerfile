@@ -17,7 +17,6 @@ RUN docker-php-ext-install -j$(nproc) \
         pdo_pgsql
 
 
-#RUN mkdir /root/.ssh/
 RUN mkdir /root/.ssh/ \
     && echo "${SSH_PRIVATE_KEY}" > /root/.ssh/id_rsa \
     && eval $(ssh-agent -s) \
@@ -35,8 +34,6 @@ RUN chown -R www-data /app/var/
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 ENV COMPOSER_ALLOW_SUPERUSER 1
-RUN composer global require "hirak/prestissimo" --prefer-dist --no-progress --no-suggest --classmap-authoritative \
-	&& rm -rf /root/.composer/cache/*
 
 ARG SYMFONY_SKIP_REGISTRATION=1
 RUN composer install --optimize-autoloader --no-progress && composer clear-cache
