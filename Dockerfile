@@ -35,7 +35,7 @@ RUN chown -R www-data /app/var/
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 ENV COMPOSER_ALLOW_SUPERUSER 1
-RUN composer global require "hirak/prestissimo" --prefer-dist --no-progress --no-suggest --classmap-authoritative \
+RUN composer global require "hirak/prestissimo" --prefer-dist --no-progress --classmap-authoritative \
 	&& rm -rf /root/.composer/cache/*
 
 ARG SYMFONY_SKIP_REGISTRATION=1
