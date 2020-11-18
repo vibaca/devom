@@ -8,7 +8,7 @@ current-dir := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
 # 👌 Main targets
 
-build: deps start ## Build docker container, composer install and up containers
+build: start deps ## Build docker container, composer install and up containers
 build-prod: composer-install-prod start-prod ## Build docker container for production
 build-test: deps start-test ## Build docker container for testing
 
@@ -21,11 +21,8 @@ composer-update: CMD=update
 
 # Usage example (add a new dependency): `make composer CMD="require --dev symfony/var-dumper ^4.2"`
 composer composer-install composer-update:
-	@docker run --rm --interactive --tty --volume $(current-dir):/app --user $(id -u):$(id -g) \
-		clevyr/prestissimo $(CMD)  \
-			--ignore-platform-reqs \
-			--no-ansi \
-			--no-interaction
+	@docker exec -it devom-php composer $(CMD)
+
 
 composer-install-prod:
 	composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
@@ -88,7 +85,7 @@ destroy: CMD=down
 # Usage: `make doco CMD="ps --services"`
 # Usage: `make doco CMD="build --parallel --pull --force-rm --no-cache"`
 doco stop destroy:
-	@docker-compose $(CMD)
+	@docker-compose -f docker/docker-compose.yaml $(CMD)
 
 rebuild:
 	docker-compose -f docker/docker-compose.yaml build --pull --force-rm --no-cache
@@ -99,6 +96,9 @@ build-update:
 	docker-compose -f docker/docker-compose.yaml build --no-cache
 	make deps
 	make start
+
+make sh:
+	@docker exec -it devom-php sh
 
 # 🗄️ Data Base (AVOID in production)
 db: ## create database and load fixtures

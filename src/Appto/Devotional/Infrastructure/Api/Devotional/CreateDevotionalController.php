@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Devotional;
 
@@ -6,7 +7,6 @@ use Appto\Devotional\Application\Command\Devotional\CreateDevotionalCommand;
 use Appto\Devotional\View\Devotional\PassageView;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use OpenApi\Annotations as OA;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -47,6 +47,18 @@ class CreateDevotionalController extends AbstractController
     public function create(Request $request, MessageBusInterface $commandBus)
     {
         $body = json_decode((string)$request->getContent());
+
+        if (
+            empty($body->id) || !is_string($body->id)
+            || empty($body->title) || !is_string($body->title)
+            || empty($body->content) || !is_string($body->title)
+            || empty($body->authorId) || !is_string($body->authorId)
+            || empty($body->publisherId) || !is_string($body->publisherId)
+            || (isset($body->topics) && !is_array($body->topics))
+        ){
+            throw new \InvalidArgumentException("Invalid request");
+        }
+
         $commandBus->dispatch(new CreateDevotionalCommand(
             $body->id,
             $body->title,
@@ -61,6 +73,6 @@ class CreateDevotionalController extends AbstractController
             $body->topics
         ));
 
-        return new Response(null, Response::HTTP_OK);
+        return new Response(null, Response::HTTP_CREATED);
     }
 }

@@ -4,7 +4,7 @@ default:
       #bootstrap: ~
       kernel:
         class: Appto\Common\Infrastructure\Symfony\Kernel
-        #bootstrap: bootstrap.php
+#        bootstrap: bootstrap.php
         environment: test
     Behat\MinkExtension:
       sessions:

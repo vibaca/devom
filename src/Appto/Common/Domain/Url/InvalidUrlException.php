@@ -2,7 +2,7 @@
 
 namespace Appto\Common\Domain\Url;
 
-class InvalidUrlException extends \DomainException
+class InvalidUrlException extends \InvalidArgumentException
 {
     public function __construct(string $value)
     {

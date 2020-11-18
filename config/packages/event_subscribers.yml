@@ -1,0 +1,9 @@
+services:
+
+  Appto\Common\Infrastructure\Symfony\EventSubscriber\ExceptionSubscriber:
+    arguments:
+      - '@Appto\Common\Infrastructure\Symfony\Exception\ExceptionsHttpStatusCodeMapping'
+    tags:
+      - { name: kernel.event_subscriber }
+
+  Appto\Common\Infrastructure\Symfony\Exception\ExceptionsHttpStatusCodeMapping: ~
