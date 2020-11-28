@@ -5,6 +5,7 @@ namespace Test\Unit\Appto\Devotional\Domain\Plan;
 use Appto\Common\Domain\DateTime\Year;
 use Appto\Common\Infrastructure\PHPUnit\Mother\UuidMother;
 use Appto\Common\Infrastructure\PHPUnit\UnitTest;
+use Appto\Devotional\Domain\Plan\DailyDevotionalNotFoundException;
 use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Devotional\Domain\Plan\Title;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
@@ -67,7 +68,7 @@ class YearlyPlanTest extends UnitTest
         $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 5);
     }
 
-    public function testRemoveDailyDevotionalSuccessWhenIsTheLastDevotional(): void
+    public function testSuccessfullyRemoveTheLastDailyDevotional(): void
     {
         $plan = YearlyPlanMother::random();
         $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
@@ -75,12 +76,12 @@ class YearlyPlanTest extends UnitTest
         $devotionalId = UuidMother::random(DevotionalId::class);
         $plan->addDailyDevotional($devotionalId, 3);
 
-        $plan->removeLastDailyDevotional($devotionalId);
+        $plan->removeDailyDevotional($devotionalId);
 
         self::assertEquals(2, \count($plan->dailyDevotionals()));
     }
 
-    public function testRemoveDailyDevotionalFailsDoesNotTheLastDevotional(): void
+    public function testFailsRemoveANonLastDailyDevotional(): void
     {
         $this->expectException(CannotRemoveDevotionalDoesNotTheLastException::class);
 
@@ -90,6 +91,19 @@ class YearlyPlanTest extends UnitTest
         $plan->addDailyDevotional($devotionalId, 2);
         $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 3);
 
-        $plan->removeLastDailyDevotional($devotionalId);
+        $plan->removeDailyDevotional($devotionalId);
+    }
+
+    public function testFailsRemoveANonExistingDailyDevotional(): void
+    {
+        $this->expectException(DailyDevotionalNotFoundException::class);
+
+        $plan = YearlyPlanMother::random();
+        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
+        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 2);
+        $nonExistingDevotionalId = UuidMother::random(DevotionalId::class);
+
+
+        $plan->removeDailyDevotional($nonExistingDevotionalId);
     }
 }

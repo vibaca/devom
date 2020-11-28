@@ -1,3 +1,4 @@
+@plan @get-daily-devotional
 Feature: Get Daily Devotional
   In order to get Daily Devotional on the platform
   As a reader

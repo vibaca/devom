@@ -1,11 +1,11 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Devotional;
 
 use Appto\Common\Infrastructure\Symfony\Messenger\QueryBus;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use OpenApi\Annotations as OA;
@@ -57,7 +57,7 @@ class GetDevotionalController extends AbstractController
      *     )
      * )
      */
-    public function getDevotional(Request $request, QueryBus $queryBus, string $id)
+    public function getDevotional(string $id, QueryBus $queryBus)
     {
         return new JsonResponse($queryBus->query(new GetDevotionalQuery($id)), Response::HTTP_OK);
     }

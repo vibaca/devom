@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
@@ -7,7 +7,6 @@ use Appto\Common\Infrastructure\Symfony\Messenger\QueryBus;
 use Appto\Devotional\Application\Query\Plan\GetYearlyPlanDevotionalQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use OpenApi\Annotations as OA;
@@ -66,7 +65,7 @@ class GetDailyDevotionalController extends AbstractController
      *     )
      * )
      */
-    public function getDailyDevotional(Request $request, QueryBus $queryBus, string $id, string $devotionalId)
+    public function getDailyDevotional(string $id, string $devotionalId, QueryBus $queryBus)
     {
         return new JsonResponse($queryBus->query(new GetYearlyPlanDevotionalQuery($id, $devotionalId)), Response::HTTP_OK);
     }

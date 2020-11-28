@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional;
 
@@ -22,11 +23,13 @@ class DoctrineDevotionalViewRepository implements DevotionalViewRepository
         $this->devotionalViewAssembler = $devotionalViewAssembler;
     }
 
-    public function get(string $devotionalId) : DevotionalView
+    public function find(string $id) : ?DevotionalView
     {
-        return $this->devotionalViewAssembler->assemble($this->repository->find($devotionalId));
-    }
+        $devotional = $this->repository->find($id);
 
+        return $devotional ? $this->devotionalViewAssembler->assemble($devotional) : $devotional;
+
+    }
 
     public function all() : array
     {

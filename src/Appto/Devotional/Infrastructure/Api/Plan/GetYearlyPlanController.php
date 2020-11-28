@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
@@ -56,8 +56,9 @@ class GetYearlyPlanController extends AbstractController
      *     )
      * )
      */
-    public function getYearlyPlan(Request $request, QueryBus $queryBus, string $id)
+    public function getYearlyPlan(string $id, QueryBus $queryBus)
     {
-        return new JsonResponse($queryBus->query(new GetYearlyPlanQuery($id)), Response::HTTP_OK);
+        $yearlyPlan = $queryBus->query(new GetYearlyPlanQuery($id));
+        return new JsonResponse($yearlyPlan, Response::HTTP_OK);
     }
 }

@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
@@ -39,10 +39,6 @@ class ListYearlyPlanController extends AbstractController
      *             type="array",
      *             @OA\Items(ref="#/components/schemas/YearlyPlanView")
      *         )
-     *     ),
-     *     @OA\Response(
-     *         response=400,
-     *         description="Invalid status value"
      *     )
      * )
      */
