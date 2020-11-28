@@ -27,6 +27,9 @@
 		"behat/mink-extension": "^2.3",
 		"behat/mink-goutte-driver": "^1.2",
 		"doctrine/doctrine-fixtures-bundle": "^3.3",
+		"friends-of-behat/mink": "^1.8",
+		"friends-of-behat/mink-browserkit-driver": "^1.4",
+		"friends-of-behat/mink-extension": "^2.4",
 		"friends-of-behat/symfony-extension": "^2.0",
 		"fzaninotto/faker": "^1.8",
 		"heroku/heroku-buildpack-php": "^176.0",
@@ -40,7 +43,8 @@
 		],
 		"phpunit": "vendor/bin/phpunit --exclude-group='disabled'",
 	    "phpstan": "vendor/bin/phpstan analyse -l 5 -c etc/phpstan/phpstan.neon src --quiet",
-	    "test": ["@phpstan", "@phpunit"]
+	    "behat": "vendor/bin/behat --config tests/Acceptance/Appto/behat.yml",
+	    "test": ["@phpstan", "@phpunit", "@behat"]
 	  },
 	"config" : {
 		"preferred-install" : {

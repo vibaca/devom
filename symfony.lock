@@ -17,15 +17,6 @@
     "behat/gherkin": {
         "version": "v4.6.2"
     },
-    "behat/mink": {
-        "version": "v1.8.1"
-    },
-    "behat/mink-browserkit-driver": {
-        "version": "v1.3.4"
-    },
-    "behat/mink-extension": {
-        "version": "2.3.1"
-    },
     "behat/mink-goutte-driver": {
         "version": "v1.2.1"
     },
@@ -134,6 +125,15 @@
     },
     "firebase/php-jwt": {
         "version": "v5.2.0"
+    },
+    "friends-of-behat/mink": {
+        "version": "v1.8.0"
+    },
+    "friends-of-behat/mink-browserkit-driver": {
+        "version": "v1.4.0"
+    },
+    "friends-of-behat/mink-extension": {
+        "version": "v2.4.0"
     },
     "friends-of-behat/symfony-extension": {
         "version": "2.0",
@@ -364,6 +364,9 @@
     "symfony/dependency-injection": {
         "version": "v4.3.2"
     },
+    "symfony/deprecation-contracts": {
+        "version": "v2.2.0"
+    },
     "symfony/doctrine-bridge": {
         "version": "v4.3.3"
     },
@@ -466,6 +469,9 @@
     "symfony/orm-pack": {
         "version": "v1.0.6"
     },
+    "symfony/polyfill-intl-grapheme": {
+        "version": "v1.20.0"
+    },
     "symfony/polyfill-intl-icu": {
         "version": "v1.17.0"
     },
@@ -483,6 +489,9 @@
     },
     "symfony/property-access": {
         "version": "v4.4.11"
+    },
+    "symfony/property-info": {
+        "version": "v5.1.8"
     },
     "symfony/proxy-manager-bridge": {
         "version": "v4.4.11"
@@ -531,6 +540,9 @@
     },
     "symfony/stopwatch": {
         "version": "v4.3.3"
+    },
+    "symfony/string": {
+        "version": "v5.1.8"
     },
     "symfony/translation": {
         "version": "3.3",

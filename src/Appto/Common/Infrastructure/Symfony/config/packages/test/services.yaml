@@ -1,5 +1,5 @@
 #framework:
-    #test: true
+#test: true
 
 services:
     _defaults:
@@ -7,4 +7,4 @@ services:
         autoconfigure: true
 
     Test\Acceptance\:
-        resource: '../tests/Acceptance'
+        resource: '%kernel.project_dir%/tests/Acceptance'
