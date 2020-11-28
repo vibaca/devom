@@ -27,6 +27,7 @@ pipelines:
            - docker run -d --name devom-php-ci devom-php
            - docker exec devom-php-ci composer phpstan
            - docker exec devom-php-ci composer phpunit
+           - docker exec devom-php-ci composer behat
   tags:
     '*':    # specify the tag
         - step:
