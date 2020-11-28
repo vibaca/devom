@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\Entity;
 
@@ -22,7 +23,7 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
      */
     public function getDailyDevotionals(string $planId): array
     {
-        $conn = $this->getEntityManager()->getConnection();
+        $conn = $this->registry->getConnection();
 
         $sql = "SELECT d.id, d.title, d.passage_text as passageText, 
                 d.passage_reference as passageReference, d.content, d.bible_reading as bibleReading, 
@@ -46,7 +47,7 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
 
     public function findDailyDevotional(string $planId, string $devotionalId): ?\stdClass
     {
-        $conn = $this->getEntityManager()->getConnection();
+        $conn = $this->registry->getConnection();
 
         $sql = "SELECT d.id, d.title, d.passage_text as passageText, 
                 d.passage_reference as passageReference, d.content, d.bible_reading as bibleReading, 
@@ -72,7 +73,7 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
 
     public function findByDevotionalId(string $devotionalId): array
     {
-        $conn = $this->getEntityManager()->getConnection();
+        $conn = $this->registry->getConnection();
 
         $sql = "SELECT y.id, y.year_value as year, y.title as title, y.cover_photo_url_value as coverPhotoUrl
                 FROM dev_yearly_plan y
@@ -90,7 +91,7 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
 
     public function findById(string $planId): ?\stdClass
     {
-        $conn = $this->getEntityManager()->getConnection();
+        $conn = $this->registry->getConnection();
 
         $sql = "SELECT y.id, y.year_value as year, y.title as title, y.cover_photo_url_value as coverPhotoUrl
                 FROM dev_yearly_plan y
@@ -100,13 +101,12 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
         $stmt->execute();
 
         $yearlyPlan =  $stmt->fetch(FetchMode::STANDARD_OBJECT);
-
         return $yearlyPlan ? $yearlyPlan : null;
     }
 
     public function findAll(): array
     {
-        $conn = $this->getEntityManager()->getConnection();
+        $conn = $this->registry->getConnection();
 
         $sql = "SELECT y.id, y.year_value as year, y.title as title, y.cover_photo_url_value as coverPhotoUrl
                 FROM dev_yearly_plan y";

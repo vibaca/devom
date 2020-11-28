@@ -5,8 +5,8 @@ namespace Appto\Devotional\Domain\Devotional;
 
 class DevotionalAlreadyExistsException extends \DomainException
 {
-    public function __construct(string $devotionalId)
+    public function __construct(string $id)
     {
-        parent::__construct(sprintf('Devotional <%s> already exists', $devotionalId));
+        parent::__construct(sprintf('Devotional <%s> already exists', $id));
     }
 }

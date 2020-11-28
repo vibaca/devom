@@ -1,8 +1,11 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Common\Domain\Url;
 
-class InvalidUrlException extends \InvalidArgumentException
+use Appto\Common\Domain\Exception\InvalidArgumentException;
+
+class InvalidUrlException extends \DomainException implements InvalidArgumentException
 {
     public function __construct(string $value)
     {

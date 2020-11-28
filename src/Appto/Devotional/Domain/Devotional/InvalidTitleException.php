@@ -1,13 +1,14 @@
 <?php
+declare(strict_types=1);
 
-namespace Appto\Devotional\Domain\Devotional\Exception;
+namespace Appto\Devotional\Domain\Devotional;
 
-use Appto\Common\Domain\Exception\DomainException;
+use Appto\Common\Domain\Exception\InvalidArgumentException;
 
-class InvalidTitleException extends DomainException
+class InvalidTitleException extends \DomainException implements InvalidArgumentException
 {
     public function __construct(string $value)
     {
-        parent::__construct("Invalid Title <$value>");
+        parent::__construct(sprintf('Invalid Title <%s>', $value));
     }
 }

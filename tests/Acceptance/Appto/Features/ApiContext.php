@@ -9,8 +9,8 @@ use Behat\Mink\Session;
 use Behat\MinkExtension\Context\RawMinkContext;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
-use Test\Common\Infrastructure\Mink\MinkHelper;
-use Test\Common\Infrastructure\Mink\MinkSessionRequestHelper;
+use Test\Acceptance\Appto\Mink\MinkHelper;
+use Test\Acceptance\Appto\Mink\MinkSessionRequestHelper;
 use RuntimeException;
 use Behat\Behat\Hook\Scope\BeforeFeatureScope;
 
@@ -19,34 +19,23 @@ class ApiContext extends RawMinkContext
     private $sessionHelper;
     private $minkSession;
     private $request;
-    private static $container;
+    private static $entityManager;
 
-    public function __construct(Session $minkSession)
+    public function __construct(Session $minkSession, EntityManagerInterface $entityManager)
     {
         $this->minkSession   = $minkSession;
         $this->sessionHelper = new MinkHelper($this->minkSession);
-        $this->request       = new MinkSessionRequestHelper(new MinkHelper($minkSession));
+        $this->request       = new MinkSessionRequestHelper($this->sessionHelper);
+        self::$entityManager = $entityManager;
     }
 
-    /**
-     * @BeforeSuite
-     */
-    public static function bootstrapSymfony()
-    {
-        if(self::$container)
-            return;
-        $kernel = new Kernel('test', true);
-        $kernel->boot();
-        self::$container = $kernel->getContainer();
-    }
 
     /** @BeforeFeature */
     public static function setupFeature(BeforeFeatureScope $scope)
     {
-        /** @var EntityManagerInterface $em */
-        $em = self::$container->get('doctrine')->getManager();
-        $meta = $em->getMetadataFactory()->getAllMetadata();
-        $tool = new SchemaTool($em);
+        self::$entityManager->clear();
+        $meta = self::$entityManager->getMetadataFactory()->getAllMetadata();
+        $tool = new SchemaTool(self::$entityManager);
         $tool->dropSchema($meta);
         $tool->createSchema($meta);
     }

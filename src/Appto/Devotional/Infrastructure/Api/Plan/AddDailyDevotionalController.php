@@ -42,18 +42,6 @@ class AddDailyDevotionalController extends AbstractController
      *                  format="uuid"
      *              )
      *      ),
-     *     @OA\Response(
-     *          response=200,
-     *          description="Success"
-     *     ),
-     *     @OA\Response(
-     *          response=409,
-     *          description="Conflict"
-     *     ),
-     *     @OA\Response(
-     *          response=404,
-     *          description="Not Found"
-     *     ),
      *    @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -69,6 +57,18 @@ class AddDailyDevotionalController extends AbstractController
      *                 example={"devotionalId": "848de040-95ef-4636-9cc6-c2b3d7beaf55", "day": 1}
      *             )
      *         )
+     *     ),
+     *     @OA\Response(
+     *          response=200,
+     *          description="Success"
+     *     ),
+     *     @OA\Response(
+     *          response=404,
+     *          description="Not Found"
+     *     ),
+     *     @OA\Response(
+     *          response=409,
+     *          description="Conflict"
      *     )
      * )
      */

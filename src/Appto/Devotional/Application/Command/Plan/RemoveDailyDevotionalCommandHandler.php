@@ -1,11 +1,12 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Command\Plan;
 
 use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Common\Application\Command\CommandHandler;
+use Appto\Devotional\Domain\Plan\PlanNotFoundException;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
-use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class RemoveDailyDevotionalCommandHandler implements CommandHandler
 {
@@ -19,11 +20,10 @@ class RemoveDailyDevotionalCommandHandler implements CommandHandler
     public function __invoke(RemoveDailyDevotionalCommand $command) : void
     {
         $yearlyPlan = $this->yearlyPlanRepository->find($command->planId());
-        if(!$yearlyPlan)
-        {
-            throw new ConflictHttpException();
+        if(!$yearlyPlan) {
+            throw new PlanNotFoundException($command->planId());
         }
 
-        $yearlyPlan->removeLastDailyDevotional(new DevotionalId($command->devotionalId()));
+        $yearlyPlan->removeDailyDevotional(new DevotionalId($command->devotionalId()));
     }
 }

@@ -9,6 +9,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
 
@@ -32,16 +33,24 @@ class CreateDevotionalController extends AbstractController
      *     summary="Create Devotional",
      *     description="Create devotional",
      *     operationId="addDevotional",
-     *     @OA\Response(
-     *          response=200,
-     *          description="Success"
-     *     ),
      *     @OA\RequestBody(
      *          request="Devotional",
      *          description="Devotional object",
      *          required=true,
      *          @OA\JsonContent(ref="#/components/schemas/DevotionalView")
-     *      )
+     *      ),
+     *     @OA\Response(
+     *          response=201,
+     *          description="Created"
+     *     ),
+     *     @OA\Response(
+     *          response=400,
+     *          description="Bad request"
+     *     ),
+     *     @OA\Response(
+     *          response=409,
+     *          description="Conflict"
+     *     )
      * )
      */
     public function create(Request $request, MessageBusInterface $commandBus)
@@ -56,21 +65,21 @@ class CreateDevotionalController extends AbstractController
             || empty($body->publisherId) || !is_string($body->publisherId)
             || (isset($body->topics) && !is_array($body->topics))
         ){
-            throw new \InvalidArgumentException("Invalid request");
+            throw new BadRequestHttpException("Bad request");
         }
 
         $commandBus->dispatch(new CreateDevotionalCommand(
             $body->id,
             $body->title,
             $body->content,
-            $body->bibleReading,
-            $body->audioUrl,
+            isset($body->bibleReading) ? $body->bibleReading : null,
+            isset($body->audioUrl) ? $body->audioUrl : null,
             $body->authorId,
             $body->publisherId,
-            $body->passage
+            isset($body->passage)
                 ? new PassageView($body->passage->text, $body->passage->reference)
                 : null,
-            $body->topics
+            isset($body->topics) ? $body->topics : null
         ));
 
         return new Response(null, Response::HTTP_CREATED);

@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
@@ -17,7 +17,7 @@ use Appto\Devotional\Application\Query\Plan\GetYearlyPlanDevotionalsQuery;
  *     "/yearly-plans", name="yearly-plans_"
  * )
  */
-class GetYearlyPlanDailyDevotionalsController extends AbstractController
+class GetDailyDevotionalsController extends AbstractController
 {
     /**
      * @Route(
@@ -56,7 +56,7 @@ class GetYearlyPlanDailyDevotionalsController extends AbstractController
      *     )
      * )
      */
-    public function getDailyDevotionals(Request $request, QueryBus $queryBus, string $id)
+    public function getDailyDevotionals(string $id, QueryBus $queryBus)
     {
         return new JsonResponse($queryBus->query(new GetYearlyPlanDevotionalsQuery($id)), Response::HTTP_OK);
     }

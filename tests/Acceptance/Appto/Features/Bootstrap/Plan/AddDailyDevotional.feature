@@ -1,5 +1,6 @@
+@plan @add-daily-devotional
 Feature: Add Daily Devotional
-  In order to get Daily Devotionals on the platform
+  In order to add Daily Devotionals on the platform
   As a reader
   I want to see the Yearly Devotionals ordered descendant by Day
 
@@ -117,7 +118,7 @@ Feature: Add Daily Devotional
   """
     Then the response status code should be 409
 
-  Scenario: A valid Daily Devotional, Conflicts when the day is not a yearly day
+  Scenario: An invalid YearlyDay
     Given I send a POST request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals" with body:
   """
   {
@@ -125,14 +126,14 @@ Feature: Add Daily Devotional
     "day": 367
   }
   """
-    Then the response status code should be 409
+    Then the response status code should be 400
 
   Scenario: A valid Daily Devotional with a non existing plan
     Given I send a POST request to "/yearly-plans/e2aba724-ab76-4cc1-ae9b-71ca39abb27f/devotionals" with body:
   """
   {
     "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
-    "day": 2
+    "day": 1
   }
   """
     Then the response status code should be 404

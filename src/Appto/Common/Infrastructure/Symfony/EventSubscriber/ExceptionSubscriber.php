@@ -15,10 +15,12 @@ use Symfony\Component\HttpKernel\KernelEvents;
 final class ExceptionSubscriber implements EventSubscriberInterface
 {
     private $exceptionHandler;
+    private $environment;
 
     public function __construct(ExceptionsHttpStatusCodeMapping $exceptionHandler)
     {
         $this->exceptionHandler = $exceptionHandler;
+        $this->environment = 'env';
     }
 
     public static function getSubscribedEvents(): array
@@ -29,7 +31,6 @@ final class ExceptionSubscriber implements EventSubscriberInterface
     public function onKernelException(GetResponseForExceptionEvent $event): void
     {
         $exception      = $event->getException();
-        var_dump(get_class($exception));
         $event->setResponse($this->createResponseFromErrorException($exception));
     }
 
@@ -37,9 +38,19 @@ final class ExceptionSubscriber implements EventSubscriberInterface
     {
         $statusCode = $this->exceptionHandler->statusCode($exception);
         $data = [
-            'code'    => $statusCode,
+            'type'    => (new \ReflectionClass($exception))->getShortName(),
             'message' => $exception->getMessage(),
         ];
+
+        if ('dev'===$this->environment){
+            $data['meta'] = [
+              'file' =>  $exception->getFile(),
+              'line' =>  $exception->getLine(),
+              'trace' =>  $exception->getTraceAsString(),
+//              'original_class' =>  $exception->getOriginalClassName(),
+              'code' =>  $exception->getCode(),
+            ];
+        }
 
         return new JsonResponse($data, $statusCode);
     }

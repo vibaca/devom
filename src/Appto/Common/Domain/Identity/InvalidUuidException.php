@@ -3,7 +3,9 @@ declare(strict_types=1);
 
 namespace Appto\Common\Domain\Identity;
 
-class InvalidUuidException extends \InvalidArgumentException
+use Appto\Common\Domain\Exception\InvalidArgumentException;
+
+class InvalidUuidException extends \DomainException implements InvalidArgumentException
 {
     public function __construct(string $value)
     {

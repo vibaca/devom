@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Devotional\Domain\Plan;
 
@@ -35,14 +36,14 @@ class YearlyPlan
         $this->dailyDevotionals = new ArrayCollection();
     }
 
-    public function addDailyDevotional(DevotionalId $devotionalId, int $day) : void
+    public function addDailyDevotional(DevotionalId $devotionalId, int $day): void
     {
         $dailyDevotional = new DailyDevotional($devotionalId, new YearlyDay($this->year, $day));
         $this->assertDailyDevotional($dailyDevotional);
         $this->dailyDevotionals->add($dailyDevotional);
     }
 
-    private function assertDailyDevotional(DailyDevotional $dailyDevotional) : void
+    private function assertDailyDevotional(DailyDevotional $dailyDevotional): void
     {
         $this->assertDay($dailyDevotional);
 
@@ -65,12 +66,13 @@ class YearlyPlan
         }
     }
 
-    public function removeLastDailyDevotional(DevotionalId $devotionalId) : void
+    public function removeDailyDevotional(DevotionalId $devotionalId): void
     {
+        /** @var DailyDevotional $dailyDevotional */
         $dailyDevotional = $this->dailyDevotionals()->last();
 
-        if (!$dailyDevotional) {
-            return;
+        if (false === $dailyDevotional) {
+            throw new DailyDevotionalNotFoundException((string)$devotionalId);
         }
 
         if ($dailyDevotional->devotionalId()->equals($devotionalId)) {
@@ -78,32 +80,44 @@ class YearlyPlan
             return;
         }
 
+        $dailyDevotional = $this->dailyDevotional($devotionalId);
         throw new CannotRemoveDevotionalDoesNotTheLastException($dailyDevotional->devotionalId());
     }
 
-    public function doctrinePostLoad() : void
+    private function dailyDevotional(DevotionalId $devotionalId): DailyDevotional
     {
-        if($this->coverPhotoUrl instanceof Nullable && $this->coverPhotoUrl->isNull()){
-            $this->coverPhotoUrl =  null;
+        foreach ($this->dailyDevotionals as $dailyDevotional) {
+            if ($dailyDevotional->devotionalId()->equals($devotionalId)) {
+                return $dailyDevotional;
+            }
+        }
+
+        throw new DailyDevotionalNotFoundException((string)$devotionalId);
+    }
+
+    public function doctrinePostLoad(): void
+    {
+        if ($this->coverPhotoUrl instanceof Nullable && $this->coverPhotoUrl->isNull()) {
+            $this->coverPhotoUrl = null;
         }
     }
 
-    public function id() : PlanId
+    public function id(): PlanId
     {
         return $this->id;
     }
 
-    public function year() : Year
+    public function year(): Year
     {
         return $this->year;
     }
 
-    public function title() : Title
+    public function title(): Title
     {
         return $this->title;
     }
 
-    public function coverPhotoUrl() : ?Url
+    public function coverPhotoUrl(): ?Url
     {
         return $this->coverPhotoUrl;
     }
@@ -111,12 +125,12 @@ class YearlyPlan
     /**
      * @return DailyDevotional[]|Collection
      */
-    public function dailyDevotionals() : Collection
+    public function dailyDevotionals(): Collection
     {
         return $this->dailyDevotionals;
     }
 
-    public function status() : PlanStatus
+    public function status(): PlanStatus
     {
         return $this->status;
     }

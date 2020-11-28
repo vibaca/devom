@@ -1,8 +1,10 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Query\Devotional;
 
 use Appto\Common\Application\Query\QueryHandler;
+use Appto\Devotional\Domain\Devotional\DevotionalNotFoundException;
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Devotional\DevotionalViewRepository;
 
@@ -17,6 +19,10 @@ class GetDevotionalQueryHandler implements QueryHandler
 
     public function __invoke(GetDevotionalQuery $query): DevotionalView
     {
-        return $this->repository->get($query->devotionalId());
+        $devotional = $this->repository->find($query->devotionalId());
+        if(!$devotional){
+            throw new DevotionalNotFoundException($query->devotionalId());
+        }
+        return $devotional;
     }
 }

@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
@@ -31,6 +31,12 @@ class CreateYearlyPlanController extends AbstractController
      *     summary="Create YearlyPlan",
      *     description="Create YearlyPlan",
      *     operationId="CreateYearlyPlan",
+     *     @OA\RequestBody(
+     *          request="YearlyPlan",
+     *          description="YearlyPlan object",
+     *          required=true,
+     *          @OA\JsonContent(ref="#/components/schemas/YearlyPlanView")
+     *      ),
      *     @OA\Response(
      *          response=200,
      *          description="Success"
@@ -42,13 +48,7 @@ class CreateYearlyPlanController extends AbstractController
      *     @OA\Response(
      *         response=409,
      *         description="Conflict"
-     *     ),
-     *     @OA\RequestBody(
-     *          request="YearlyPlan",
-     *          description="YearlyPlan object",
-     *          required=true,
-     *          @OA\JsonContent(ref="#/components/schemas/YearlyPlanView")
-     *      )
+     *     )
      * )
      */
     public function create(Request $request, MessageBusInterface $commandBus)
@@ -61,7 +61,7 @@ class CreateYearlyPlanController extends AbstractController
             $body->coverPhotoUrl
         ));
 
-        return new Response(null, Response::HTTP_OK);
+        return new Response(null, Response::HTTP_CREATED);
     }
 
 }

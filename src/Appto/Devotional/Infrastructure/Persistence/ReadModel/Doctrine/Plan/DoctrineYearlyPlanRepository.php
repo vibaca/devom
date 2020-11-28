@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan;
 
@@ -9,7 +10,6 @@ use Appto\Devotional\View\Plan\YearlyPlanView;
 use Appto\Devotional\View\Plan\YearlyPlanViewAssembler;
 use Appto\Devotional\View\Plan\DailyDevotionalViewAssembler;
 use Appto\Devotional\View\Plan\YearlyPlanViewRepository;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
 {
@@ -47,8 +47,7 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
     }
 
     /**
-     * @param Filter $filter
-     * @return array
+     * @return YearlyPlanView[]
      */
     public function findByFilter(Filter $filter): array
     {
