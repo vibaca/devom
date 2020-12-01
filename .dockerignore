@@ -19,5 +19,6 @@ build/
 var
 vendor/*
 docker
-data
+!docker/php
+tests/_data
 
