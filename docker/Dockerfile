@@ -11,7 +11,6 @@ RUN apk --update upgrade \
         bcmath \
         opcache \
         intl \
-#        pdo_mysql \
         pgsql \
         pdo_pgsql \
     && docker-php-ext-enable \
