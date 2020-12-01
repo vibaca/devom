@@ -44,7 +44,3 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get remove --purge -y \
     apt-get autoclean -y && \
     apt-get --purge autoremove -y && \
     rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
-   
-#EXPOSE 9000
-
-#COPY etc/infrastructure/php/ /usr/local/etc/php/
