@@ -3,7 +3,7 @@
 	"license" : "proprietary",
 	"prefer-stable": true,
 	"require" : {
-		"php": "~7.3.0",
+		"php": "~7.4",
 		"ext-ctype": "*",
 		"ext-iconv": "*",
 		"appto/php-value-objects": "0.5.*",

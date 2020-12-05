@@ -1,12 +1,11 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
@@ -48,7 +47,7 @@ class RemoveYearlyPlanController extends AbstractController
      *     )
      * )
      */
-    public function remove(Request $request, MessageBusInterface $commandBus, string $id)
+    public function remove(string $id, MessageBusInterface $commandBus)
     {
         $commandBus->dispatch(new RemoveYearlyPlanCommand(
             $id

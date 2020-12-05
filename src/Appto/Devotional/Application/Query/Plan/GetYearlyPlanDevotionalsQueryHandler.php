@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace Appto\Devotional\Application\Query\Plan;
 
 use Appto\Common\Application\Query\QueryHandler;
-use Appto\Devotional\Domain\Plan\PlanNotFoundException;
 use Appto\Devotional\View\Plan\DailyDevotionalView;
 use Appto\Devotional\View\Plan\YearlyPlanViewRepository;
 
@@ -22,10 +21,7 @@ class GetYearlyPlanDevotionalsQueryHandler implements QueryHandler
      */
     public function __invoke(GetYearlyPlanDevotionalsQuery $query): array
     {
-        $yearlyPlan = $this->repository->find($query->planId());
-        if(!$yearlyPlan){
-            throw new PlanNotFoundException($query->planId());
-        }
+        $yearlyPlan = $this->repository->get($query->planId());
 
         return $this->repository->dailyDevotionals($query->planId());
     }

@@ -1,9 +1,8 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Test\Acceptance\Appto\Features;
 
-use Appto\Common\Infrastructure\Symfony\Kernel;
 use Behat\Gherkin\Node\PyStringNode;
 use Behat\Mink\Session;
 use Behat\MinkExtension\Context\RawMinkContext;
@@ -28,7 +27,6 @@ class ApiContext extends RawMinkContext
         $this->request       = new MinkSessionRequestHelper($this->sessionHelper);
         self::$entityManager = $entityManager;
     }
-
 
     /** @BeforeFeature */
     public static function setupFeature(BeforeFeatureScope $scope)

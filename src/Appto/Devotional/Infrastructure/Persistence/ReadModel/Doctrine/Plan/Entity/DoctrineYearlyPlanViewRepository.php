@@ -30,12 +30,9 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
                 d.audio_url_value as \"audioUrl\", d.author_id as \"authorId\", d.publisher_id as \"publisherId\", 
                 d.topics, d.status, dd.day 
                 FROM dev_yearly_plan y
-                JOIN dev_yearly_plan_daily_devotionals yd
-                ON y.id = yd.plan_id
-                JOIN dev_daily_devotional dd
-                ON dd.entity_id = yd.daily_devotional_id
-                LEFT JOIN dev_devotional d
-                ON d.id = dd.devotional_id
+                JOIN dev_yearly_plan_daily_devotionals yd ON y.id = yd.plan_id
+                JOIN dev_daily_devotional dd ON dd.entity_id = yd.daily_devotional_id
+                LEFT JOIN dev_devotional d ON d.id = dd.devotional_id
                 WHERE y.id = ?
                 ORDER BY dd.day desc";
         $stmt = $conn->prepare($sql);

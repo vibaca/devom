@@ -5,7 +5,6 @@ namespace Appto\Devotional\Application\Command\Plan;
 
 use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Common\Application\Command\CommandHandler;
-use Appto\Devotional\Domain\Plan\PlanNotFoundException;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
 
 class RemoveDailyDevotionalCommandHandler implements CommandHandler
@@ -19,10 +18,7 @@ class RemoveDailyDevotionalCommandHandler implements CommandHandler
 
     public function __invoke(RemoveDailyDevotionalCommand $command) : void
     {
-        $yearlyPlan = $this->yearlyPlanRepository->find($command->planId());
-        if(!$yearlyPlan) {
-            throw new PlanNotFoundException($command->planId());
-        }
+        $yearlyPlan = $this->yearlyPlanRepository->get($command->planId());
 
         $yearlyPlan->removeDailyDevotional(new DevotionalId($command->devotionalId()));
     }
