@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Devotional\View\Devotional;
 
@@ -113,4 +114,53 @@ class DevotionalView implements View
         $this->status = $status;
     }
 
+    public function id(): string
+    {
+        return $this->id;
+    }
+
+    public function title(): string
+    {
+        return $this->title;
+    }
+
+    public function passage(): PassageView
+    {
+        return $this->passage;
+    }
+
+    public function content(): string
+    {
+        return $this->content;
+    }
+
+    public function bibleReading(): ?string
+    {
+        return $this->bibleReading;
+    }
+
+    public function audioUrl(): ?string
+    {
+        return $this->audioUrl;
+    }
+
+    public function authorId(): string
+    {
+        return $this->authorId;
+    }
+
+    public function publisherId(): string
+    {
+        return $this->publisherId;
+    }
+
+    public function topics(): array
+    {
+        return $this->topics;
+    }
+
+    public function status(): int
+    {
+        return $this->status;
+    }
 }

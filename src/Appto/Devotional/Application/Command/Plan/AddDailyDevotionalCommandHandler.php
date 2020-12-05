@@ -5,26 +5,30 @@ namespace Appto\Devotional\Application\Command\Plan;
 
 use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Common\Application\Command\CommandHandler;
-use Appto\Devotional\Domain\Plan\PlanNotFoundException;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
+use Appto\Devotional\View\Devotional\DevotionalViewRepository;
 
 class AddDailyDevotionalCommandHandler implements CommandHandler
 {
-    private $yearlyPlanRepository;
+    private YearlyPlanRepository $yearlyPlanRepository;
+    private DevotionalViewRepository $devotionalRepository;
 
-    public function __construct(YearlyPlanRepository $yearlyPlanRepository)
-    {
+    public function __construct(
+        YearlyPlanRepository $yearlyPlanRepository,
+        DevotionalViewRepository $devotionalRepository
+    ) {
         $this->yearlyPlanRepository = $yearlyPlanRepository;
+        $this->devotionalRepository = $devotionalRepository;
     }
 
-    public function __invoke(AddDailyDevotionalCommand $command) : void
+    public function __invoke(AddDailyDevotionalCommand $command): void
     {
-        $yearlyPlan = $this->yearlyPlanRepository->find($command->planId());
-        if(!$yearlyPlan) {
-            throw new PlanNotFoundException($command->planId());
-        }
+        $yearlyPlan = $this->yearlyPlanRepository->get($command->planId());
 
-        $yearlyPlan->addDailyDevotional(new DevotionalId($command->devotionalId()), $command->day());
+        $devotional = $this->devotionalRepository->get($command->devotionalId());
+
+        $yearlyPlan->addDailyDevotional(new DevotionalId($devotional->id()), $command->day());
+
         $this->yearlyPlanRepository->save($yearlyPlan);
     }
 }

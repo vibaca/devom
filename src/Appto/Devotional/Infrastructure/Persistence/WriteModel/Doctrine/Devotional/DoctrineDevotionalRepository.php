@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional;
 
@@ -7,9 +8,9 @@ use Appto\Common\Domain\EventSource\AggregateFactory\AggregateFactory;
 use Appto\Common\Domain\EventSource\EventSourcingRepository;
 use Appto\Common\Domain\EventStore\EventStore;
 use Appto\Devotional\Domain\Devotional\Devotional;
+use Appto\Devotional\Domain\Devotional\DevotionalNotFoundException;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
 use Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Entity\DoctrineDevotionalEntityRepository;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class DoctrineDevotionalRepository extends EventSourcingRepository implements DevotionalRepository
 {
@@ -21,7 +22,8 @@ class DoctrineDevotionalRepository extends EventSourcingRepository implements De
         EventBus $eventBus,
         AggregateFactory $aggregateFactory,
         array $eventStreamDecorators = []
-    ) {
+    )
+    {
         $this->repository = $doctrineRepository;
         parent::__construct(
             $eventStore,
@@ -32,27 +34,32 @@ class DoctrineDevotionalRepository extends EventSourcingRepository implements De
         );
     }
 
-    public function find(string $devotionalId): ?Devotional {
+    public function find(string $id): ?Devotional
+    {
         /** @var null|Devotional $devotional */
-        $devotional = $this->repository->find($devotionalId);
+        $devotional = $this->repository->find($id);
         return $devotional;
     }
 
-    public function get(string $devotionalId): Devotional {
-        $object = $this->find($devotionalId);
-        if (is_null($object)) {
-            throw new NotFoundHttpException();
+    public function get(string $id): Devotional
+    {
+        /** @var null|Devotional $devotional */
+        $devotional = $this->repository->find($id);
+        if (!$devotional){
+            throw new DevotionalNotFoundException($id);
         }
 
-        return $object;
+        return $devotional;
     }
 
-    public function save(Devotional $devotional): void {
+    public function save(Devotional $devotional): void
+    {
         $this->store($devotional);
         $this->repository->save($devotional);
     }
 
-    public function remove(Devotional $devotional): void {
+    public function remove(Devotional $devotional): void
+    {
         $this->repository->remove($devotional);
     }
 }

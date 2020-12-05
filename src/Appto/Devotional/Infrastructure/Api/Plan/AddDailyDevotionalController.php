@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
@@ -59,7 +59,7 @@ class AddDailyDevotionalController extends AbstractController
      *         )
      *     ),
      *     @OA\Response(
-     *          response=200,
+     *          response=201,
      *          description="Success"
      *     ),
      *     @OA\Response(
@@ -82,7 +82,7 @@ class AddDailyDevotionalController extends AbstractController
             $body->day
         ));
 
-        return new JsonResponse(null, Response::HTTP_OK);
+        return new JsonResponse(null, Response::HTTP_CREATED);
     }
 
 }

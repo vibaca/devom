@@ -11,7 +11,7 @@ use Appto\Devotional\View\Devotional\PassageView;
 
 class DoctrineDailyDevotionalViewAssembler implements DailyDevotionalViewAssembler
 {
-    public function assemble($dailyDevotional): DailyDevotionalView
+    public function assemble(\stdClass $dailyDevotional): DailyDevotionalView
     {
         return new DailyDevotionalView(
             new DevotionalView(
@@ -37,9 +37,7 @@ class DoctrineDailyDevotionalViewAssembler implements DailyDevotionalViewAssembl
     private function assembleTopicIds(array $topics): array
     {
         return array_map(
-            function (string $topicId) {
-                return $topicId;
-            },
+            fn(string $topicId) => $topicId,
             $topics
         );
     }

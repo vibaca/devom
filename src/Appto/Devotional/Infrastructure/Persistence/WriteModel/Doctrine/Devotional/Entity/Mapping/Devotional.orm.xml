@@ -18,6 +18,7 @@
         <lifecycle-callbacks>
             <lifecycle-callback type="postLoad" method="doctrinePostLoad"/>
             <lifecycle-callback type="prePersist" method="doctrinePrePersist"/>
+            <lifecycle-callback type="preUpdate" method="doctrinePrePersist"/>
         </lifecycle-callbacks>
     </entity>
 </doctrine-mapping>

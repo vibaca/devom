@@ -11,8 +11,6 @@ use Symfony\Component\Routing\Annotation\Route;
 use OpenApi\Annotations as OA;
 use Appto\Devotional\Application\Query\Devotional\GetDevotionalQuery;
 
-
-
 /**
  * @Route(
  *     "/devotionals", name="devotional_"

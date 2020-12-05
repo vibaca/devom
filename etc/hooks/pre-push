@@ -31,7 +31,8 @@ then
 fi
 
 echo -e "* Checking pre push conditions ('test' composer task)…${YELLOW}"
-composer test > /dev/null
+#docker exec -it devom-php composer test > /dev/null
+docker exec -i devom-php composer test
 canPush=$?
 
 if [ $canPush -ne 0 ]

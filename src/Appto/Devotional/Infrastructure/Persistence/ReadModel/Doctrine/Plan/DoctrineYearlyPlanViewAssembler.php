@@ -8,7 +8,7 @@ use Appto\Devotional\View\Plan\YearlyPlanViewAssembler;
 
 class DoctrineYearlyPlanViewAssembler implements YearlyPlanViewAssembler
 {
-    public function assemble($yearlyPlan): YearlyPlanView
+    public function assemble(\stdClass $yearlyPlan): YearlyPlanView
     {
         $view = new YearlyPlanView(
             $yearlyPlan->id,

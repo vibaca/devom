@@ -5,7 +5,7 @@ Feature: Create a new Devotional
   I want to create a new devotional
 
   Scenario: A valid non existing devotional
-    Given I send a POST request to "/devotionals" with body:
+    When I send a POST request to "/devotionals" with body:
     """
     {
       "id": "07735589-e799-458c-af99-27b38d97b458",
@@ -51,7 +51,7 @@ Feature: Create a new Devotional
     """
 
   Scenario: A valid existing Devotional, Conflict with duplicated id
-    Given I send a POST request to "/devotionals" with body:
+    When I send a POST request to "/devotionals" with body:
     """
     {
       "id": "07735589-e799-458c-af99-27b38d97b458",
@@ -75,7 +75,7 @@ Feature: Create a new Devotional
 
 
   Scenario Outline: An invalid Devotional
-    Given I send a POST request to "/devotionals" with body:
+    When I send a POST request to "/devotionals" with body:
     """
     {
       "id": <id>,
