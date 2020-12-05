@@ -90,7 +90,7 @@ build-update:
 
 restart: ## restart your containers
 	make stop
-	@docker-compose up --build -d
+	@docker-compose -f docker/docker-compose.yaml up --build -d
 
 make sh:
 	@docker exec -it devom-php sh
