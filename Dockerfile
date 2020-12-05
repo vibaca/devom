@@ -1,21 +1,16 @@
-FROM php:7.3.12-fpm-stretch
+FROM php:7.4.11-fpm-alpine3.12
 
 ARG SSH_PRIVATE_KEY
 
 WORKDIR /app
 
-RUN apt-get clean && apt-get update && apt-get install -y --no-install-recommends \
-	git	\
-	unzip	\
-	libxml2-dev	\
-	openssh-client	\
-	libpq-dev
-	
-RUN docker-php-ext-install -j$(nproc) \
+RUN apk --update upgrade \
+    && apk add --no-cache autoconf automake make gcc g++ icu-dev openssh-client \
+    && docker-php-ext-install -j$(nproc) \
+        opcache \
         intl \
-        pgsql \
-        pdo_pgsql
-
+    && docker-php-ext-enable \
+        opcache
 
 RUN mkdir /root/.ssh/ \
     && echo "${SSH_PRIVATE_KEY}" > /root/.ssh/id_rsa \
@@ -25,8 +20,9 @@ RUN mkdir /root/.ssh/ \
     && touch /root/.ssh/known_hosts \
     && ssh-keyscan bitbucket.org > /root/.ssh/known_hosts
 
-COPY . ./
 RUN echo "Host bitbucket.org\n\tStrictHostKeyChecking no\n" >> /root/.ssh/config
+
+COPY . ./
 
 RUN mkdir -p /app/var/cache
 RUN mkdir -p /app/var/logs
@@ -37,10 +33,3 @@ ENV COMPOSER_ALLOW_SUPERUSER 1
 
 ARG SYMFONY_SKIP_REGISTRATION=1
 RUN composer install --optimize-autoloader --no-progress && composer clear-cache
-
-RUN DEBIAN_FRONTEND=noninteractive apt-get remove --purge -y \
-    autoconf \
-    g++ && \
-    apt-get autoclean -y && \
-    apt-get --purge autoremove -y && \
-    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
