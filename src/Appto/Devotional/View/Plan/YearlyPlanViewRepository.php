@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Devotional\View\Plan;
 
@@ -11,16 +12,11 @@ interface YearlyPlanViewRepository
 
     public function dailyDevotional(string $planId, string $devotionalId): ?DailyDevotionalView;
 
-    /**
-     * @return YearlyPlanView[]
-     */
-    public function findByFilter(Filter $filter): array;
-
     public function find(string $id): ?YearlyPlanView;
     public function get(string $id): YearlyPlanView;
 
     /**
      * @return YearlyPlanView[]
      */
-    public function all(): array;
+    public function all(SearchCriteria $criteria): array;
 }

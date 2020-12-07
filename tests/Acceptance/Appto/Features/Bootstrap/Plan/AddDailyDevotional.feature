@@ -67,7 +67,6 @@ Feature: Add Daily Devotional
     Then the response status code should be 404
 
 
-
   Scenario: An existing Devotional
     When I send a POST request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals" with body:
     """
@@ -103,7 +102,6 @@ Feature: Add Daily Devotional
     """
 
 
-
   Scenario: An existing Daily Devotional, Conflicts when the devotional already exists
     When I send a POST request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals" with body:
     """
@@ -115,49 +113,45 @@ Feature: Add Daily Devotional
     Then the response status code should be 409
 
 
-
   Scenario: An existing Daily Devotional, Conflicts when there is a devotional in this day
     When I send a POST request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals" with body:
-  """
-  {
-    "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
-    "day": 1
-  }
-  """
+    """
+    {
+      "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
+      "day": 1
+    }
+    """
     Then the response status code should be 409
-
 
 
   Scenario: A non next Daily Devotional, Conflicts when the day is not the next day
     When I send a POST request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals" with body:
-  """
-  {
-    "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
-    "day": 3
-  }
-  """
+    """
+    {
+      "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
+      "day": 3
+    }
+    """
     Then the response status code should be 409
-
 
 
   Scenario: An invalid YearlyDay
     When I send a POST request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals" with body:
-  """
-  {
-    "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
-    "day": 367
-  }
-  """
+    """
+    {
+      "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
+      "day": 367
+    }
+    """
     Then the response status code should be 400
-
 
 
   Scenario: A non existing plan
     When I send a POST request to "/yearly-plans/e2aba724-ab76-4cc1-ae9b-71ca39abb27f/devotionals" with body:
-  """
-  {
-    "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
-    "day": 1
-  }
-  """
+    """
+    {
+      "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
+      "day": 1
+    }
+    """
     Then the response status code should be 404

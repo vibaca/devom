@@ -1,18 +1,12 @@
 services:
-    # default configuration for services in *this* file
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
 
     Appto\Taxonomy\Application\Command\:
-        resource: '%kernel.project_dir%/src/Appto/Taxonomy/Application/Command/**/*CommandHandler.php'
-        autoconfigure: true
-#        public: true
-        tags:
-            - { name: messenger.message_handler, bus: command.bus }
+        resource: '%kernel.project_dir%/src/Appto/Taxonomy/Application/Command/**/*'
+        exclude: '%kernel.project_dir%/src/Appto/Taxonomy/Application/Command/**/*Request.php'
 
-    Appto\Taxonomy\Application\Query\Category\:
-        resource: '%kernel.project_dir%/src/Appto/Taxonomy/Application/Query/Category/*QueryHandler.php'
-        autoconfigure: false
-        tags:
-            - { name: messenger.message_handler, bus: query.bus }
+    Appto\Taxonomy\Application\Query\:
+        resource: '%kernel.project_dir%/src/Appto/Taxonomy/Application/Query/**/*'
+        exclude: '%kernel.project_dir%/src/Appto/Taxonomy/Application/Query/**/*Request.php'

@@ -1,17 +1,8 @@
 framework:
     messenger:
         # The bus that is going to be injected when injecting MessageBusInterface
-        default_bus: command.bus
+#        default_bus: event.bus
         buses:
-            command.bus:
-                middleware:
-                    - 'Appto\Common\Infrastructure\Symfony\Messenger\FailureCatcherMiddleware'
-                    - validation
-                    - doctrine_transaction
-            query.bus:
-                middleware:
-                    - 'Appto\Common\Infrastructure\Symfony\Messenger\FailureCatcherMiddleware'
-#                    - validation
             event.bus:
                 default_middleware: allow_no_handlers
                 middleware:
@@ -29,11 +20,3 @@ framework:
         routing:
             # Route your messages to the transports
             # 'App\Message\YourMessage': async
-
-services:
-    # default configuration for services in *this* file
-    _defaults:
-        autowire: true      # Automatically injects dependencies in your services.
-        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
-
-    Appto\Common\Infrastructure\Symfony\Messenger\FailureCatcherMiddleware: ~

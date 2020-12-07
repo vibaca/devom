@@ -35,9 +35,9 @@ Feature: Get Daily Devotional
     """
 
 
-#  Scenario: A non existing Daily Devotional
-#    When I send a "GET" request to "/yearly-plans/177ba35f-535f-4372-9884-fa9629893513/devotionals/eaf51dbd-3bee-4f11-8c6e-725d6b007fb4"
-#    Then the response status code should be 404
+  Scenario: A non existing Daily Devotional
+    When I send a "GET" request to "/yearly-plans/177ba35f-535f-4372-9884-fa9629893513/devotionals/eaf51dbd-3bee-4f11-8c6e-725d6b007fb4"
+    Then the response status code should be 404
 
 
   Scenario: An existing Daily Devotional

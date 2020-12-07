@@ -3,14 +3,12 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Devotional;
 
-use Appto\Common\Infrastructure\Symfony\Messenger\QueryBus;
-use Appto\Devotional\Application\Command\Devotional\RemoveDevotionalCommand;
-use Appto\Devotional\Application\Query\Plan\ListYearlyPlanQuery;
+use Appto\Devotional\Application\Command\Devotional\RemoveDevotional;
+use Appto\Devotional\Application\Command\Devotional\RemoveDevotionalRequest;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
@@ -57,19 +55,10 @@ class RemoveDevotionalController extends AbstractController
      *     )
      * )
      */
-    public function remove(string $id, MessageBusInterface $commandBus, QueryBus $queryBus)
+    public function remove(string $id, RemoveDevotional $removeDevotional)
     {
-        $yearlyPlans = $queryBus->query(new ListYearlyPlanQuery($id));
-
-        if($yearlyPlans) {
-            return new JsonResponse(null, Response::HTTP_CONFLICT);
-        }
-
-        $commandBus->dispatch(new RemoveDevotionalCommand(
-            $id
-        ));
+        $removeDevotional(new RemoveDevotionalRequest($id));
 
         return new JsonResponse(null, Response::HTTP_NO_CONTENT);
-
     }
 }

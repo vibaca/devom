@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity;
 
@@ -8,7 +9,7 @@ use Doctrine\Common\Persistence\ManagerRegistry;
 
 class DoctrineCategoryEntityRepository extends ServiceEntityRepository
 {
-    private $registry;
+    private ManagerRegistry $registry;
 
     public function __construct(ManagerRegistry $registry)
     {
@@ -18,6 +19,7 @@ class DoctrineCategoryEntityRepository extends ServiceEntityRepository
 
     public function save(Category $category): void
     {
-        $this->registry->getManager()->persist($category);
+        $this->getEntityManager()->persist($category);
+        $this->getEntityManager()->flush($category);
     }
 }
