@@ -9,10 +9,10 @@ class SearchCriteria
 
     public function __construct(array $filters=[])
     {
-        $this->filters = array_map(
-            fn(Filter $filter) => $this->add($filter),
-            $filters
-        );
+        $this->filters = [];
+        array_map(function (Filter $filter){
+            $this->add($filter);
+        }, $filters );
     }
 
     public function add(Filter $filter): void
