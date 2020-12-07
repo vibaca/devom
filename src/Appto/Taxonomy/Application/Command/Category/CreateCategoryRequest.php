@@ -1,28 +1,28 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Taxonomy\Application\Command\Category;
 
 use Appto\Common\Application\Command\Command;
-use Appto\Taxonomy\Domain\Category\Title;
 
-class CreateCategoryCommand implements Command
+class CreateCategoryRequest implements Command
 {
-    private $categoryId;
+    private $id;
     private $title;
     private $description;
     private $position;
 
-    public function __construct(string $categoryId, string $title, ?string $description=null, int $position=0)
+    public function __construct(string $id, string $title, ?string $description=null, int $position=0)
     {
-        $this->categoryId  = $categoryId;
+        $this->id  = $id;
         $this->title       = $title;
         $this->description = $description;
         $this->position    = $position;
     }
 
-    public function categoryId() : string
+    public function id() : string
     {
-        return $this->categoryId;
+        return $this->id;
     }
 
     public function title() : string

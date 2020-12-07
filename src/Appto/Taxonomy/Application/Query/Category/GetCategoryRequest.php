@@ -1,12 +1,13 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Taxonomy\Application\Query\Category;
 
 use Appto\Common\Application\Query\Query;
 
-class GetCategoryQuery implements Query
+class GetCategoryRequest implements Query
 {
-    private $categoryId;
+    private string $categoryId;
 
     public function __construct(string $categoryId)
     {

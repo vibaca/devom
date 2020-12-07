@@ -1,13 +1,14 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category;
 
 use Appto\Taxonomy\Domain\Category\Category;
+use Appto\Taxonomy\Domain\Category\CategoryNotFoundException;
 use Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity\DoctrineCategoryEntityRepository;
 use Appto\Taxonomy\View\Category\CategoryView;
 use Appto\Taxonomy\View\Category\CategoryViewAssembler;
 use Appto\Taxonomy\View\Category\CategoryViewRepository;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class DoctrineCategoryViewRepository implements CategoryViewRepository
 {
@@ -17,30 +18,32 @@ class DoctrineCategoryViewRepository implements CategoryViewRepository
     public function __construct(
         DoctrineCategoryEntityRepository $doctrineRepository,
         CategoryViewAssembler $categoryViewAssembler
-    ) {
+    )
+    {
         $this->repository = $doctrineRepository;
         $this->categoryViewAssembler = $categoryViewAssembler;
     }
 
-    public function get(string $categoryId) : CategoryView
+    public function get(string $id): CategoryView
     {
-        $category = $this->repository->find($categoryId);
-        if (is_null($category)){
-            throw new NotFoundHttpException();
+        $category = $this->repository->find($id);
+        if (!$category) {
+            throw new CategoryNotFoundException($id);
         }
 
         return $this->categoryViewAssembler->assemble($category);
     }
 
-    public function all() : array
+    /**
+     * @return CategoryView[]
+     */
+    public function all(): array
     {
         //WIP custom query with all required view fields
         $categories = $this->repository->findAll();
 
         return array_map(
-            function (Category $category) {
-                return $this->categoryViewAssembler->assemble($category);
-            },
+            fn(Category $category) => $this->categoryViewAssembler->assemble($category),
             $categories
         );
     }

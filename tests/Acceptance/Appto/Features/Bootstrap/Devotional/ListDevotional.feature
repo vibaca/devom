@@ -43,7 +43,7 @@ Feature: List devotionals
       ]
     }
     """
-  Scenario: A valid List YearlyPlans
+  Scenario: A valid devotional list
     When I send a GET request to "/devotionals"
     Then the response status code should be 200
 #    And the response content length should be 2

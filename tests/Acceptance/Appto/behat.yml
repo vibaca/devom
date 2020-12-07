@@ -2,7 +2,6 @@ default:
   extensions:
     FriendsOfBehat\SymfonyExtension:
       bootstrap: tests/bootstrap.php
-#      bootstrap: ~
       kernel:
         class: Appto\Common\Infrastructure\Symfony\Kernel
         environment: test
@@ -13,22 +12,7 @@ default:
       base_url: http://0.0.0.0/api/v1
       goutte: ~
   suites:
-#    default:
-#      paths:
-#        features: 'tests/acceptance/'
-#      contexts:
-#        - ApiContext:
-#            doctrine: '@doctrine'
-#            loader: '@fidry_alice_data_fixtures.doctrine.persister_loader'
-#            fixturesBasePath: '%paths.base%/tests/functional/fixtures/'
-
-#    default:
-#      contexts:
-#        - Test\Acceptance\Appto\Features\ApiContext
-
-    devotional_features:
-      paths:    [ '%paths.base%/Features/Bootstrap/Devotional' ]
-      contexts: [ Test\Acceptance\Appto\Features\ApiContext ]
-    plan_features:
-      paths:    [ '%paths.base%/Features/Bootstrap/Plan' ]
-      contexts: [ Test\Acceptance\Appto\Features\ApiContext ]
+    default:
+      contexts:
+        - Test\Acceptance\Appto\Features\ApiContext
+      paths: [ '%paths.base%/Features/Bootstrap' ]

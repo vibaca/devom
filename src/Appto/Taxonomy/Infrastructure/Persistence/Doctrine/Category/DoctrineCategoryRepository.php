@@ -1,11 +1,12 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category;
 
 use Appto\Taxonomy\Domain\Category\Category;
+use Appto\Taxonomy\Domain\Category\CategoryNotFoundException;
 use Appto\Taxonomy\Domain\Category\CategoryRepository;
 use Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity\DoctrineCategoryEntityRepository;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class DoctrineCategoryRepository implements CategoryRepository
 {
@@ -16,10 +17,10 @@ class DoctrineCategoryRepository implements CategoryRepository
         $this->entityRepository  = $entityRepository;
     }
 
-    public function find(string $categoryId) : ?Category
+    public function find(string $id) : ?Category
     {
         /** @var null|Category $category */
-        $category = $this->entityRepository->find($categoryId);
+        $category = $this->entityRepository->find($id);
         return $category;
     }
 
@@ -37,11 +38,11 @@ class DoctrineCategoryRepository implements CategoryRepository
         return $categories;
     }
 
-    public function get(string $categoryId) : Category
+    public function get(string $id) : Category
     {
-        $category = $this->find($categoryId);
+        $category = $this->find($id);
         if (is_null($category)){
-            throw new NotFoundHttpException();
+            throw new CategoryNotFoundException($id);
         }
 
         return $category;

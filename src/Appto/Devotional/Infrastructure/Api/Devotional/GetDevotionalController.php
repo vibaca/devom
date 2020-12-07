@@ -51,7 +51,7 @@ class GetDevotionalController extends AbstractController
      *     ),
      *     @OA\Response(
      *         response=404,
-     *         description="NOT FOUND"
+     *         description="Not found"
      *     )
      * )
      */

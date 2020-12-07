@@ -52,7 +52,6 @@ final class ExceptionSubscriber implements EventSubscriberInterface
               'code' =>  $exception->getCode(),
             ];
         }
-
         return new JsonResponse($data, $statusCode);
     }
 }
