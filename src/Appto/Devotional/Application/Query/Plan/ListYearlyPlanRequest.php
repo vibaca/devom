@@ -5,16 +5,16 @@ namespace Appto\Devotional\Application\Query\Plan;
 
 use Appto\Common\Application\Query\Query;
 
-class ListYearlyPlanQuery implements Query
+class ListYearlyPlanRequest implements Query
 {
-    private $devotionalId;
+    private ?string $devotionalId;
 
-    public function __construct(string $devotionalId)
+    public function __construct(?string $devotionalId = null)
     {
         $this->devotionalId = $devotionalId;
     }
 
-    public function devotionalId() : string
+    public function devotionalId(): ?string
     {
         return $this->devotionalId;
     }

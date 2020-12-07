@@ -5,7 +5,7 @@ namespace Appto\Devotional\Application\Query\Devotional;
 
 use Appto\Common\Application\Query\Query;
 
-class GetDevotionalQuery implements Query
+class GetDevotionalRequest implements Query
 {
     private $devotionalId;
 

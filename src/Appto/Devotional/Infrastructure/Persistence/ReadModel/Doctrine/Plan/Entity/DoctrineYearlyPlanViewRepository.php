@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\Entity;
 
 use Appto\Devotional\Domain\Plan\YearlyPlan;
+use Appto\Devotional\View\Plan\Filter;
+use Appto\Devotional\View\Plan\SearchCriteria;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
 use Doctrine\DBAL\FetchMode;
@@ -68,24 +70,6 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
         return $result ? $result : null;
     }
 
-    public function findByDevotionalId(string $devotionalId): array
-    {
-        $conn = $this->registry->getConnection();
-
-        $sql = "SELECT y.id, y.year_value as year, y.title as title, y.cover_photo_url_value as \"coverPhotoUrl\"
-                FROM dev_yearly_plan y
-                LEFT JOIN dev_yearly_plan_daily_devotionals yd
-                ON y.id = yd.plan_id
-                LEFT JOIN dev_daily_devotional dd
-                ON dd.entity_id = yd.daily_devotional_id
-                WHERE dd.devotional_id = ?";
-        $stmt = $conn->prepare($sql);
-        $stmt->bindValue(1, $devotionalId);
-        $stmt->execute();
-
-        return $stmt->fetchAll(FetchMode::STANDARD_OBJECT);
-    }
-
     public function findById(string $planId): ?\stdClass
     {
         $conn = $this->registry->getConnection();
@@ -101,15 +85,40 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
         return $yearlyPlan ? $yearlyPlan : null;
     }
 
-    public function findAll(): array
+    public function findAllByCriteria(SearchCriteria $criteria): array
     {
         $conn = $this->registry->getConnection();
 
-        $sql = "SELECT y.id, y.year_value as year, y.title as title, y.cover_photo_url_value as \"coverPhotoUrl\"
-                FROM dev_yearly_plan y";
+        $sql = $this->selectAllSQL();
+        /** @var Filter $filter */
+        foreach ($criteria->filters() as $filter){
+            if ('devotionalId' === $filter->name()){
+                $sql = $this->filterByDevotionalIdSQL($filter->value(), $sql);
+            }
+        }
+
         $stmt = $conn->prepare($sql);
         $stmt->execute();
 
         return $stmt->fetchAll(FetchMode::STANDARD_OBJECT);
+    }
+
+
+    private function selectAllSQL(): string
+    {
+        $sql = "SELECT y.id, y.year_value as year, y.title as title, y.cover_photo_url_value as \"coverPhotoUrl\"
+                FROM dev_yearly_plan y";
+        return $sql;
+    }
+
+    private function filterByDevotionalIdSQL(string $devotionalId, string $sql=''): string
+    {
+        $sql = "$sql 
+                LEFT JOIN dev_yearly_plan_daily_devotionals yd
+                ON y.id = yd.plan_id
+                LEFT JOIN dev_daily_devotional dd
+                ON dd.entity_id = yd.daily_devotional_id
+                WHERE dd.devotional_id = '$devotionalId'";
+        return $sql;
     }
 }

@@ -7,6 +7,7 @@ use Appto\Devotional\Domain\Plan\PlanNotFoundException;
 use Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\Entity\DoctrineYearlyPlanViewRepository;
 use Appto\Devotional\View\Plan\DailyDevotionalView;
 use Appto\Devotional\View\Plan\Filter;
+use Appto\Devotional\View\Plan\SearchCriteria;
 use Appto\Devotional\View\Plan\YearlyPlanView;
 use Appto\Devotional\View\Plan\YearlyPlanViewAssembler;
 use Appto\Devotional\View\Plan\DailyDevotionalViewAssembler;
@@ -22,7 +23,8 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
         DoctrineYearlyPlanViewRepository $doctrineRepository,
         YearlyPlanViewAssembler $yearlyPlanViewAssembler,
         DailyDevotionalViewAssembler $dailyDevotionalViewAssembler
-    ) {
+    )
+    {
         $this->repository = $doctrineRepository;
         $this->yearlyPlanViewAssembler = $yearlyPlanViewAssembler;
         $this->dailyDevotionalViewAssembler = $dailyDevotionalViewAssembler;
@@ -48,17 +50,6 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
         return $dailyDevotional ? $this->dailyDevotionalViewAssembler->assemble($dailyDevotional) : $dailyDevotional;
     }
 
-    /**
-     * @return YearlyPlanView[]
-     */
-    public function findByFilter(Filter $filter): array
-    {
-        $plans = $this->repository->findByDevotionalId($filter->value());
-        return array_map(function ($yearlyPlan) {
-            return $this->yearlyPlanViewAssembler->assemble($yearlyPlan);
-        }, $plans);
-    }
-
     public function find(string $id): ?YearlyPlanView
     {
         $yearlyPlan = $this->repository->findById($id);
@@ -74,12 +65,17 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
         return $this->yearlyPlanViewAssembler->assemble($yearlyPlan);
     }
 
-    public function all() : array
+    /**
+     * @return YearlyPlanView[]
+     */
+    public function all(SearchCriteria $criteria): array
     {
-        $yearlyPlans = $this->repository->findAll();
+        //WIP criteria to DQL/SQL
+        $plans = $this->repository->findAllByCriteria($criteria);
 
-        return array_map(function ($yearlyPlan) {
-            return $this->yearlyPlanViewAssembler->assemble($yearlyPlan);
-        }, $yearlyPlans);
+        return array_map(
+            fn(\stdClass $yearlyPlan) => $this->yearlyPlanViewAssembler->assemble($yearlyPlan),
+            $plans
+        );
     }
 }

@@ -4,11 +4,10 @@ declare(strict_types=1);
 namespace Appto\Devotional\Application\Query\Plan;
 
 use Appto\Common\Application\Query\QueryHandler;
-use Appto\Devotional\View\Plan\PlanIdFilter;
-use Appto\Devotional\View\Plan\YearlyPlanView;
+use Appto\Devotional\View\Plan\DailyDevotionalView;
 use Appto\Devotional\View\Plan\YearlyPlanViewRepository;
 
-class GetYearlyPlanQueryHandler implements QueryHandler
+class GetDailyDevotionals implements QueryHandler
 {
     private $repository;
 
@@ -17,10 +16,13 @@ class GetYearlyPlanQueryHandler implements QueryHandler
         $this->repository = $repository;
     }
 
-    public function __invoke(GetYearlyPlanQuery $query): YearlyPlanView
+    /**
+     * @return DailyDevotionalView[]
+     */
+    public function __invoke(GetDailyDevotionalsRequest $query): array
     {
         $yearlyPlan = $this->repository->get($query->planId());
 
-        return $yearlyPlan;
+        return $this->repository->dailyDevotionals($yearlyPlan->id());
     }
 }

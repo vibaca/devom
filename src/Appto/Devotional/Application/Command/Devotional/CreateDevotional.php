@@ -16,7 +16,7 @@ use Appto\Devotional\Domain\Devotional\AuthorId;
 use Appto\Devotional\Domain\Devotional\PublisherId;
 use Appto\Devotional\Domain\Devotional\TopicId;
 
-class CreateDevotionalCommandHandler implements CommandHandler
+class CreateDevotional implements CommandHandler
 {
     private $devotionalRepository;
 
@@ -25,7 +25,7 @@ class CreateDevotionalCommandHandler implements CommandHandler
         $this->devotionalRepository = $devotionalRepository;
     }
 
-    public function __invoke(CreateDevotionalCommand $command): void
+    public function __invoke(CreateDevotionalRequest $command): void
     {
         if ($this->devotionalRepository->find($command->devotionalId())) {
             throw new DevotionalAlreadyExistsException($command->devotionalId());
@@ -50,6 +50,5 @@ class CreateDevotionalCommandHandler implements CommandHandler
         );
 
         $this->devotionalRepository->save($devotional);
-
     }
 }

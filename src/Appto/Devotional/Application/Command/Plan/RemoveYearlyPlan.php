@@ -6,7 +6,7 @@ namespace Appto\Devotional\Application\Command\Plan;
 use Appto\Common\Application\Command\CommandHandler;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
 
-class RemoveYearlyPlanCommandHandler implements CommandHandler
+class RemoveYearlyPlan implements CommandHandler
 {
     private $yearlyPlanRepository;
 
@@ -15,7 +15,7 @@ class RemoveYearlyPlanCommandHandler implements CommandHandler
         $this->yearlyPlanRepository = $yearlyPlanRepository;
     }
 
-    public function __invoke(RemoveYearlyPlanCommand $command) : void
+    public function __invoke(RemoveYearlyPlanRequest $command) : void
     {
         $yearlyPlan = $this->yearlyPlanRepository->get($command->planId());
 

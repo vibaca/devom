@@ -7,7 +7,7 @@ use Appto\Common\Application\Command\Command;
 use Appto\Devotional\View\Devotional\PassageView;
 use Appto\Devotional\View\Devotional\TopicView;
 
-class CreateDevotionalCommand implements Command
+class CreateDevotionalRequest implements Command
 {
     private $devotionalId;
     private $title;

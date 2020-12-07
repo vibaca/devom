@@ -17,10 +17,10 @@ final class ExceptionSubscriber implements EventSubscriberInterface
     private $exceptionHandler;
     private $environment;
 
-    public function __construct(ExceptionsHttpStatusCodeMapping $exceptionHandler)
+    public function __construct(ExceptionsHttpStatusCodeMapping $exceptionHandler, string $env)
     {
         $this->exceptionHandler = $exceptionHandler;
-        $this->environment = 'env';
+        $this->environment = $env;
     }
 
     public static function getSubscribedEvents(): array
@@ -37,13 +37,14 @@ final class ExceptionSubscriber implements EventSubscriberInterface
     private function createResponseFromErrorException(Exception $exception): Response
     {
         $statusCode = $this->exceptionHandler->statusCode($exception);
-        $data = [
+        $data['error'] = [
             'type'    => (new \ReflectionClass($exception))->getShortName(),
             'message' => $exception->getMessage(),
+            'status' => $statusCode,
         ];
 
         if ('dev'===$this->environment){
-            $data['meta'] = [
+            $data['error']['meta'] = [
               'file' =>  $exception->getFile(),
               'line' =>  $exception->getLine(),
               'trace' =>  $exception->getTraceAsString(),

@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Appto\Devotional\View\Plan;
 
@@ -58,4 +59,23 @@ class YearlyPlanView implements View
         $this->coverPhotoUrl = $coverPhotoUrl;
     }
 
+    public function id(): string
+    {
+        return $this->id;
+    }
+
+    public function year(): int
+    {
+        return $this->year;
+    }
+
+    public function title(): string
+    {
+        return $this->title;
+    }
+
+    public function coverPhotoUrl(): ?string
+    {
+        return $this->coverPhotoUrl;
+    }
 }

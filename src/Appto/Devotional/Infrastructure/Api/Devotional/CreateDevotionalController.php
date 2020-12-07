@@ -3,14 +3,13 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Devotional;
 
-use Appto\Devotional\Application\Command\Devotional\CreateDevotionalCommand;
+use Appto\Devotional\Application\Command\Devotional\CreateDevotional;
+use Appto\Devotional\Application\Command\Devotional\CreateDevotionalRequest;
 use Appto\Devotional\View\Devotional\PassageView;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
-use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
@@ -18,7 +17,7 @@ use Symfony\Component\Routing\Annotation\Route;
  *     "/devotionals", name="devotional_"
  * )
  */
-class CreateDevotionalController extends AbstractController
+class CreateDevotionalController
 {
     /**
      * @Route(
@@ -53,7 +52,7 @@ class CreateDevotionalController extends AbstractController
      *     )
      * )
      */
-    public function create(Request $request, MessageBusInterface $commandBus)
+    public function __invoke(Request $request, CreateDevotional $createDevotional)
     {
         $body = json_decode((string)$request->getContent());
 
@@ -68,7 +67,7 @@ class CreateDevotionalController extends AbstractController
             throw new BadRequestHttpException("Bad request");
         }
 
-        $commandBus->dispatch(new CreateDevotionalCommand(
+        $createDevotional(new CreateDevotionalRequest(
             $body->id,
             $body->title,
             $body->content,

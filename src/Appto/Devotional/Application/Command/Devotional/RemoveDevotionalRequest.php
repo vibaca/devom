@@ -5,7 +5,7 @@ namespace Appto\Devotional\Application\Command\Devotional;
 
 use Appto\Common\Application\Command\Command;
 
-class RemoveDevotionalCommand implements Command
+class RemoveDevotionalRequest implements Command
 {
     private $devotionalId;
 

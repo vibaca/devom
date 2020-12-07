@@ -19,10 +19,12 @@ class DoctrineDevotionalEntityRepository extends ServiceEntityRepository
     public function save(Devotional $devotional): void
     {
         $this->registry->getManager()->persist($devotional);
+        $this->registry->getManager()->flush($devotional);
     }
 
     public function remove(Devotional $devotional): void
     {
         $this->registry->getManager()->remove($devotional);
+        $this->registry->getManager()->flush($devotional);
     }
 }

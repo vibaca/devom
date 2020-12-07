@@ -3,13 +3,12 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
-use Appto\Devotional\Application\Command\Plan\AddDailyDevotionalCommand;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Appto\Devotional\Application\Command\Plan\AddDailyDevotional;
+use Appto\Devotional\Application\Command\Plan\AddDailyDevotionalRequest;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
@@ -17,7 +16,7 @@ use Symfony\Component\Routing\Annotation\Route;
  *     "/yearly-plans", name="yearlyplans_"
  * )
  */
-class AddDailyDevotionalController extends AbstractController
+class AddDailyDevotionalController
 {
     /**
      * @Route(
@@ -72,11 +71,11 @@ class AddDailyDevotionalController extends AbstractController
      *     )
      * )
      */
-    public function add(Request $request, MessageBusInterface $commandBus, string $id)
+    public function __invoke(Request $request, string $id, AddDailyDevotional $addDailyDevotional)
     {
         $body = json_decode((string)$request->getContent());
 
-        $commandBus->dispatch(new AddDailyDevotionalCommand(
+        $addDailyDevotional(new AddDailyDevotionalRequest(
             $id,
             $body->devotionalId,
             $body->day

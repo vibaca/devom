@@ -7,19 +7,17 @@ use Appto\Common\Application\Query\QueryHandler;
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Devotional\DevotionalViewRepository;
 
-class GetDevotionalQueryHandler implements QueryHandler
+class GetDevotional implements QueryHandler
 {
-    private $repository;
+    private DevotionalViewRepository $repository;
 
     public function __construct(DevotionalViewRepository $repository)
     {
         $this->repository = $repository;
     }
 
-    public function __invoke(GetDevotionalQuery $query): DevotionalView
+    public function __invoke(GetDevotionalRequest $query): DevotionalView
     {
-        $devotional = $this->repository->get($query->devotionalId());
-
-        return $devotional;
+        return $this->repository->get($query->devotionalId());
     }
 }

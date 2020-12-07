@@ -12,7 +12,7 @@ use Appto\Devotional\Domain\Plan\Title;
 use Appto\Common\Domain\Url\Url;
 use Appto\Common\Application\Command\CommandHandler;
 
-class CreateYearlyPlanCommandHandler implements CommandHandler
+class CreateYearlyPlan implements CommandHandler
 {
     private $yearlyPlanRepository;
 
@@ -21,7 +21,7 @@ class CreateYearlyPlanCommandHandler implements CommandHandler
         $this->yearlyPlanRepository = $yearlyPlanRepository;
     }
 
-    public function __invoke(CreateYearlyPlanCommand $command): void
+    public function __invoke(CreateYearlyPlanRequest $command): void
     {
         if ($this->yearlyPlanRepository->find($command->id())) {
             throw new PlanAlreadyExistsException($command->id());

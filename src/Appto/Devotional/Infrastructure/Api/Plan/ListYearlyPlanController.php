@@ -3,12 +3,11 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
-use Appto\Devotional\View\Plan\YearlyPlanViewRepository;
+use Appto\Devotional\Application\Query\Plan\ListYearlyPlan;
+use Appto\Devotional\Application\Query\Plan\ListYearlyPlanRequest;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
 use OpenApi\Annotations as OA;
 
@@ -42,8 +41,8 @@ class ListYearlyPlanController extends AbstractController
      *     )
      * )
      */
-    public function list(YearlyPlanViewRepository $yearlyPlanViewRepository, Request $request, MessageBusInterface $queryBus)
+    public function list(ListYearlyPlan $listYearlyPlan)
     {
-        return new JsonResponse($yearlyPlanViewRepository->all(), Response::HTTP_OK);
+        return new JsonResponse($listYearlyPlan(new ListYearlyPlanRequest()), Response::HTTP_OK);
     }
 }

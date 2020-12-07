@@ -3,12 +3,11 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
-use Appto\Devotional\Application\Command\Plan\CreateYearlyPlanCommand;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Appto\Devotional\Application\Command\Plan\CreateYearlyPlan;
+use Appto\Devotional\Application\Command\Plan\CreateYearlyPlanRequest;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
@@ -16,7 +15,7 @@ use Symfony\Component\Routing\Annotation\Route;
  *     "/yearly-plans", name="yearlyplan_"
  * )
  */
-class CreateYearlyPlanController extends AbstractController
+class CreateYearlyPlanController
 {
     /**
      * @Route(
@@ -51,10 +50,10 @@ class CreateYearlyPlanController extends AbstractController
      *     )
      * )
      */
-    public function create(Request $request, MessageBusInterface $commandBus)
+    public function __invoke(Request $request, CreateYearlyPlan $createYearlyPlan)
     {
         $body = json_decode((string)$request->getContent());
-        $commandBus->dispatch(new CreateYearlyPlanCommand(
+        $createYearlyPlan(new CreateYearlyPlanRequest(
             $body->id,
             $body->year,
             $body->title,

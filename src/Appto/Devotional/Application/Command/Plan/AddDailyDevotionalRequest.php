@@ -5,7 +5,7 @@ namespace Appto\Devotional\Application\Command\Plan;
 
 use Appto\Common\Application\Command\Command;
 
-class AddDailyDevotionalCommand implements Command
+class AddDailyDevotionalRequest implements Command
 {
     private $planId;
     private $devotionalId;

@@ -5,7 +5,7 @@ namespace Appto\Devotional\Application\Command\Plan;
 
 use Appto\Common\Application\Command\Command;
 
-class CreateYearlyPlanCommand implements Command
+class CreateYearlyPlanRequest implements Command
 {
     private $id;
     private $year;
