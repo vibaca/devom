@@ -8,7 +8,7 @@ use Appto\Taxonomy\Domain\Category\Category;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
 
-class DoctrineCategoryEntityRepository extends ServiceEntityRepository
+class CategoryEntityRepository extends ServiceEntityRepository
 {
     private ManagerRegistry $registry;
 

@@ -6,7 +6,7 @@ namespace Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category;
 
 use Appto\Taxonomy\Domain\Category\Category;
 use Appto\Taxonomy\Domain\Category\CategoryNotFoundException;
-use Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity\DoctrineCategoryEntityRepository;
+use Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity\CategoryEntityRepository;
 use Appto\Taxonomy\View\Category\CategoryView;
 use Appto\Taxonomy\View\Category\CategoryViewAssembler;
 use Appto\Taxonomy\View\Category\CategoryViewRepository;
@@ -17,7 +17,7 @@ class DoctrineCategoryViewRepository implements CategoryViewRepository
     private $categoryViewAssembler;
 
     public function __construct(
-        DoctrineCategoryEntityRepository $doctrineRepository,
+        CategoryEntityRepository $doctrineRepository,
         CategoryViewAssembler $categoryViewAssembler
     ) {
         $this->repository = $doctrineRepository;

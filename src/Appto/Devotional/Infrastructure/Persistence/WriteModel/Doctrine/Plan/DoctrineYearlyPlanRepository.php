@@ -7,13 +7,13 @@ namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Plan;
 use Appto\Devotional\Domain\Plan\PlanNotFoundException;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
-use Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Plan\Entity\DoctrineYearlyPlanEntityRepository;
+use Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Plan\Entity\YearlyPlanEntityRepository;
 
 class DoctrineYearlyPlanRepository implements YearlyPlanRepository
 {
     private $repository;
 
-    public function __construct(DoctrineYearlyPlanEntityRepository $doctrineRepository)
+    public function __construct(YearlyPlanEntityRepository $doctrineRepository)
     {
         $this->repository = $doctrineRepository;
     }

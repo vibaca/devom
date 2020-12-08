@@ -7,13 +7,13 @@ namespace Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category;
 use Appto\Taxonomy\Domain\Category\Category;
 use Appto\Taxonomy\Domain\Category\CategoryNotFoundException;
 use Appto\Taxonomy\Domain\Category\CategoryRepository;
-use Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity\DoctrineCategoryEntityRepository;
+use Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity\CategoryEntityRepository;
 
 class DoctrineCategoryRepository implements CategoryRepository
 {
     private $entityRepository;
 
-    public function __construct(DoctrineCategoryEntityRepository $entityRepository)
+    public function __construct(CategoryEntityRepository $entityRepository)
     {
         $this->entityRepository  = $entityRepository;
     }

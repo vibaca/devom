@@ -8,7 +8,7 @@ use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
 
-class DoctrineYearlyPlanEntityRepository extends ServiceEntityRepository
+class YearlyPlanEntityRepository extends ServiceEntityRepository
 {
     private ManagerRegistry $registry;
 
