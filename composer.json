@@ -40,14 +40,14 @@
 	},
 	"scripts": {
 		"post-install-cmd": [
-			"./etc/hooks/install-hooks.sh"
+			"local/hooks/install-hooks.sh"
 		],
-		"phpunit": "vendor/bin/phpunit --exclude-group='disabled'",
-	    "phpstan": "vendor/bin/phpstan analyse -l 5 -c etc/phpstan/phpstan.neon src --quiet",
-	    "phpcs": "phpcs --standard=PSR12 src",
-	    "phpcbf": "phpcbf --standard=PSR12 src",
-	    "behat": "vendor/bin/behat --config tests/Acceptance/Appto/behat.yml",
-	    "test": ["@phpstan", "@phpunit", "@behat"]
+		"phpunit": "phpunit --exclude-group='disabled'",
+	    "phpstan": "phpstan analyse -l 5 -c local/phpstan/phpstan.neon src --quiet",
+	    "phpcs": "phpcs",
+	    "phpcbf": "phpcbf",
+	    "behat": "behat --config tests/Acceptance/Appto/behat.yml",
+	    "test": ["@phpunit", "@phpstan", "@phpcs", "@behat"]
 	  },
 	"config" : {
 		"preferred-install" : {

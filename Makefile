@@ -57,13 +57,13 @@ run-coverage:
 
 # 🐳 Docker Compose
 start: ## up docker containers
-	#@docker-compose -f ./docker/docker-compose.yaml up -d --no-recreate
-	@docker-compose -f ./docker/docker-compose.yaml up -d
+	#@docker-compose -f ./local/docker-compose.yaml up -d --no-recreate
+	@docker-compose -f ./local/docker-compose.yaml up -d
 
 start-prod: ENV=prod
 start-test: ENV=test
 start-prod start-test: ## up docker containers
-	@docker-compose -f ./docker/docker-compose.$(ENV).yaml up -d
+	@docker-compose -f ./local/docker-compose.$(ENV).yaml up -d
 
 start-ci:
 	docker-compose build --build-arg SSH_PRIVATE_KEY="$(cat ~/.ssh/amelendres)"
@@ -76,21 +76,21 @@ destroy: CMD=down
 # Usage: `make doco CMD="ps --services"`
 # Usage: `make doco CMD="build --parallel --pull --force-rm --no-cache"`
 doco stop destroy:
-	@docker-compose -f docker/docker-compose.yaml $(CMD)
+	@docker-compose -f local/docker-compose.yaml $(CMD)
 
 rebuild:
-	docker-compose -f docker/docker-compose.yaml build --pull --force-rm --no-cache
+	docker-compose -f local/docker-compose.yaml build --pull --force-rm --no-cache
 	make deps
 	make start
 
 build-update:
-	docker-compose -f docker/docker-compose.yaml build --no-cache
+	docker-compose -f local/docker-compose.yaml build --no-cache
 	make deps
 	make start
 
 restart: ## restart your containers
 	make stop
-	@docker-compose -f docker/docker-compose.yaml up --build -d
+	@docker-compose -f local/docker-compose.yaml up --build -d
 
 make sh:
 	@docker exec -it devom-php sh

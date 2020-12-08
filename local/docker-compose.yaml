@@ -22,7 +22,7 @@ services:
         image: php-fpm-devom
         build:
             context: ../
-            dockerfile: docker/Dockerfile
+            dockerfile: ""
         restart: unless-stopped
         expose:
             - '9000'
