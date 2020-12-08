@@ -2,7 +2,7 @@
     "openapi": "3.0.0",
     "info": {
         "title": "Appto Devotional",
-        "description": "This is a DEVOM server.  You can find out more about Devotionals at [http://appto.eu/devom](http://appto.eu/devom)",
+        "description": "This is a DEVOM server.  You can find out more about Devotionals at\n        [http://appto.eu/devom](http://appto.eu/devom)",
         "contact": {
             "name": "Devom Team",
             "email": "devom@appto.eu"

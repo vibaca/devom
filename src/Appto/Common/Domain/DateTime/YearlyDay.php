@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Common\Domain\DateTime;
@@ -15,7 +16,7 @@ class YearlyDay
         $this->value = $day;
     }
 
-    protected function guard(Year $year, int $day) : void
+    protected function guard(Year $year, int $day): void
     {
         if ($day < 1 || $day > 366 || (!$year->isLeapYear() && $day > 365)) {
             throw new InvalidYearlyDayException($day);
@@ -27,12 +28,12 @@ class YearlyDay
         return $this->year->equals($other->year()) && $this->value == $other->value();
     }
 
-    public function year() : Year
+    public function year(): Year
     {
         return $this->year;
     }
 
-    public function value() : int
+    public function value(): int
     {
         return $this->value;
     }

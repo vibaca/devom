@@ -31,8 +31,11 @@ final class MetadataEnrichingEventStreamDecorator implements EventStreamDecorato
     /**
      * {@inheritdoc}
      */
-    public function decorateForWrite(string $aggregateType, string $aggregateIdentifier, DomainEventStream $eventStream): DomainEventStream
-    {
+    public function decorateForWrite(
+        string $aggregateType,
+        string $aggregateIdentifier,
+        DomainEventStream $eventStream
+    ): DomainEventStream {
         if (empty($this->metadataEnrichers)) {
             return $eventStream;
         }

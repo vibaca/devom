@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Query\Devotional;
@@ -14,7 +15,7 @@ class GetDevotionalRequest implements Query
         $this->devotionalId = $devotionalId;
     }
 
-    public function devotionalId() : string
+    public function devotionalId(): string
     {
         return $this->devotionalId;
     }

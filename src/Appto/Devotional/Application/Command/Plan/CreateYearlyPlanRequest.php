@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Command\Plan;
@@ -17,30 +18,29 @@ class CreateYearlyPlanRequest implements Command
         int $year,
         string $title,
         ?string $coverPhotoUrl
-    )
-    {
+    ) {
         $this->id = $id;
         $this->year = $year;
         $this->title = $title;
         $this->coverPhotoUrl = $coverPhotoUrl;
     }
 
-    public function id() : string
+    public function id(): string
     {
         return $this->id;
     }
 
-    public function year() : int
+    public function year(): int
     {
         return $this->year;
     }
 
-    public function title() : string
+    public function title(): string
     {
         return $this->title;
     }
 
-    public function coverPhotoUrl() : ?string
+    public function coverPhotoUrl(): ?string
     {
         return $this->coverPhotoUrl;
     }

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Domain\Devotional;
@@ -13,12 +14,12 @@ class DevotionalStatus extends IntegerValueObject
     private const PUBLISHED = 300;
     private const REMOVED = 400;
 
-    public function isPublished() : bool
+    public function isPublished(): bool
     {
         return self::PUBLISHED == $this->value;
     }
 
-    public function isApproved() : bool
+    public function isApproved(): bool
     {
         return self::APPROVED == $this->value;
     }
@@ -38,7 +39,7 @@ class DevotionalStatus extends IntegerValueObject
         return new DevotionalStatus(self::APPROVED);
     }
 
-    protected function guard(int $value) : void
+    protected function guard(int $value): void
     {
         // WIP: Implement guard() method.
     }

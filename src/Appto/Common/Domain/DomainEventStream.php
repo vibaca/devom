@@ -2,9 +2,7 @@
 
 declare(strict_types=1);
 
-
 namespace Appto\Common\Domain;
-
 
 class DomainEventStream implements \IteratorAggregate
 {

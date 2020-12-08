@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Devotional;
@@ -63,7 +64,7 @@ class CreateDevotionalController
             || empty($body->authorId) || !is_string($body->authorId)
             || empty($body->publisherId) || !is_string($body->publisherId)
             || (isset($body->topics) && !is_array($body->topics))
-        ){
+        ) {
             throw new BadRequestHttpException("Bad request");
         }
 

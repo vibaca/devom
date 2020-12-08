@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Test\Unit\Appto\Common\Domain\DateTime;
 
 use Appto\Common\Domain\DateTime\InvalidYearlyDayException;
@@ -10,9 +12,9 @@ use Appto\Common\Infrastructure\PHPUnit\UnitTest;
 class YearlyDayTest extends UnitTest
 {
 
-    public function testCreateYearlyDaySuccess() : void
+    public function testCreateYearlyDaySuccess(): void
     {
-        $day = $this->faker->numberBetween(1,365);
+        $day = $this->faker->numberBetween(1, 365);
         $yearlyDay = new YearlyDay(new Year(2020), $day);
 
         self::assertEquals($day, $yearlyDay->value());
@@ -21,17 +23,17 @@ class YearlyDayTest extends UnitTest
     /**
      * @dataProvider invalidDayProvider
      */
-    public function testCreateYearlyDayFailWithInvalidDay($invalidDay) : void
+    public function testCreateYearlyDayFailWithInvalidDay($invalidDay): void
     {
         $this->expectException(InvalidYearlyDayException::class);
 
-        $year = new YearlyDay(new Year($this->faker->year), $invalidDay);
+        $year = new YearlyDay(new Year((int)$this->faker->year), $invalidDay);
     }
 
     /**
      * @dataProvider leapYearProvider
      */
-    public function testCreateDay366WithLeapYear($leapYear) : void
+    public function testCreateDay366WithLeapYear($leapYear): void
     {
         $day = 366;
         $yearlyDay = new YearlyDay(new Year($leapYear), $day);
@@ -42,7 +44,7 @@ class YearlyDayTest extends UnitTest
     /**
      * @dataProvider nonLeapYearProvider
      */
-    public function testCreateDay366FailWithNonLeapYear($nonLeapYear) : void
+    public function testCreateDay366FailWithNonLeapYear($nonLeapYear): void
     {
         $this->expectException(InvalidYearlyDayException::class);
 
@@ -50,7 +52,7 @@ class YearlyDayTest extends UnitTest
         $yearlyDay = new YearlyDay(new Year($nonLeapYear), $day);
     }
 
-    public function invalidDayProvider() : array
+    public function invalidDayProvider(): array
     {
         return [
             [-1],
@@ -60,7 +62,7 @@ class YearlyDayTest extends UnitTest
         ];
     }
 
-    public function leapYearProvider() : array
+    public function leapYearProvider(): array
     {
         return [
             [2000],
@@ -69,7 +71,7 @@ class YearlyDayTest extends UnitTest
         ];
     }
 
-    public function nonLeapYearProvider() : array
+    public function nonLeapYearProvider(): array
     {
         return [
             [1900],
@@ -77,20 +79,6 @@ class YearlyDayTest extends UnitTest
             [2200],
             [2300],
             [2020],
-        ];
-    }
-
-    public function _validYearlyDayProvider() : array
-    {
-        return [
-            [1],
-            [7],
-            [20],
-            [365],
-            [0],
-            [0000],
-            [false],
-            ['2020'],
         ];
     }
 }

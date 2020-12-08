@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity;

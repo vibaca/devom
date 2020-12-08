@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional;
@@ -11,7 +12,7 @@ use Appto\Devotional\View\Devotional\PassageView;
 
 class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
 {
-    public function assemble(Devotional $devotional) : DevotionalView
+    public function assemble(Devotional $devotional): DevotionalView
     {
         return new DevotionalView(
             (string)$devotional->id(),
@@ -19,7 +20,7 @@ class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
             new PassageView($devotional->passage()->text(), $devotional->passage()->reference()),
             (string)$devotional->content(),
             $devotional->bibleReading(),
-            $devotional->audioUrl() ? (string)$devotional->audioUrl(): null,
+            $devotional->audioUrl() ? (string)$devotional->audioUrl() : null,
             $this->assembleTopicIds($devotional->topics()),
             $devotional->status()->value(),
             (string)$devotional->authorId(),

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Common\Domain\EventSource;
@@ -83,7 +84,7 @@ abstract class AggregateRoot implements AggregateRootInterface
     {
         $classParts = explode('\\', get_class($event));
 
-        return 'apply'.end($classParts);
+        return 'apply' . end($classParts);
     }
 
     public function playhead(): int

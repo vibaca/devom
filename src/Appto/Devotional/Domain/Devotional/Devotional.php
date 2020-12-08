@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 
 namespace Appto\Devotional\Domain\Devotional;
 
@@ -33,8 +34,7 @@ class Devotional extends AggregateRoot
         PublisherId $publisherId,
         Passage $passage,
         ?array $topics
-    )
-    {
+    ) {
         $this->record(new DevotionalCreated(
             $id,
             $title,
@@ -47,7 +47,6 @@ class Devotional extends AggregateRoot
             $topics,
             DevotionalStatus::created()
         ));
-
     }
 
     protected function applyDevotionalCreated(DevotionalCreated $event): void
@@ -65,9 +64,8 @@ class Devotional extends AggregateRoot
         $this->topics = [];
         array_map(function (TopicId $topicId) {
                 $this->addTopic($topicId);
-            },
-            $event->topics()
-        );
+        },
+            $event->topics());
     }
 
     public function addTopic(TopicId $topicId): void

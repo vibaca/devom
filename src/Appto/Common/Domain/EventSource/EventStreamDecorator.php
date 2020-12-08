@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Appto\Common\Domain\EventSource;
 
-
 use Appto\Common\Domain\DomainEventStream;
 
 /**
@@ -16,5 +15,9 @@ use Appto\Common\Domain\DomainEventStream;
  */
 interface EventStreamDecorator
 {
-    public function decorateForWrite(string $aggregateType, string $aggregateIdentifier, DomainEventStream $eventStream): DomainEventStream;
+    public function decorateForWrite(
+        string $aggregateType,
+        string $aggregateIdentifier,
+        DomainEventStream $eventStream
+    ): DomainEventStream;
 }

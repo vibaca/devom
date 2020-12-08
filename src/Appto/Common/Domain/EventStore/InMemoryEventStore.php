@@ -9,7 +9,6 @@ use Appto\Common\Domain\DomainMessage;
 use Appto\Common\Domain\EventStore\Management\Criteria;
 use Appto\Common\Domain\EventStore\Management\EventStoreManagement;
 
-
 /**
  * In-memory implementation of an event store.
  *

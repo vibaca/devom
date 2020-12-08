@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Domain\Plan;
@@ -7,9 +8,9 @@ use Appto\Common\Domain\StringValueObject;
 
 class Title extends StringValueObject
 {
-    protected function guard(string $value) : void
+    protected function guard(string $value): void
     {
-        if (empty($value)){
+        if (empty($value)) {
             throw new InvalidTitleException($value);
         }
     }

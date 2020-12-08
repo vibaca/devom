@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Appto\Common\Domain\EventDispatcher;
 
-
 final class TraceableEventDispatcher implements EventDispatcher
 {
     private $dispatchedEvents = [];

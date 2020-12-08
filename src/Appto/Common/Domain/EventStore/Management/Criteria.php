@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Appto\Common\Domain\EventStore\Management;
 
-
 use Appto\Common\Domain\DomainMessage;
 
 final class Criteria

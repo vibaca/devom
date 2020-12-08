@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Command\Plan;
@@ -11,12 +12,11 @@ class RemoveYearlyPlanRequest implements Command
 
     public function __construct(
         string $planId
-    )
-    {
+    ) {
         $this->planId = $planId;
     }
 
-    public function planId() : string
+    public function planId(): string
     {
         return $this->planId;
     }

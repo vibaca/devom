@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional;
@@ -10,20 +11,19 @@ use Appto\Common\Domain\EventStore\EventStore;
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalNotFoundException;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
-use Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Entity\DoctrineDevotionalEntityRepository;
+use Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Entity\DevotionalEntityRepository;
 
 class DoctrineDevotionalRepository extends EventSourcingRepository implements DevotionalRepository
 {
     private $repository;
 
     public function __construct(
-        DoctrineDevotionalEntityRepository $doctrineRepository,
+        DevotionalEntityRepository $doctrineRepository,
         EventStore $eventStore,
         EventBus $eventBus,
         AggregateFactory $aggregateFactory,
         array $eventStreamDecorators = []
-    )
-    {
+    ) {
         $this->repository = $doctrineRepository;
         parent::__construct(
             $eventStore,
@@ -45,7 +45,7 @@ class DoctrineDevotionalRepository extends EventSourcingRepository implements De
     {
         /** @var null|Devotional $devotional */
         $devotional = $this->repository->find($id);
-        if (!$devotional){
+        if (!$devotional) {
             throw new DevotionalNotFoundException($id);
         }
 

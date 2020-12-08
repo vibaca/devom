@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Command\Devotional;
@@ -21,7 +22,6 @@ class RemoveDevotional implements CommandHandler
     ) {
         $this->devotionalRepository = $devotionalRepository;
         $this->listYearlyPlan = $listYearlyPlan;
-
     }
 
     public function __invoke(RemoveDevotionalRequest $command): void

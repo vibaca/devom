@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Domain\Plan;
@@ -26,8 +27,8 @@ class YearlyPlan
         PlanId $id,
         Year $year,
         Title $title,
-        ?Url $coverPhotoUrl)
-    {
+        ?Url $coverPhotoUrl
+    ) {
         $this->id = $id;
         $this->year = $year;
         $this->title = $title;
@@ -60,8 +61,10 @@ class YearlyPlan
         if ($this->dailyDevotionals->isEmpty() && $dailyDevotional->day()->value() != 1) {
             throw new InvalidDevotionalDayException($dailyDevotional->day());
         }
-        if ($this->dailyDevotionals()->last()
-            && $this->dailyDevotionals()->last()->day()->value() != $dailyDevotional->day()->value() - 1) {
+        if (
+            $this->dailyDevotionals()->last()
+            && $this->dailyDevotionals()->last()->day()->value() != $dailyDevotional->day()->value() - 1
+        ) {
             throw new InvalidDevotionalDayException($dailyDevotional->day());
         }
     }

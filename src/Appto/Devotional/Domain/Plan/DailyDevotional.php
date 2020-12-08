@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Domain\Plan;
@@ -19,12 +20,12 @@ class DailyDevotional
         $this->day = $day;
     }
 
-    public function devotionalId() : DevotionalId
+    public function devotionalId(): DevotionalId
     {
         return $this->devotionalId;
     }
 
-    public function day() : YearlyDay
+    public function day(): YearlyDay
     {
         return $this->day;
     }

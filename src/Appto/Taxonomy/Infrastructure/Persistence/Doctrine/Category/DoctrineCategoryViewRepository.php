@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category;
@@ -18,8 +19,7 @@ class DoctrineCategoryViewRepository implements CategoryViewRepository
     public function __construct(
         DoctrineCategoryEntityRepository $doctrineRepository,
         CategoryViewAssembler $categoryViewAssembler
-    )
-    {
+    ) {
         $this->repository = $doctrineRepository;
         $this->categoryViewAssembler = $categoryViewAssembler;
     }

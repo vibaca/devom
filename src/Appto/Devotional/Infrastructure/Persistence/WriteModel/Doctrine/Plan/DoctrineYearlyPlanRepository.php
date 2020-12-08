@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Plan;
@@ -17,14 +18,14 @@ class DoctrineYearlyPlanRepository implements YearlyPlanRepository
         $this->repository = $doctrineRepository;
     }
 
-    public function find(string $planId) : ?YearlyPlan
+    public function find(string $planId): ?YearlyPlan
     {
         /** @var null|YearlyPlan $yearlyPlan */
         $yearlyPlan = $this->repository->find($planId);
         return $yearlyPlan;
     }
 
-    public function get(string $planId) : YearlyPlan
+    public function get(string $planId): YearlyPlan
     {
         /** @var null|YearlyPlan $yearlyPlan */
         $yearlyPlan = $this->repository->find($planId);
@@ -34,12 +35,12 @@ class DoctrineYearlyPlanRepository implements YearlyPlanRepository
         return $yearlyPlan;
     }
 
-    public function save(YearlyPlan $yearlyPlan) : void
+    public function save(YearlyPlan $yearlyPlan): void
     {
         $this->repository->save($yearlyPlan);
     }
 
-    public function remove(YearlyPlan $yearlyPlan) : void
+    public function remove(YearlyPlan $yearlyPlan): void
     {
         $this->repository->remove($yearlyPlan);
     }
