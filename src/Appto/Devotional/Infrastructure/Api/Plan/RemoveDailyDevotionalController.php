@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
@@ -73,5 +74,4 @@ class RemoveDailyDevotionalController
 
         return new JsonResponse(null, Response::HTTP_NO_CONTENT);
     }
-
 }

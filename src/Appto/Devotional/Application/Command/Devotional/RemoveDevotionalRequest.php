@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Command\Devotional;
@@ -14,7 +15,7 @@ class RemoveDevotionalRequest implements Command
         $this->devotionalId = $devotionalId;
     }
 
-    public function devotionalId() : string
+    public function devotionalId(): string
     {
         return $this->devotionalId;
     }

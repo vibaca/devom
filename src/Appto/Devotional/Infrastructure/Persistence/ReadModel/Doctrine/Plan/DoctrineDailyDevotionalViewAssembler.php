@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan;
@@ -20,7 +21,7 @@ class DoctrineDailyDevotionalViewAssembler implements DailyDevotionalViewAssembl
                 new PassageView($dailyDevotional->passageText, $dailyDevotional->passageReference),
                 $dailyDevotional->content,
                 $dailyDevotional->bibleReading,
-                $dailyDevotional->audioUrl ? $dailyDevotional->audioUrl: null,
+                $dailyDevotional->audioUrl ? $dailyDevotional->audioUrl : null,
                 $this->assembleTopicIds(json_decode($dailyDevotional->topics)),
                 (int)$dailyDevotional->status,
                 $dailyDevotional->authorId,

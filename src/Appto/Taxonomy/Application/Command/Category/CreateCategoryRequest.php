@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Taxonomy\Application\Command\Category;
@@ -12,7 +13,7 @@ class CreateCategoryRequest implements Command
     private $description;
     private $position;
 
-    public function __construct(string $id, string $title, ?string $description=null, int $position=0)
+    public function __construct(string $id, string $title, ?string $description = null, int $position = 0)
     {
         $this->id  = $id;
         $this->title       = $title;
@@ -20,22 +21,22 @@ class CreateCategoryRequest implements Command
         $this->position    = $position;
     }
 
-    public function id() : string
+    public function id(): string
     {
         return $this->id;
     }
 
-    public function title() : string
+    public function title(): string
     {
         return $this->title;
     }
 
-    public function description() : ?string
+    public function description(): ?string
     {
         return $this->description;
     }
 
-    public function position() : int
+    public function position(): int
     {
         return $this->position;
     }

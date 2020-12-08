@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Taxonomy\Infrastructure\Api\Category;
@@ -55,6 +56,9 @@ class ListCategoryController
                     $category->description(),
                     $category->position()->value(),
                 );
-            }, $categoryRepository->all()), Response::HTTP_OK);
+            },
+            $categoryRepository->all()),
+            Response::HTTP_OK
+        );
     }
 }

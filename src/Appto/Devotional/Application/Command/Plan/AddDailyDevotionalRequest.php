@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Command\Plan;
@@ -15,24 +16,23 @@ class AddDailyDevotionalRequest implements Command
         string $planId,
         string $devotionalId,
         int $day
-    )
-    {
+    ) {
         $this->planId = $planId;
         $this->devotionalId = $devotionalId;
         $this->day = $day;
     }
 
-    public function planId() : string
+    public function planId(): string
     {
         return $this->planId;
     }
 
-    public function devotionalId() : string
+    public function devotionalId(): string
     {
         return $this->devotionalId;
     }
 
-    public function day() : int
+    public function day(): int
     {
         return $this->day;
     }

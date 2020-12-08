@@ -25,9 +25,7 @@ pipelines:
           # build the Docker image (this will use the Dockerfile in the root of the repo)
            - docker build -t devom-php --build-arg SSH_PRIVATE_KEY="$(cat ~/.ssh/id_rsa)"  .
            - docker run -d --name devom-php-ci devom-php
-           - docker exec devom-php-ci composer phpstan
-           - docker exec devom-php-ci composer phpunit
-           - docker exec devom-php-ci composer behat
+           - docker exec devom-php-ci composer test
   tags:
     '*':    # specify the tag
         - step:

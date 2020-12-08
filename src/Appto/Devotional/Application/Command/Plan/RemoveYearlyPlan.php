@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Command\Plan;
@@ -15,11 +16,10 @@ class RemoveYearlyPlan implements CommandHandler
         $this->yearlyPlanRepository = $yearlyPlanRepository;
     }
 
-    public function __invoke(RemoveYearlyPlanRequest $command) : void
+    public function __invoke(RemoveYearlyPlanRequest $command): void
     {
         $yearlyPlan = $this->yearlyPlanRepository->get($command->planId());
 
         $this->yearlyPlanRepository->remove($yearlyPlan);
     }
-
 }

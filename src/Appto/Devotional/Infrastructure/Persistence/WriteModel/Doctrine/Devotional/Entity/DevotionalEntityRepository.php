@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Entity;
 
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
 
-class DoctrineDevotionalEntityRepository extends ServiceEntityRepository
+class DevotionalEntityRepository extends ServiceEntityRepository
 {
     private $registry;
 

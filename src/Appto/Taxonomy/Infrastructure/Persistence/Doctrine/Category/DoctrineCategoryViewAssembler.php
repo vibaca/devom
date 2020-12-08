@@ -1,6 +1,5 @@
 <?php
 
-
 namespace Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category;
 
 use Appto\Taxonomy\View\Category\CategoryView;

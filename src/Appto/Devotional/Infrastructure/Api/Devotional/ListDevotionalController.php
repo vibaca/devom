@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Devotional;
@@ -46,7 +47,7 @@ class ListDevotionalController extends AbstractController
      *     )
      * )
      */
-    public function list(DevotionalViewRepository $devotionalViewRepository, Request $request, MessageBusInterface $queryBus)
+    public function list(DevotionalViewRepository $devotionalViewRepository)
     {
         return new JsonResponse($devotionalViewRepository->all(), Response::HTTP_OK);
     }

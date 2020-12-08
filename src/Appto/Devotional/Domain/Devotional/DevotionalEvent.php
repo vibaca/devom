@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Domain\Devotional;
@@ -12,21 +13,21 @@ abstract class DevotionalEvent implements DomainEvent
     /** @var DateTimeInterface */
     private $occurredOn;
     private $eventVersion;
-    
-    public abstract function eventName():string;
-        
+
+    abstract public function eventName(): string;
+
     public function __construct()
     {
         $this->occurredOn = new DateTime('now');
         $this->eventVersion = '1';
     }
 
-    public function eventVersion() : string
+    public function eventVersion(): string
     {
         return $this->eventVersion;
     }
 
-    public function occurredOn() : DateTimeInterface
+    public function occurredOn(): DateTimeInterface
     {
         return $this->occurredOn;
     }

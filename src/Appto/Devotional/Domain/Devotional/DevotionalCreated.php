@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Domain\Devotional;
@@ -32,8 +33,7 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
         Passage $passage,
         ?array $topics,
         DevotionalStatus $status
-    )
-    {
+    ) {
         $this->id = $id;
         $this->title = $title;
         $this->content = $content;
@@ -45,13 +45,6 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
         $this->topics = $topics;
         $this->status = $status;
 
-//        array_map(
-//            function (TopicId $topicId) {
-//                $this->addTopic($topicId);
-//            },
-//            $topics
-//        );
-
         parent::__construct();
     }
 
@@ -62,7 +55,19 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
 
     public static function deserialize(array $data): self
     {
-        $fields = ['id', 'title', 'content', 'bibleReading', 'audioUrl', 'authorId', 'publisherId', 'passageText', 'passageReference', 'topics', 'status',];
+        $fields = [
+            'id',
+            'title',
+            'content',
+            'bibleReading',
+            'audioUrl',
+            'authorId',
+            'publisherId',
+            'passageText',
+            'passageReference',
+            'topics',
+            'status',
+        ];
         if (!empty(array_diff($fields, array_keys($data)))) {
             throw new \InvalidArgumentException();
         }
@@ -89,7 +94,6 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             $topics,
             new DevotionalStatus($data['status'])
         );
-
     }
 
     public function serialize(): array
@@ -101,16 +105,16 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
         return [
             'id' => (string)$this->id(),
             'title' => (string)$this->title(),
-            'content' =>(string)$this->content(),
-            'bibleReading' =>$this->bibleReading(),
-            'audioUrl' =>$this->audioUrl() ? (string)$this->audioUrl(): null,
-            'authorId' =>(string)$this->authorId(),
-            'publisherId' =>(string)$this->publisherId(),
+            'content' => (string)$this->content(),
+            'bibleReading' => $this->bibleReading(),
+            'audioUrl' => $this->audioUrl() ? (string)$this->audioUrl() : null,
+            'authorId' => (string)$this->authorId(),
+            'publisherId' => (string)$this->publisherId(),
             'passageText' => (string)$this->passage()->text(),
-            'passageReference'=>(string)$this->passage()->reference(),
-            'topics' =>$topics,
+            'passageReference' => (string)$this->passage()->reference(),
+            'topics' => $topics,
             'status' => $this->status()->value(),
-            ];
+        ];
     }
 
     public function id(): DevotionalId

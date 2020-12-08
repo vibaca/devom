@@ -13,7 +13,7 @@ use DateTimeZone;
  */
 final class DateTime
 {
-    const FORMAT_STRING = 'Y-m-d\TH:i:s.uP';
+    private const FORMAT_STRING = 'Y-m-d\TH:i:s.uP';
 
     private $dateTime;
 

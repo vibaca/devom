@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
@@ -56,7 +57,7 @@ class ExistsInYearlyPlanController
         $devotionalId = $request->query->get('devotionalId');
         $yearlyPlans = $listYearlyPlan(new ListYearlyPlanRequest($devotionalId));
 
-        if($yearlyPlans) {
+        if ($yearlyPlans) {
             return new JsonResponse(null, Response::HTTP_OK);
         }
 

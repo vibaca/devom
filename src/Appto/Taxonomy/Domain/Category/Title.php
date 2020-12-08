@@ -7,9 +7,9 @@ use Appto\Taxonomy\Domain\Category\Exception\InvalidTitleException;
 
 class Title extends StringValueObject
 {
-    protected function guard(string $value) : void
+    protected function guard(string $value): void
     {
-        if (empty($value)){
+        if (empty($value)) {
             throw new InvalidTitleException($value);
         }
     }

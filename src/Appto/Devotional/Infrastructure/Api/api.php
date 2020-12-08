@@ -6,7 +6,8 @@
 
 /**
  * @OA\Info(
- *     description="This is a DEVOM server.  You can find out more about Devotionals at [http://appto.eu/devom](http://appto.eu/devom)",
+ *     description="This is a DEVOM server.  You can find out more about Devotionals at
+        [http://appto.eu/devom](http://appto.eu/devom)",
  *     version="1.0.0",
  *     title="Appto Devotional",
  *     @OA\Contact(

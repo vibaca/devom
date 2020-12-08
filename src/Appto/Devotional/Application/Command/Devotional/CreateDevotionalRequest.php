@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Command\Devotional;
 
@@ -44,42 +45,42 @@ class CreateDevotionalRequest implements Command
         $this->topics = $topics;
     }
 
-    public function devotionalId() : string
+    public function devotionalId(): string
     {
         return $this->devotionalId;
     }
 
-    public function title() : string
+    public function title(): string
     {
         return $this->title;
     }
 
-    public function passage() : ?PassageView
+    public function passage(): ?PassageView
     {
         return $this->passage;
     }
 
-    public function content() : string
+    public function content(): string
     {
         return $this->content;
     }
 
-    public function bibleReading() : ?string
+    public function bibleReading(): ?string
     {
         return $this->bibleReading;
     }
 
-    public function audioUrl() : ?string
+    public function audioUrl(): ?string
     {
         return $this->audioUrl;
     }
 
-    public function authorId() : string
+    public function authorId(): string
     {
         return $this->authorId;
     }
 
-    public function publisherId() : string
+    public function publisherId(): string
     {
         return $this->publisherId;
     }

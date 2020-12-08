@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Query\Plan;
@@ -16,12 +17,12 @@ class GetDailyDevotionalRequest implements Query
         $this->devotionalId = $devotionalId;
     }
 
-    public function planId() : string
+    public function planId(): string
     {
         return $this->planId;
     }
 
-    public function devotionalId() : string
+    public function devotionalId(): string
     {
         return $this->devotionalId;
     }

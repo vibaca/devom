@@ -11,7 +11,6 @@ use Appto\Common\Domain\EventStore\EventStore;
 use Appto\Common\Domain\EventStore\EventStreamNotFoundException;
 use Assert\Assertion as Assert;
 
-
 /**
  * Naive initial implementation of an event sourced aggregate repository.
  */

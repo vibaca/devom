@@ -15,7 +15,7 @@ RUN apk --update upgrade \
         amqp \
         opcache
 
-COPY docker/php/ /usr/local/etc/php/
+COPY local/php/ /usr/local/etc/php/
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 

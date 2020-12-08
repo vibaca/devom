@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Command\Devotional;
@@ -44,8 +45,8 @@ class CreateDevotional implements CommandHandler
                 : null,
             $command->topics()
                 ? array_map(function (string $topicId) {
-                return new TopicId($topicId);
-            }, $command->topics())
+                    return new TopicId($topicId);
+                }, $command->topics())
                 : []
         );
 

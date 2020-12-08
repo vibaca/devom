@@ -8,11 +8,11 @@ use Appto\Common\Infrastructure\PHPUnit\UnitTest;
 
 class YearTest extends UnitTest
 {
-    
+
     /**
      * @dataProvider validYearProvider
      */
-    public function testCreateYearSuccess($validYear) : void
+    public function testCreateYearSuccess($validYear): void
     {
         $year = new Year($validYear);
         self::assertEquals($validYear, $year->value());
@@ -21,7 +21,7 @@ class YearTest extends UnitTest
     /**
      * @dataProvider invalidYearProvider
      */
-    public function testCreateYearFailWithInvalidYear($invalidYear) : void
+    public function testCreateYearFailWithInvalidYear($invalidYear): void
     {
         $this->expectException(InvalidYearException::class);
         $year = new Year($invalidYear);
@@ -30,7 +30,7 @@ class YearTest extends UnitTest
     /**
      * @dataProvider invalidYearTypeParameterProvider
      */
-    public function testCreateYearFailWithInvalidYearType($invalidYearType) : void
+    public function testCreateYearFailWithInvalidYearType($invalidYearType): void
     {
         $this->expectException(\TypeError::class);
         $year = new Year($invalidYearType);
@@ -39,7 +39,7 @@ class YearTest extends UnitTest
     /**
      * @dataProvider leapYearProvider
      */
-    public function testLeapYear($leapYear) : void
+    public function testLeapYear($leapYear): void
     {
         $year = new Year($leapYear);
         self::assertEquals($leapYear, $year->value());
@@ -49,14 +49,14 @@ class YearTest extends UnitTest
     /**
      * @dataProvider nonLeapYearProvider
      */
-    public function testNonLeapYear($nonLeapYear) : void
+    public function testNonLeapYear($nonLeapYear): void
     {
         $year = new Year($nonLeapYear);
         self::assertEquals($nonLeapYear, $year->value());
         self::assertFalse($year->isLeapYear());
     }
 
-    public function leapYearProvider() : array
+    public function leapYearProvider(): array
     {
         return [
             [2000],
@@ -65,7 +65,7 @@ class YearTest extends UnitTest
         ];
     }
 
-    public function nonLeapYearProvider() : array
+    public function nonLeapYearProvider(): array
     {
         return [
             [1900],
@@ -76,7 +76,7 @@ class YearTest extends UnitTest
         ];
     }
 
-    public function invalidYearTypeParameterProvider() : array
+    public function invalidYearTypeParameterProvider(): array
     {
         return [
             [null],
@@ -85,7 +85,7 @@ class YearTest extends UnitTest
         ];
     }
 
-    public function invalidYearProvider() : array
+    public function invalidYearProvider(): array
     {
         return [
             [-2020],
@@ -93,7 +93,7 @@ class YearTest extends UnitTest
         ];
     }
 
-    public function validYearProvider() : array
+    public function validYearProvider(): array
     {
         return [
             [2020],

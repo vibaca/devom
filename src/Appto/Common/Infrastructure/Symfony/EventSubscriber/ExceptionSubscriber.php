@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Appto\Common\Infrastructure\Symfony\EventSubscriber;
 
@@ -43,7 +43,7 @@ final class ExceptionSubscriber implements EventSubscriberInterface
             'status' => $statusCode,
         ];
 
-        if ('dev'===$this->environment){
+        if ('dev' === $this->environment) {
             $data['error']['meta'] = [
               'file' =>  $exception->getFile(),
               'line' =>  $exception->getLine(),

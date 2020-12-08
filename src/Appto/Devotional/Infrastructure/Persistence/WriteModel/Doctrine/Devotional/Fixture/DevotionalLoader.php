@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Fixture;
 
 use Appto\Devotional\Domain\Devotional\Devotional;
@@ -21,10 +23,9 @@ class DevotionalLoader extends FixtureLoader
 
     public function load(ObjectManager $manager)
     {
-        $content = Yaml::parseFile(\dirname(__DIR__).'/Fixture/dev.yml');
+        $content = Yaml::parseFile(\dirname(__DIR__) . '/Fixture/dev.yml');
 
         foreach ($content['devotional'] as $id => $data) {
-
             $topics = [];
             if (isset($data['topicIds'])) {
                 foreach ($data['topicIds'] as $topicId) {
@@ -37,14 +38,14 @@ class DevotionalLoader extends FixtureLoader
                 new Title($data['title']),
                 new Content($data['content']),
                 $data['bibleReading'],
-                $data['audioUrl'] ? new Url($data['audioUrl']): null,
+                $data['audioUrl'] ? new Url($data['audioUrl']) : null,
                 new AuthorId($data['authorId']),
                 new PublisherId($data['publisherId']),
                 new Passage($data['text'], $data['reference']),
                 $topics
             );
             $manager->persist($devotional);
-            $this->addReference(self::REFERENCE.'_'.$id, $devotional);
+            $this->addReference(self::REFERENCE . '_' . $id, $devotional);
         }
 
         $manager->flush();

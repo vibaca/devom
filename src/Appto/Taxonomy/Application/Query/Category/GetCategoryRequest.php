@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Taxonomy\Application\Query\Category;
@@ -14,7 +15,7 @@ class GetCategoryRequest implements Query
         $this->categoryId = $categoryId;
     }
 
-    public function categoryId() : string
+    public function categoryId(): string
     {
         return $this->categoryId;
     }

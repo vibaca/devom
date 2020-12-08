@@ -1,6 +1,5 @@
 <?php
 
-
 namespace Test\Unit\Appto\Common\Domain\Url;
 
 use Appto\Common\Domain\Url\InvalidUrlException;
@@ -9,7 +8,7 @@ use Appto\Common\Infrastructure\PHPUnit\UnitTest;
 
 class UrlTest extends UnitTest
 {
-    public function testCreateUrlSuccess() : void
+    public function testCreateUrlSuccess(): void
     {
         $url = new Url($this->faker->url);
         self::assertNotNull($url->value());
@@ -18,13 +17,13 @@ class UrlTest extends UnitTest
     /**
      * @dataProvider invalidUrlProvider
      */
-    public function testCreateUrlFailsWithInvalidUrl($invalidUrl) : void
+    public function testCreateUrlFailsWithInvalidUrl($invalidUrl): void
     {
         $this->expectException(InvalidUrlException::class);
         $url = new Url($invalidUrl);
     }
 
-    public function invalidUrlProvider() : array
+    public function invalidUrlProvider(): array
     {
         return [
             ['www..eu'],
@@ -33,5 +32,4 @@ class UrlTest extends UnitTest
             ['www.prueba']
         ];
     }
-
 }

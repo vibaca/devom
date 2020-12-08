@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
@@ -62,5 +63,4 @@ class CreateYearlyPlanController
 
         return new Response(null, Response::HTTP_CREATED);
     }
-
 }

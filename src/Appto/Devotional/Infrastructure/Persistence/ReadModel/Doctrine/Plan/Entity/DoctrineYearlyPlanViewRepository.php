@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\Entity;
@@ -91,8 +92,8 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
 
         $sql = $this->selectAllSQL();
         /** @var Filter $filter */
-        foreach ($criteria->filters() as $filter){
-            if ('devotionalId' === $filter->name()){
+        foreach ($criteria->filters() as $filter) {
+            if ('devotionalId' === $filter->name()) {
                 $sql = $this->filterByDevotionalIdSQL($filter->value(), $sql);
             }
         }
@@ -111,7 +112,7 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
         return $sql;
     }
 
-    private function filterByDevotionalIdSQL(string $devotionalId, string $sql=''): string
+    private function filterByDevotionalIdSQL(string $devotionalId, string $sql = ''): string
     {
         $sql = "$sql 
                 LEFT JOIN dev_yearly_plan_daily_devotionals yd

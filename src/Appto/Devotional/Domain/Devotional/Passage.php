@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Domain\Devotional;
@@ -14,12 +15,12 @@ class Passage
         $this->reference = $reference;
     }
 
-    public function reference() : string
+    public function reference(): string
     {
         return $this->reference;
     }
 
-    public function text() : string
+    public function text(): string
     {
         return $this->text;
     }

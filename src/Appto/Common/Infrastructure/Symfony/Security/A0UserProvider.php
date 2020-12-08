@@ -12,10 +12,12 @@ use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 class A0UserProvider implements JWTUserProviderInterface
 {
     protected $auth0Service;
-    public function __construct(Auth0Service $auth0Service) {
+    public function __construct(Auth0Service $auth0Service)
+    {
         $this->auth0Service = $auth0Service;
     }
-    public function loadUserByJWT($jwt) {
+    public function loadUserByJWT($jwt)
+    {
         // you can fetch the user profile from the auth0 api
         // or from your database
         // $data = $this->auth0Service->getUserProfileByA0UID($jwt->token,$jwt->sub);
@@ -36,7 +38,8 @@ class A0UserProvider implements JWTUserProviderInterface
     {
         throw new NotImplementedException('method not implemented');
     }
-    public function getAnonymousUser() {
+    public function getAnonymousUser()
+    {
         return new A0AnonymousUser();
     }
     public function refreshUser(UserInterface $user)

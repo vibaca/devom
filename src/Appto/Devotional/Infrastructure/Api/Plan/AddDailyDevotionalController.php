@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
@@ -83,5 +84,4 @@ class AddDailyDevotionalController
 
         return new JsonResponse(null, Response::HTTP_CREATED);
     }
-
 }

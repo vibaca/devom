@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\View\Plan;
@@ -35,7 +36,6 @@ class DailyDevotionalView implements View
     public function __construct(
         DevotionalView $devotional,
         int $day
-
     ) {
         $this->devotional = $devotional;
         $this->day = $day;

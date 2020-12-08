@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Appto\Common\Infrastructure\Symfony\Exception;
 
@@ -24,13 +24,13 @@ final class ExceptionsHttpStatusCodeMapping
 
     public function statusCode(\Exception $exception): int
     {
-        foreach ($this->exceptions as $exceptionClass=>$code){
-            if($exception instanceof $exceptionClass){
+        foreach ($this->exceptions as $exceptionClass => $code) {
+            if ($exception instanceof $exceptionClass) {
                 return $code;
             }
         }
 
-        if ($exception instanceof HttpException){
+        if ($exception instanceof HttpException) {
             return $exception->getStatusCode();
         }
 

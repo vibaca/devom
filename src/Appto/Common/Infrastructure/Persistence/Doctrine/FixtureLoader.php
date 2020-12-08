@@ -1,6 +1,5 @@
 <?php
 
-
 namespace Appto\Common\Infrastructure\Persistence\Doctrine;
 
 use Doctrine\Common\DataFixtures\AbstractFixture;

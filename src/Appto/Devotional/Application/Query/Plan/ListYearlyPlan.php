@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Query\Plan;
@@ -30,7 +31,7 @@ class ListYearlyPlan implements QueryHandler
     private function buildSearchCriteria(ListYearlyPlanRequest $query): SearchCriteria
     {
         $criteria = new SearchCriteria();
-        if ($query->devotionalId()){
+        if ($query->devotionalId()) {
             $criteria->add(new Filter('devotionalId', '=', $query->devotionalId()));
         }
         return $criteria;

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Query\Plan;
@@ -23,7 +24,7 @@ class GetDailyDevotional implements QueryHandler
 
         $dailyDevotional = $this->repository->dailyDevotional($yearlyPlan->id(), $query->devotionalId());
 
-        if(!$dailyDevotional){
+        if (!$dailyDevotional) {
             throw new DailyDevotionalNotFoundException($query->devotionalId());
         }
 

@@ -6,7 +6,6 @@ namespace Appto\Common\Domain\EventSource;
 
 use Appto\Common\Domain\DomainEvent;
 
-
 interface EventSourcedEntity
 {
 

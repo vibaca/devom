@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Appto\Devotional\View\Plan;
@@ -7,12 +8,12 @@ class SearchCriteria
 {
     private $filters;
 
-    public function __construct(array $filters=[])
+    public function __construct(array $filters = [])
     {
         $this->filters = [];
-        array_map(function (Filter $filter){
+        array_map(function (Filter $filter) {
             $this->add($filter);
-        }, $filters );
+        }, $filters);
     }
 
     public function add(Filter $filter): void

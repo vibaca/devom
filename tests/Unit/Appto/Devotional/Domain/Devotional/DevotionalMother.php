@@ -27,13 +27,13 @@ class DevotionalMother extends Mother
         string $publisherId,
         array $topics,
         Passage $passage
-    ) : Devotional {
+    ): Devotional {
         return new Devotional(
             new DevotionalId($id),
             new Title($title),
             new Content($content),
             $bibleReading,
-            $audioUrl ? new Url($audioUrl): null,
+            $audioUrl ? new Url($audioUrl) : null,
             new AuthorId($authorId),
             new PublisherId($publisherId),
             $passage,
@@ -41,7 +41,7 @@ class DevotionalMother extends Mother
         );
     }
 
-    public static function random() : Devotional
+    public static function random(): Devotional
     {
         return self::create(
             self::faker()->uuid,
@@ -59,7 +59,7 @@ class DevotionalMother extends Mother
         );
     }
 
-    public static function randomWithTopics(array $topics) : Devotional
+    public static function randomWithTopics(array $topics): Devotional
     {
         return self::create(
             self::faker()->uuid,
@@ -74,11 +74,10 @@ class DevotionalMother extends Mother
                 self::faker()->text,
                 self::faker()->word
             )
-
         );
     }
 
-    public static function randomWithBibleReading(?string $bibleReading) : Devotional
+    public static function randomWithBibleReading(?string $bibleReading): Devotional
     {
         return self::create(
             self::faker()->uuid,
@@ -96,7 +95,7 @@ class DevotionalMother extends Mother
         );
     }
 
-    public static function randomWithAudioUrl(?string $audioUrl) : Devotional
+    public static function randomWithAudioUrl(?string $audioUrl): Devotional
     {
         return self::create(
             self::faker()->uuid,

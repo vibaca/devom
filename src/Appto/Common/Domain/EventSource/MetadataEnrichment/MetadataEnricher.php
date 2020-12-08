@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace Appto\Common\Domain\EventSource\MetadataEnrichment;
 
-
 use Appto\Common\Domain\Metadata;
 
 /**
