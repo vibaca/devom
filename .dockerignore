@@ -18,7 +18,7 @@ doc/
 build/
 var
 vendor/*
-docker
-!docker/php
+local/Dockerfile
+local/docker-compose
 tests/_data
 

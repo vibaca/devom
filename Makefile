@@ -57,13 +57,13 @@ run-coverage:
 
 # 🐳 Docker Compose
 start: ## up docker containers
-	#@docker-compose -f ./local/docker-compose.yaml up -d --no-recreate
-	@docker-compose -f ./local/docker-compose.yaml up -d
+	#@docker-compose -f local/docker-compose.yaml up -d --no-recreate
+	@docker-compose -f local/docker-compose.yaml up -d
 
 start-prod: ENV=prod
 start-test: ENV=test
 start-prod start-test: ## up docker containers
-	@docker-compose -f ./local/docker-compose.$(ENV).yaml up -d
+	@docker-compose -f local/docker-compose.$(ENV).yaml up -d
 
 start-ci:
 	docker-compose build --build-arg SSH_PRIVATE_KEY="$(cat ~/.ssh/amelendres)"
