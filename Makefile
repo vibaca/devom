@@ -3,12 +3,13 @@
 help:           ## Show this help.
 	@fgrep -h "##" $(MAKEFILE_LIST) | fgrep -v fgrep | sed -e 's/\\$$//' | sed -e 's/##//'
 
+CONTAINER_PHP=devom-php
 
 current-dir := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
 # 👌 Main targets
 
-build: start deps ## Build docker container, composer install and up containers
+build: start deps migration ## Build docker container, composer install and up containers
 build-prod: composer-install-prod start-prod ## Build docker container for production
 build-test: deps start-test ## Build docker container for testing
 
@@ -21,7 +22,7 @@ composer-update: CMD=update
 
 # Usage example (add a new dependency): `make composer CMD="require --dev symfony/var-dumper ^4.2"`
 composer composer-install composer-update:
-	@docker exec -it devom-php composer $(CMD)
+	@docker exec -it $(CONTAINER_PHP) composer $(CMD)
 
 
 composer-install-prod:
@@ -40,19 +41,9 @@ reload:
 
 # ✅ Tests
 
-test: ## test your application
-	@docker exec -it devom-php composer test
-
-acceptance: ## Acceptance Test application
-	@docker exec -it devom-php composer test
-
-coverage: ## phpunit code coverage
-	@docker exec -it devom-php make run-coverage
-
-
-run-coverage:
-	mkdir -p build/test_results/phpunit/coverage
-	./vendor/bin/phpunit --coverage-html build/test_results/phpunit/coverage
+coverage:
+	mkdir -p var/test_results/phpunit/coverage
+	./vendor/bin/phpunit --coverage-html var/test_results/phpunit/coverage
 
 
 # 🐳 Docker Compose
@@ -71,11 +62,11 @@ start-ci:
 
 stop: CMD=stop
 
-destroy: CMD=down
+down: CMD=down
 
 # Usage: `make doco CMD="ps --services"`
 # Usage: `make doco CMD="build --parallel --pull --force-rm --no-cache"`
-doco stop destroy:
+doco stop down:
 	@docker-compose -f local/docker-compose.yaml $(CMD)
 
 rebuild:
@@ -93,30 +84,17 @@ restart: ## restart your containers
 	@docker-compose -f local/docker-compose.yaml up --build -d
 
 make sh:
-	@docker exec -it devom-php sh
+	@docker exec -it $(CONTAINER_PHP) sh
 
 # 🗄️ Data Base (AVOID in production)
-db: ## create database and load fixtures
-		@docker exec -it devom-php make init-db
-		@docker exec -it devom-php make load-fixtures
-
-dbrefresh: ## rebuild database and load fixtures
-		@docker exec -it devom-php make regenerate-db
-
-init-db:
-		bin/console d:d:c 
-		bin/console d:s:u --force
-		
-load-fixtures:		
-	    bin/console d:f:l -n
-
-regenerate-db: delete-db init-db load-fixtures
-
-delete-db:
-		bin/console d:d:d --force
+migration:
+	@docker exec -it $(CONTAINER_PHP) bin/console d:m:m --no-interaction
+	
+fixtures:		
+	bin/console d:f:l -n
 		
 # 📝 Api commands
 api-doc: ## generate or update swagger API Doc
-		@docker exec -it devom-php vendor/zircote/swagger-php/bin/openapi src/Appto -o public/api_v1.json
+	@docker exec -it $(CONTAINER_PHP) vendor/zircote/swagger-php/bin/openapi src/Appto -o public/api_v1.json
 
 

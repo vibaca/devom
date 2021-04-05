@@ -14,7 +14,7 @@ final class Version20200724172538 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return '';
+        return 'Update devotional passage text';
     }
 
     public function up(Schema $schema): void
