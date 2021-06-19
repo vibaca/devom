@@ -2,20 +2,20 @@
     "appto/php-value-objects": {
         "version": "0.3"
     },
+    "auth0/auth0-php": {
+        "version": "5.7.0"
+    },
+    "auth0/jwt-auth-bundle": {
+        "version": "3.4.0"
+    },
+    "beberlei/assert": {
+        "version": "v3.2.7"
+    },
     "behat/behat": {
         "version": "v3.7.0"
     },
     "behat/gherkin": {
         "version": "v4.6.2"
-    },
-    "behat/mink": {
-        "version": "v1.8.1"
-    },
-    "behat/mink-browserkit-driver": {
-        "version": "v1.3.4"
-    },
-    "behat/mink-extension": {
-        "version": "2.3.1"
     },
     "behat/mink-goutte-driver": {
         "version": "v1.2.1"
@@ -122,6 +122,18 @@
     },
     "fabpot/goutte": {
         "version": "v3.3.0"
+    },
+    "firebase/php-jwt": {
+        "version": "v5.2.0"
+    },
+    "friends-of-behat/mink": {
+        "version": "v1.8.0"
+    },
+    "friends-of-behat/mink-browserkit-driver": {
+        "version": "v1.4.0"
+    },
+    "friends-of-behat/mink-extension": {
+        "version": "v2.4.0"
     },
     "friends-of-behat/symfony-extension": {
         "version": "2.0",
@@ -306,6 +318,30 @@
     "sebastian/version": {
         "version": "2.0.1"
     },
+    "sensio/framework-extra-bundle": {
+        "version": "5.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "master",
+            "version": "5.2",
+            "ref": "fb7e19da7f013d0d422fa9bce16f5c510e27609b"
+        },
+        "files": [
+            "config/packages/sensio_framework_extra.yaml"
+        ]
+    },
+    "squizlabs/php_codesniffer": {
+        "version": "3.0",
+        "recipe": {
+            "repo": "github.com/symfony/recipes-contrib",
+            "branch": "master",
+            "version": "3.0",
+            "ref": "0dc9cceda799fd3a08b96987e176a261028a3709"
+        },
+        "files": [
+            "phpcs.xml.dist"
+        ]
+    },
     "symfony/browser-kit": {
         "version": "v4.4.10"
     },
@@ -339,6 +375,9 @@
     },
     "symfony/dependency-injection": {
         "version": "v4.3.2"
+    },
+    "symfony/deprecation-contracts": {
+        "version": "v2.2.0"
     },
     "symfony/doctrine-bridge": {
         "version": "v4.3.3"
@@ -401,6 +440,9 @@
     "symfony/http-kernel": {
         "version": "v4.3.2"
     },
+    "symfony/inflector": {
+        "version": "v4.4.11"
+    },
     "symfony/intl": {
         "version": "v4.4.8"
     },
@@ -439,6 +481,9 @@
     "symfony/orm-pack": {
         "version": "v1.0.6"
     },
+    "symfony/polyfill-intl-grapheme": {
+        "version": "v1.20.0"
+    },
     "symfony/polyfill-intl-icu": {
         "version": "v1.17.0"
     },
@@ -453,6 +498,12 @@
     },
     "symfony/polyfill-php73": {
         "version": "v1.11.0"
+    },
+    "symfony/property-access": {
+        "version": "v4.4.11"
+    },
+    "symfony/property-info": {
+        "version": "v5.1.8"
     },
     "symfony/proxy-manager-bridge": {
         "version": "v4.4.11"
@@ -472,11 +523,38 @@
             "config/routes.yaml"
         ]
     },
+    "symfony/security-bundle": {
+        "version": "4.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "master",
+            "version": "4.4",
+            "ref": "7b4408dc203049666fe23fabed23cbadc6d8440f"
+        },
+        "files": [
+            "config/packages/security.yaml"
+        ]
+    },
+    "symfony/security-core": {
+        "version": "v4.4.11"
+    },
+    "symfony/security-csrf": {
+        "version": "v4.4.11"
+    },
+    "symfony/security-guard": {
+        "version": "v4.4.11"
+    },
+    "symfony/security-http": {
+        "version": "v4.4.11"
+    },
     "symfony/service-contracts": {
         "version": "v1.1.5"
     },
     "symfony/stopwatch": {
         "version": "v4.3.3"
+    },
+    "symfony/string": {
+        "version": "v5.1.8"
     },
     "symfony/translation": {
         "version": "3.3",

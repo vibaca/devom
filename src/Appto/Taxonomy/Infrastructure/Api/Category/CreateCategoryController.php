@@ -1,13 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Appto\Taxonomy\Infrastructure\Api\Category;
 
-use Appto\Taxonomy\Application\Command\Category\CreateCategoryCommand;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
+use Appto\Taxonomy\Application\Command\Category\CreateCategory;
+use Appto\Taxonomy\Application\Command\Category\CreateCategoryRequest;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
 use OpenApi\Annotations as OA;
 
@@ -16,7 +16,7 @@ use OpenApi\Annotations as OA;
  *     "/categories", name="category_"
  * )
  */
-class CreateCategoryController extends AbstractController
+class CreateCategoryController
 {
     /**
      * @Route(
@@ -31,28 +31,37 @@ class CreateCategoryController extends AbstractController
      *     summary="Create Category",
      *     description="Create Category",
      *     operationId="addCategory",
-     *     @OA\Response(
-     *          response=200,
-     *          description="Success"
-     *     ),
      *     @OA\RequestBody(
      *          request="Category",
      *          description="Category object",
      *          required=true,
      *          @OA\JsonContent(ref="#/components/schemas/CategoryView")
-     *      )
+     *      ),
+     *     @OA\Response(
+     *          response=201,
+     *          description="Created"
+     *     ),
+     *     @OA\Response(
+     *          response=400,
+     *          description="Bad request"
+     *     ),
+     *     @OA\Response(
+     *          response=409,
+     *          description="Conflict"
+     *     )
      * )
      */
-    public function create(Request $request, MessageBusInterface $commandBus)
+    public function __invoke(Request $request, CreateCategory $createCategory)
     {
         $body = json_decode((string)$request->getContent());
-        $commandBus->dispatch(new CreateCategoryCommand(
+
+        $createCategory(new CreateCategoryRequest(
             $body->id,
             $body->title,
             $body->description ?? null,
             $body->position ?? 0
         ));
 
-        return new JsonResponse(null, Response::HTTP_OK);
+        return new Response(null, Response::HTTP_CREATED);
     }
 }

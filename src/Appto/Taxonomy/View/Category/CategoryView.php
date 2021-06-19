@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Appto\Taxonomy\View\Category;
 
 use Appto\Common\View\View;
@@ -48,5 +50,25 @@ class CategoryView implements View
         $this->title       = $title;
         $this->description = $description;
         $this->position    = $position;
+    }
+
+    public function id(): string
+    {
+        return $this->id;
+    }
+
+    public function title(): string
+    {
+        return $this->title;
+    }
+
+    public function description(): string
+    {
+        return $this->description;
+    }
+
+    public function position(): int
+    {
+        return $this->position;
     }
 }

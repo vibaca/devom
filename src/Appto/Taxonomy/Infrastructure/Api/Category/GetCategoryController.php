@@ -1,23 +1,22 @@
 <?php
 
+declare(strict_types=1);
 
 namespace Appto\Taxonomy\Infrastructure\Api\Category;
 
-use Appto\Common\Infrastructure\Symfony\Messenger\QueryBus;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Appto\Taxonomy\Application\Query\Category\GetCategory;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use OpenApi\Annotations as OA;
-use Appto\Taxonomy\Application\Query\Category\GetCategoryQuery;
+use Appto\Taxonomy\Application\Query\Category\GetCategoryRequest;
 
 /**
  * @Route(
  *     "/categories", name="category_"
  * )
  */
-class GetCategoryController extends AbstractController
+class GetCategoryController
 {
     /**
      * @Route(
@@ -51,13 +50,13 @@ class GetCategoryController extends AbstractController
      *         )
      *     ),
      *     @OA\Response(
-     *         response=400,
-     *         description="bad request"
+     *         response=404,
+     *         description="Not found"
      *     )
      * )
      */
-    public function getOne(Request $request, QueryBus $queryBus, string $id)
+    public function getOne(string $id, GetCategory $getCategory)
     {
-        return new JsonResponse($queryBus->query(new GetCategoryQuery($id)), Response::HTTP_OK);
+        return new JsonResponse($getCategory(new GetCategoryRequest($id)), Response::HTTP_OK);
     }
 }

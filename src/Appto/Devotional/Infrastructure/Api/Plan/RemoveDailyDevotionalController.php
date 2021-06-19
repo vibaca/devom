@@ -1,15 +1,14 @@
 <?php
 
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
-use Appto\Devotional\Application\Command\Plan\RemoveDailyDevotionalCommand;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Appto\Devotional\Application\Command\Plan\RemoveDailyDevotional;
+use Appto\Devotional\Application\Command\Plan\RemoveDailyDevotionalRequest;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
@@ -17,7 +16,7 @@ use Symfony\Component\Routing\Annotation\Route;
  *     "/yearly-plans", name="yearlyplans_"
  * )
  */
-class RemoveDailyDevotionalController extends AbstractController
+class RemoveDailyDevotionalController
 {
     /**
      * @Route(
@@ -53,19 +52,26 @@ class RemoveDailyDevotionalController extends AbstractController
      *              )
      *      ),
      *     @OA\Response(
-     *          response=200,
+     *          response=204,
      *          description="Success"
+     *     ),
+     *     @OA\Response(
+     *          response=404,
+     *          description="Not found"
+     *     ),
+     *     @OA\Response(
+     *          response=409,
+     *          description="Conflict"
      *     )
      * )
      */
-    public function removeDailyDevotional(Request $request, MessageBusInterface $commandBus, string $id, string $devotionalId)
-    {
-        $commandBus->dispatch(new RemoveDailyDevotionalCommand(
-            $id,
-            $devotionalId
-        ));
+    public function removeDailyDevotional(
+        string $id,
+        string $devotionalId,
+        RemoveDailyDevotional $removeDailyDevotional
+    ) {
+        $removeDailyDevotional(new RemoveDailyDevotionalRequest($id, $devotionalId));
 
-        return new JsonResponse(null, Response::HTTP_OK);
+        return new JsonResponse(null, Response::HTTP_NO_CONTENT);
     }
-
 }

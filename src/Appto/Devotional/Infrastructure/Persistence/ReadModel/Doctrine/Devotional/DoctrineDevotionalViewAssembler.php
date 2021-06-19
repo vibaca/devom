@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional;
 
+use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\TopicId;
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Devotional\DevotionalViewAssembler;
@@ -9,19 +12,19 @@ use Appto\Devotional\View\Devotional\PassageView;
 
 class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
 {
-    public function assemble($devotional) : DevotionalView
+    public function assemble(Devotional $devotional): DevotionalView
     {
         return new DevotionalView(
-            $devotional->id(),
-            $devotional->title(),
+            (string)$devotional->id(),
+            (string)$devotional->title(),
             new PassageView($devotional->passage()->text(), $devotional->passage()->reference()),
-            $devotional->content(),
+            (string)$devotional->content(),
             $devotional->bibleReading(),
-            $devotional->audioUrl() ? $devotional->audioUrl(): null,
+            $devotional->audioUrl() ? (string)$devotional->audioUrl() : null,
             $this->assembleTopicIds($devotional->topics()),
             $devotional->status()->value(),
-            $devotional->authorId(),
-            $devotional->publisherId()
+            (string)$devotional->authorId(),
+            (string)$devotional->publisherId()
         );
     }
 
@@ -32,9 +35,7 @@ class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
     private function assembleTopicIds(array $topics): array
     {
         return array_map(
-            function (string $topicId) {
-                return $topicId;
-            },
+            fn(TopicId $topicId) => (string)$topicId,
             $topics
         );
     }

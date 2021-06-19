@@ -2,7 +2,7 @@
     "openapi": "3.0.0",
     "info": {
         "title": "Appto Devotional",
-        "description": "This is a DEVOM server.  You can find out more about Devotionals at [http://appto.eu/devom](http://appto.eu/devom)",
+        "description": "This is a DEVOM server.  You can find out more about Devotionals at\n        [http://appto.eu/devom](http://appto.eu/devom)",
         "contact": {
             "name": "Devom Team",
             "email": "devom@appto.eu"
@@ -72,8 +72,14 @@
                     }
                 },
                 "responses": {
-                    "200": {
-                        "description": "Success"
+                    "201": {
+                        "description": "Created"
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "409": {
+                        "description": "Conflict"
                     }
                 }
             }
@@ -113,7 +119,7 @@
                         }
                     },
                     "404": {
-                        "description": "NOT FOUND"
+                        "description": "Not found"
                     }
                 }
             },
@@ -137,11 +143,14 @@
                     }
                 ],
                 "responses": {
-                    "200": {
+                    "204": {
                         "description": "Success"
                     },
                     "400": {
-                        "description": "Bad Request - You cannot delete a devotional used in a plan"
+                        "description": "Bad Request"
+                    },
+                    "409": {
+                        "description": "Conflict - You cannot delete a devotional used in a plan"
                     }
                 }
             }
@@ -180,8 +189,8 @@
                             }
                         }
                     },
-                    "400": {
-                        "description": "bad request"
+                    "404": {
+                        "description": "NOT FOUND"
                     }
                 }
             },
@@ -226,13 +235,42 @@
                     }
                 },
                 "responses": {
-                    "200": {
+                    "201": {
                         "description": "Success"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "description": "Conflict"
                     }
                 }
             }
         },
         "/yearly-plans": {
+            "get": {
+                "tags": [
+                    "YearlyPlan"
+                ],
+                "summary": "List YearlyPlans",
+                "description": "List YearlyPlans",
+                "operationId": "listYearlyPlan",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/YearlyPlanView"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "post": {
                 "tags": [
                     "YearlyPlan"
@@ -268,8 +306,8 @@
                 "tags": [
                     "YearlyPlan"
                 ],
-                "summary": "YearlyPlan Devotionals",
-                "description": "Check if Exists YearlyPlan Devotionals",
+                "summary": "Devotional exists in Yearly Plans",
+                "description": "Check if devotional exists in yearly plans",
                 "operationId": "existsYearlyPlan",
                 "parameters": [
                     {
@@ -337,8 +375,8 @@
                             }
                         }
                     },
-                    "400": {
-                        "description": "bad request"
+                    "404": {
+                        "description": "NOT FOUND"
                     }
                 }
             },
@@ -372,8 +410,14 @@
                     }
                 ],
                 "responses": {
-                    "200": {
+                    "204": {
                         "description": "Success"
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "409": {
+                        "description": "Conflict"
                     }
                 }
             }
@@ -414,6 +458,31 @@
                     },
                     "404": {
                         "description": "NOT FOUND"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "YearlyPlan"
+                ],
+                "summary": "Remove YearlyPlan",
+                "description": "Remove YearlyPlan",
+                "operationId": "RemoveYearlyPlan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of Plan",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
                     }
                 }
             }
@@ -465,8 +534,14 @@
                     }
                 },
                 "responses": {
-                    "200": {
-                        "description": "Success"
+                    "201": {
+                        "description": "Created"
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "409": {
+                        "description": "Conflict"
                     }
                 }
             }
@@ -505,8 +580,8 @@
                             }
                         }
                     },
-                    "400": {
-                        "description": "bad request"
+                    "404": {
+                        "description": "Not found"
                     }
                 }
             }
@@ -635,7 +710,8 @@
                 "description": "YearlyPlan model",
                 "required": [
                     "id",
-                    "year"
+                    "year",
+                    "title"
                 ],
                 "properties": {
                     "id": {
@@ -647,6 +723,14 @@
                         "description": "year > 0",
                         "type": "integer",
                         "format": "int"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "coverPhotoUrl": {
+                        "type": "string",
+                        "format": "url",
+                        "nullable": true
                     }
                 },
                 "type": "object",

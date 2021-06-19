@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Appto\Devotional\Domain\Devotional;
 
 use Appto\Common\Domain\DomainEvent;
@@ -8,37 +10,25 @@ use DateTimeInterface;
 
 abstract class DevotionalEvent implements DomainEvent
 {
-    private $devotionalId;
-    private $publisherId;
     /** @var DateTimeInterface */
     private $occurredOn;
     private $eventVersion;
 
-    public function __construct(DevotionalId $devotionalId, PublisherId $publisherId)
+    abstract public function eventName(): string;
+
+    public function __construct()
     {
-        $this->devotionalId = $devotionalId;
-        $this->publisherId = $publisherId;
         $this->occurredOn = new DateTime('now');
         $this->eventVersion = '1';
     }
 
-    public function eventVersion() : string
+    public function eventVersion(): string
     {
         return $this->eventVersion;
     }
 
-    public function occurredOn() : DateTimeInterface
+    public function occurredOn(): DateTimeInterface
     {
         return $this->occurredOn;
-    }
-
-    public function devotionalId() : DevotionalId
-    {
-        return $this->devotionalId;
-    }
-
-    public function publisherId() : PublisherId
-    {
-        return $this->publisherId;
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan;
 
@@ -8,12 +9,15 @@ use Appto\Devotional\View\Plan\YearlyPlanViewAssembler;
 
 class DoctrineYearlyPlanViewAssembler implements YearlyPlanViewAssembler
 {
-
-    public function assemble($yearlyPlan): YearlyPlanView
+    public function assemble(\stdClass $yearlyPlan): YearlyPlanView
     {
-        return new YearlyPlanView(
+        $view = new YearlyPlanView(
             $yearlyPlan->id,
-            $yearlyPlan->year
+            (int)$yearlyPlan->year,
+            $yearlyPlan->title,
+            $yearlyPlan->coverPhotoUrl ? $yearlyPlan->coverPhotoUrl : null
         );
+
+        return $view;
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan;
 
@@ -11,22 +12,22 @@ use Appto\Devotional\View\Devotional\PassageView;
 
 class DoctrineDailyDevotionalViewAssembler implements DailyDevotionalViewAssembler
 {
-    public function assemble($dailyDevotional): DailyDevotionalView
+    public function assemble(\stdClass $dailyDevotional): DailyDevotionalView
     {
         return new DailyDevotionalView(
             new DevotionalView(
                 $dailyDevotional->id,
                 $dailyDevotional->title,
-                new PassageView($dailyDevotional->passagetext, $dailyDevotional->passagereference),
+                new PassageView($dailyDevotional->passageText, $dailyDevotional->passageReference),
                 $dailyDevotional->content,
-                $dailyDevotional->biblereading,
-                $dailyDevotional->audiourl ? $dailyDevotional->audiourl: null,
+                $dailyDevotional->bibleReading,
+                $dailyDevotional->audioUrl ? $dailyDevotional->audioUrl : null,
                 $this->assembleTopicIds(json_decode($dailyDevotional->topics)),
-                $dailyDevotional->status,
-                $dailyDevotional->authorid,
-                $dailyDevotional->publisherid
+                (int)$dailyDevotional->status,
+                $dailyDevotional->authorId,
+                $dailyDevotional->publisherId
             ),
-            $dailyDevotional->day
+            (int)$dailyDevotional->day
         );
     }
 
@@ -37,9 +38,7 @@ class DoctrineDailyDevotionalViewAssembler implements DailyDevotionalViewAssembl
     private function assembleTopicIds(array $topics): array
     {
         return array_map(
-            function (string $topicId) {
-                return $topicId;
-            },
+            fn(string $topicId) => $topicId,
             $topics
         );
     }

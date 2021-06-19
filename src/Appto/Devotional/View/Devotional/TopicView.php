@@ -36,5 +36,4 @@ class TopicView implements View
         $this->id = $id;
         $this->title = $title;
     }
-
 }

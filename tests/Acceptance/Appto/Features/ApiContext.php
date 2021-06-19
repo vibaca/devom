@@ -1,26 +1,42 @@
 <?php
 
+declare(strict_types=1);
 
 namespace Test\Acceptance\Appto\Features;
 
 use Behat\Gherkin\Node\PyStringNode;
 use Behat\Mink\Session;
 use Behat\MinkExtension\Context\RawMinkContext;
-use Test\Common\Infrastructure\Mink\MinkHelper;
-use Test\Common\Infrastructure\Mink\MinkSessionRequestHelper;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Tools\SchemaTool;
+use Test\Acceptance\Appto\Mink\MinkHelper;
+use Test\Acceptance\Appto\Mink\MinkSessionRequestHelper;
 use RuntimeException;
+use Behat\Behat\Hook\Scope\BeforeFeatureScope;
 
 class ApiContext extends RawMinkContext
 {
     private $sessionHelper;
     private $minkSession;
     private $request;
+    private static $entityManager;
 
-    public function __construct(Session $minkSession)
+    public function __construct(Session $minkSession, EntityManagerInterface $entityManager)
     {
         $this->minkSession   = $minkSession;
         $this->sessionHelper = new MinkHelper($this->minkSession);
-        $this->request       = new MinkSessionRequestHelper(new MinkHelper($minkSession));
+        $this->request       = new MinkSessionRequestHelper($this->sessionHelper);
+        self::$entityManager = $entityManager;
+    }
+
+    /** @BeforeFeature */
+    public static function setupFeature(BeforeFeatureScope $scope)
+    {
+        self::$entityManager->clear();
+        $meta = self::$entityManager->getMetadataFactory()->getAllMetadata();
+        $tool = new SchemaTool(self::$entityManager);
+        $tool->dropSchema($meta);
+        $tool->createSchema($meta);
     }
 
     /**

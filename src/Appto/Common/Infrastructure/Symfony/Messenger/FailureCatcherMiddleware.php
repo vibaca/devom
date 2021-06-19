@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Appto\Common\Infrastructure\Symfony\Messenger;
 
 use Symfony\Component\Messenger\Envelope;

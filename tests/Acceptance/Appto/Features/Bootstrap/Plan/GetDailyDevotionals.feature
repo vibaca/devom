@@ -1,3 +1,4 @@
+@plan @get-daily-devotionals
 Feature: Get Daily Devotionals
   In order to get Daily Devotionals on the platform
   As a reader
@@ -48,7 +49,9 @@ Feature: Get Daily Devotionals
     """
     {
         "id": "5a5e382a-f29b-4538-9bb1-62f22f5c7e17",
-        "year": 2030
+        "year": 2030,
+        "title": "plan 2030",
+        "coverPhotoUrl": null
      }
     """
 
@@ -60,14 +63,14 @@ Feature: Get Daily Devotionals
     """
 
   Scenario: From a Plan with Devotionals
-    Given I send a POST request to "/yearly-plans/5a5e382a-f29b-4538-9bb1-62f22f5c7e17/devotionals" with body:
+    When I send a POST request to "/yearly-plans/5a5e382a-f29b-4538-9bb1-62f22f5c7e17/devotionals" with body:
     """
     {
       "devotionalId": "c8c15ec7-daa0-4b81-86a0-66d0c38284fc",
       "day": 1
     }
     """
-    Given I send a POST request to "/yearly-plans/5a5e382a-f29b-4538-9bb1-62f22f5c7e17/devotionals" with body:
+    When I send a POST request to "/yearly-plans/5a5e382a-f29b-4538-9bb1-62f22f5c7e17/devotionals" with body:
     """
     {
       "devotionalId": "a7cf2372-4282-4687-bded-f7940d15f672",

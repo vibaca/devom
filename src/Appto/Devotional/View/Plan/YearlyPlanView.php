@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Appto\Devotional\View\Plan;
 
 use Appto\Common\View\View;
@@ -10,7 +12,7 @@ use Appto\Common\View\View;
  * @OA\Schema(
  *     title="YearlyPlan model",
  *     description="YearlyPlan model",
- *     required={"id", "year"},
+ *     required={"id", "year", "title"},
  *     @OA\Xml(
  *         name="yearlyPlanView"
  *     )
@@ -34,12 +36,47 @@ class YearlyPlanView implements View
      */
     public $year;
 
+    /**
+     * @OA\Property()
+     * @var string
+     */
+    public $title;
+
+    /**
+     * @OA\Property(format="url")
+     * @var null|string
+     */
+    public $coverPhotoUrl;
+
     public function __construct(
         string $id,
-        int $year
+        int $year,
+        string $title,
+        ?string $coverPhotoUrl
     ) {
         $this->id = $id;
         $this->year = $year;
+        $this->title = $title;
+        $this->coverPhotoUrl = $coverPhotoUrl;
     }
 
+    public function id(): string
+    {
+        return $this->id;
+    }
+
+    public function year(): int
+    {
+        return $this->year;
+    }
+
+    public function title(): string
+    {
+        return $this->title;
+    }
+
+    public function coverPhotoUrl(): ?string
+    {
+        return $this->coverPhotoUrl;
+    }
 }

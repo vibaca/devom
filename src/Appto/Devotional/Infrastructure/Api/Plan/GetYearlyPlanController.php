@@ -1,23 +1,22 @@
 <?php
 
+declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
-use Appto\Common\Infrastructure\Symfony\Messenger\QueryBus;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Appto\Devotional\Application\Query\Plan\GetYearlyPlan;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use OpenApi\Annotations as OA;
-use Appto\Devotional\Application\Query\Plan\GetYearlyPlanQuery;
+use Appto\Devotional\Application\Query\Plan\GetYearlyPlanRequest;
 
 /**
  * @Route(
  *     "/yearly-plans", name="yearly-plans_"
  * )
  */
-class GetYearlyPlanController extends AbstractController
+class GetYearlyPlanController
 {
     /**
      * @Route(
@@ -56,8 +55,8 @@ class GetYearlyPlanController extends AbstractController
      *     )
      * )
      */
-    public function getYearlyPlan(Request $request, QueryBus $queryBus, string $id)
+    public function __invoke(string $id, GetYearlyPlan $getYearlyPlan)
     {
-        return new JsonResponse($queryBus->query(new GetYearlyPlanQuery($id)), Response::HTTP_OK);
+        return new JsonResponse($getYearlyPlan(new GetYearlyPlanRequest($id)), Response::HTTP_OK);
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Appto\Devotional\View\Devotional;
 
 use Appto\Common\View\View;
@@ -37,5 +39,4 @@ class PassageView implements View
         $this->text = $text;
         $this->reference = $reference;
     }
-
 }

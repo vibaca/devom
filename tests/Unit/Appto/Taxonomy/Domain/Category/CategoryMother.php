@@ -13,9 +13,9 @@ class CategoryMother extends Mother
     public static function create(
         string $id,
         string $title,
-        ?string $description=null,
-        ?int $position=null
-    ) : Category {
+        ?string $description = null,
+        ?int $position = null
+    ): Category {
         return new Category(
             new CategoryId($id),
             new Title($title),
@@ -24,7 +24,7 @@ class CategoryMother extends Mother
         );
     }
 
-    public static function random() : Category
+    public static function random(): Category
     {
         return self::create(
             self::faker()->uuid,

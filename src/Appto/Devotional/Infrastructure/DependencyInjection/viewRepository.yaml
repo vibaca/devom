@@ -6,9 +6,8 @@ services:
 
 
     Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\:
-        #        *{Entity,*ViewRepository,Assembler}.php'
-        resource: '%kernel.project_dir%/src/Appto/Devotional/Infrastructure/Persistence/ReadModel/Doctrine/**/*{Repository,Assembler,Entity,*ViewRepository}.php'
-#        resource: '%kernel.project_dir%/src/Appto/Devotional/Infrastructure/Persistence/ReadModel/Doctrine/**/{Entity,*ViewAssembler.php,*ViewRepository.php}'
+#        resource: '%kernel.project_dir%/src/Appto/Devotional/Infrastructure/Persistence/ReadModel/Doctrine/**/*{Repository,Assembler,Entity,*ViewRepository}.php'
+        resource: '%kernel.project_dir%/src/Appto/Devotional/Infrastructure/Persistence/ReadModel/Doctrine/**/*.php'
         autoconfigure: true
 
     Appto\Devotional\View\Devotional\DevotionalViewRepository: '@Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional\DoctrineDevotionalViewRepository'

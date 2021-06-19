@@ -1,15 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Appto\Devotional\Domain\Devotional;
 
 use Appto\Common\Domain\StringValueObject;
-use Appto\Devotional\Domain\Devotional\Exception\InvalidTitleException;
 
 class Title extends StringValueObject
 {
-    protected function guard(string $value) : void
+    protected function guard(string $value): void
     {
-        if (empty($value)){
+        if (empty($value)) {
             throw new InvalidTitleException($value);
         }
     }

@@ -2,7 +2,9 @@
 
 namespace Appto\Common\Domain\DateTime;
 
-class InvalidYearException extends \DomainException
+use Appto\Common\Domain\Exception\InvalidArgumentException;
+
+class InvalidYearException extends \DomainException implements InvalidArgumentException
 {
     public function __construct(int $value)
     {

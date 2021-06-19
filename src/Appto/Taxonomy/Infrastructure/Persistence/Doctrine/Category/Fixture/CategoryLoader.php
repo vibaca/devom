@@ -16,7 +16,7 @@ class CategoryLoader extends FixtureLoader
 
     public function load(ObjectManager $manager)
     {
-        $content = Yaml::parseFile(\dirname(__DIR__).'/Fixture/dev.yml');
+        $content = Yaml::parseFile(\dirname(__DIR__) . '/Fixture/dev.yml');
 
         foreach ($content['category'] as $id => $data) {
             $category = new Category(
@@ -26,10 +26,9 @@ class CategoryLoader extends FixtureLoader
                 new NaturalNumber($data['position'])
             );
             $manager->persist($category);
-            $this->addReference(self::REFERENCE.'_'.$id, $category);
+            $this->addReference(self::REFERENCE . '_' . $id, $category);
         }
 
         $manager->flush();
     }
-
 }

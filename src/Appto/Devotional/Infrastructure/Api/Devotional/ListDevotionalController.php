@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Appto\Devotional\Infrastructure\Api\Devotional;
 
 use Appto\Devotional\View\Devotional\DevotionalViewRepository;
@@ -10,8 +12,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
 use OpenApi\Annotations as OA;
-
-
 
 /**
  * @Route(
@@ -47,7 +47,7 @@ class ListDevotionalController extends AbstractController
      *     )
      * )
      */
-    public function list(DevotionalViewRepository $devotionalViewRepository, Request $request, MessageBusInterface $queryBus)
+    public function list(DevotionalViewRepository $devotionalViewRepository)
     {
         return new JsonResponse($devotionalViewRepository->all(), Response::HTTP_OK);
     }
