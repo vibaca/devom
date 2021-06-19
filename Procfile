@@ -1,1 +1,1 @@
-web: vendor/bin/heroku-php-nginx -C etc/infrastructure/prod/nginx/heroku.conf public/
+web: vendor/bin/heroku-php-nginx -C local/prod/nginx/heroku.conf public/
