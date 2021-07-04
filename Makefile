@@ -86,12 +86,6 @@ restart: ## restart your containers
 make sh:
 	@docker exec -it $(CONTAINER_PHP) sh
 
-# 🗄️ Data Base (AVOID in production)
-migration:
-	@docker exec -it $(CONTAINER_PHP) bin/console d:m:m --no-interaction
-	
-fixtures:		
-	bin/console d:f:l -n
 		
 # 📝 Api commands
 api-doc: ## generate or update swagger API Doc
