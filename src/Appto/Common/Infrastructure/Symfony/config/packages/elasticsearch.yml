@@ -1,0 +1,10 @@
+parameters:
+    es_config: {'hosts': ['%env(resolve:ELASTICSEARCH_HOST)%']}
+
+services:
+    # lots of service definitions in between
+    Elasticsearch\ClientBuilder: ~
+
+    Elasticsearch\Client:
+        factory:   ['@Elasticsearch\ClientBuilder', fromConfig]
+        arguments: ['%es_config%']
