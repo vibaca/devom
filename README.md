@@ -1,54 +1,60 @@
 # DEVOM API
 #
+Devotional manager microservice
+
 
 ### Requirements
 - Docker
 
 ### Install
 
-Download repository
+1. [Install Infrastructure](https://gitlab.com/appto/infrastructure/-/tree/master)
+
+2. [Download repository](https://bitbucket.org/appto/devom/src/master)
 ```
 git clone [repository]
 ```
+
+3. Build or Up container
+First build: `make build`
+Up service: `make start`
+
+4. Create Database
 ```
-cp .env.dist .env
+make sh
+bin/console d:d:c
+bin/console d:m:m --no-interaction
 ```
 
+5. Load fixtures
 
-Build
-
-The first installation 
 ```
-make build
+bin/console d:f:l -n
 ```
 
-Create database
-```
-make db
-```
 
 ### HOW TO RUN 
 *Docker:*
-UNIT TEST
-Run Unit Tests
+
+Unit Tests
 ```
-make test
+make sh
+composer phpunit
 ```
 
-Test Coverave
+Acceptance Tests
+```
+composer behat
+```
+
+Test Coverage
 1. run coverage
 ```
 make coverage
 ```
 2. Open report
 ```
-./build/test_results/phpunit/coverage/index.html
-```
-
-ACCEPTANCE TEST
-```
-make build-test
-make acceptance 
+./var/test_results/phpunit/coverage/index.html
 ```
 
 
