@@ -1,6 +1,25 @@
 # DEVOM API
 #
-Devotional manager microservice
+DEVOM is a Devotional Manager service.
+
+The devotinal publishers can publish devotionals and plans.
+
+
+## Model
+
+```
+
+  ┌───────────────────┐           ┌───────────────────┐
+  │    Devotional     │           │       Topic       │ 
+  └───────────────────┘           └───────────────────┘
+
+
+  ┌───────────────────┐           ┌───────────────────┐
+  │       Plan        │<>─────────│  DailyDevotional  │ 
+  └───────────────────┘           └───────────────────┘ 
+
+```
+## How can I use it?
 
 
 ### Requirements
@@ -12,11 +31,16 @@ Devotional manager microservice
 
 2. [Download repository](https://bitbucket.org/appto/devom/src/master)
 ```
-git clone [repository]
+git clone git@bitbucket.org:appto/devom.git
 ```
 
+Copy `.env` to `.env.local` and update your environment `APP_ENV=dev`
+
+
 3. Build or Up container
+
 First build: `make build`
+
 Up service: `make start`
 
 4. Create Database
