@@ -100,7 +100,7 @@ then
     echo -e "${NA}"
     exit 0
 else
-    echo -e "${YELLOW}[INFO] ${NA}Cancelled push due to 'test' task error (run '${YELLOW}make test${NA}' for more information)"
+    echo -e "${YELLOW}[INFO] ${NA}Cancelled push due to 'test' task error (run '${YELLOW}composer test${NA}' for more information)"
     echo -e "${RED}"
     exit 1
 fi

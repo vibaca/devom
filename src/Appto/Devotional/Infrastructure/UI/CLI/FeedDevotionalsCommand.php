@@ -11,28 +11,34 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-
 use Appto\Devotional\Application\Query\Plan\ListYearlyPlan;
 use Appto\Devotional\Application\Query\Plan\ListYearlyPlanRequest;
-
+use Appto\Devotional\View\Plan\YearlyPlanView;
+use Appto\Devotional\Application\Query\Plan\GetDailyDevotionals;
+use Appto\Devotional\Application\Query\Plan\GetDailyDevotionalsRequest;
 
 class FeedDevotionalsCommand extends Command
 {
     protected static $defaultName = 'app:feed:devotionals';
 
     private $client;
-
     private $listYearlyPlan;
+    private $listDailyDevotionals;
 
     /**
      * @var array
      */
     private $indexDefinition;
 
-    public function __construct(Client $client, ListYearlyPlan $listYearlyPlan, array $indexDefinition=['index'=>'devotionals'])
-    {
+    public function __construct(
+        Client $client,
+        ListYearlyPlan $listYearlyPlan,
+        GetDailyDevotionals $listDailyDevotionals,
+        array $indexDefinition = ['index' => 'devotionals']
+    ) {
         $this->client = $client;
         $this->listYearlyPlan = $listYearlyPlan;
+        $this->listDailyDevotionals = $listDailyDevotionals;
         $this->indexDefinition = $indexDefinition;
         parent::__construct(null);
     }
@@ -72,20 +78,36 @@ class FeedDevotionalsCommand extends Command
     {
         $plans = ($this->listYearlyPlan)(new ListYearlyPlanRequest());
 
-        foreach ($plans as $key => $plan) {        
+        foreach ($plans as $key => $plan) {
+            $this->indexDevotionals($plan);
+        }
+    }
+
+    private function indexDevotionals(YearlyPlanView $plan): void
+    {
+        $dailyDevotionals = ($this->listDailyDevotionals)(new GetDailyDevotionalsRequest($plan->id));
+
+        foreach ($dailyDevotionals as $key => $dailyDevotional) {
+            $devotional = $dailyDevotional->devotional;
+
             $doc = array_merge(
                 $this->indexDefinition,
                 [
-                    'id' => $plan->id,
+                    'id' => sprintf('%s.%s', $plan->id, $devotional->id),
                     'body' => [
-                        'title' => $plan->title,
+                        'title' => $devotional->title,
+                        'plans' => $plan->title,
                         'year' => $plan->year,
-                        'author' => 'author name',
-                        'publisher' => 'publisher name',
-                        'content' => 'devotional content'
+                        'content' => $devotional->content,
+                        'passage_text' => $devotional->passage->text,
+                        'passage_reference' => $devotional->passage->reference,
+                        'bible_reading' => $devotional->bibleReading,
+                        'author' => 'Margarita Burt',
+                        'publisher' => 'David y Margarita Burt',
                     ]
                 ]
             );
+
             $this->client->index($doc);
         }
     }
@@ -95,7 +117,7 @@ class FeedDevotionalsCommand extends Command
      */
     private function createIndex(): void
     {
-        if ($this->client->indices()->exists($this->indexDefinition)){
+        if ($this->client->indices()->exists($this->indexDefinition)) {
             $this->client->indices()->delete($this->indexDefinition);
         }
 
@@ -130,6 +152,44 @@ class FeedDevotionalsCommand extends Command
                         "mappings" => [
                             "properties" => [
                                 "title" => [
+                                    "type" => "text",
+                                    "analyzer" => "autocomplete",
+                                    "search_analyzer" => "standard"
+                                ],
+                                "content" => [
+                                    "type" => "text",
+                                    "analyzer" => "autocomplete",
+                                    "search_analyzer" => "standard"
+                                ],
+                                "passage_text" => [
+                                    "type" => "text",
+                                    "analyzer" => "autocomplete",
+                                    "search_analyzer" => "standard"
+                                ],
+                                "passage_reference" => [
+                                    "type" => "keyword",
+                                    // "analyzer" => "autocomplete",
+                                    // "search_analyzer" => "standard"
+                                ],
+                                "bible_reading" => [
+                                    "type" => "keyword",
+                                    // "analyzer" => "autocomplete",
+                                    // "search_analyzer" => "standard"
+                                ],
+                                "plans" => [
+                                    "type" => "text",
+                                    "analyzer" => "autocomplete",
+                                    "search_analyzer" => "standard"
+                                ],
+                                "year" => [
+                                    "type" => "short",
+                                ],
+                                "author" => [
+                                    "type" => "text",
+                                    "analyzer" => "autocomplete",
+                                    "search_analyzer" => "standard"
+                                ],
+                                "publisher" => [
                                     "type" => "text",
                                     "analyzer" => "autocomplete",
                                     "search_analyzer" => "standard"

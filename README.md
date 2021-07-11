@@ -34,6 +34,9 @@ The devotinal publishers can publish devotionals and plans.
 git clone git@bitbucket.org:appto/devom.git
 ```
 
+Copy `.env` to `.env.local` and update your environment `APP_ENV=dev`
+
+
 3. Build or Up container
 
 First build: `make build`

@@ -1,10 +1,21 @@
 parameters:
     es_config: {'hosts': ['%env(resolve:ELASTICSEARCH_HOST)%']}
+    aws_handler_config: 
+        - {'enabled': '%env(resolve:AWS_ES_HANDLER)%'}
+        - {'aws_access_key_id' : '%env(resolve:AWS_KEY)%'}
+        - {'aws_secret_access_key' : '%env(resolve:AWS_SECRET)%'}
+        - {'aws_region' : '%env(resolve:AWS_REGION)%'}
+        # 'aws_session_token' : '...', 
 
 services:
+
+    Appto\Common\Infrastructure\Aws\AwsElasticHandler:  
+        arguments: ['%aws_handler_config%']
+
+
     # lots of service definitions in between
     Elasticsearch\ClientBuilder: ~
 
     Elasticsearch\Client:
         factory:   ['@Elasticsearch\ClientBuilder', fromConfig]
-        arguments: ['%es_config%']
+        arguments: ['%es_config%', {'handler': 'Appto\Common\Infrastructure\Aws\AwsElasticHandler'}]
