@@ -1,4 +1,4 @@
-@plan @get-devotional
+@devotional @get-devotional
 Feature: Get Devotional
   In order to get devotional on the platform
   As a reader

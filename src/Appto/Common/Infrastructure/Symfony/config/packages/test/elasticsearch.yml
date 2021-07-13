@@ -1,0 +1,14 @@
+parameters:
+    es_hosts: ['%env(resolve:ELASTICSEARCH_HOST)%']
+    aws_handler_config: {'status': 200, 'transfer_stats': {'total_time': 100}, 'body': '%kernel.project_dir%/local/elastic/40_hits.json', 'effective_url': 'localhost'}
+
+services:
+    Appto\Common\Infrastructure\Persistence\Elastic\ElasticMockHandler:
+        arguments: ['%aws_handler_config%', '@logger']
+
+    Elasticsearch\ClientBuilder: ~
+
+    Elasticsearch\Client:
+        factory:   ['@Elasticsearch\ClientBuilder', fromConfig]
+        arguments: 
+            - {'hosts':'%es_hosts%', 'handler': '@Appto\Common\Infrastructure\Persistence\Elastic\ElasticMockHandler'}

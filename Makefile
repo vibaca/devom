@@ -57,8 +57,8 @@ start-prod start-test: ## up docker containers
 	@docker-compose -f local/docker-compose.$(ENV).yaml up -d
 
 start-ci:
-	docker-compose build --build-arg SSH_PRIVATE_KEY="$(cat ~/.ssh/amelendres)"
-	docker-composer up
+	docker-compose build --build-arg SSH_PRIVATE_KEY="$$(cat ~/.ssh/amelendres)"
+	docker-compose up -d
 
 stop: CMD=stop
 

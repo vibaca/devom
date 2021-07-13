@@ -1,0 +1,189 @@
+{
+  "took" : 116,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 40,
+      "relation" : "eq"
+    },
+    "max_score" : 3.492797,
+    "hits" : [
+      {
+        "_index" : "devotionals",
+        "_type" : "_doc",
+        "_id" : "708390b6-7cd9-11ea-bc55-0242ac130004",
+        "_score" : 3.492797,
+        "_source" : {
+          "title" : "DOLOR POR ISRAEL",
+          "plans" : "Plan 2020",
+          "year" : 2020,
+          "content" : "Lectura: Romanos 10:1-5. Pablo aquí expresa sus profundos sentimientos en cuanto la perdición de Israel. No tiene consuelo. Está sufriendo por el rechazo de Israel de su Mesías. Le causa tanta angustia que cambiaría de lugar con ellos e iría al infierno para que ellos pudiesen ser salvos. Está diciendo que abandonaría su lugar en el cielo para que ellos lo pudiesen ocupar y, a cambio, que él mismo iría al infierno, para estar siempre separado de Cristo. Ahora esto es amor. ¡Cuántas madres creyentes, frente a la posible condenación de un hijo, no han dicho lo mismo!, que sacrificaría su lugar en el cielo con tal que su hijo lo ocupase. Para ellas es inconcebible pensar en disfrutar de las glorias del cielo sabiendo que sus hijos están en el infierno. No es que amen más a su hijo que al Señor, esto no; es que no pueden soportar la idea de que su hijo se condene. Le ama más que a su propia alma. Sacrificarían su propia salvación para que su hijo la pudiese tener. Es la expresión máxima de amor y angustia. Pero no hay trato. Dios no acepta las condiciones de este acuerdo, porque ya ha pagado el precio Él mismo para la salvación de todos los que quieren venir a Él por medio de Cristo. Pero toma nota de la angustia de esta madre, ve su corazón, e insiste con su hijo. Dios puede poner circunstancias en su vida que le muevan hacía Cristo, pero no lo hará en contra de la voluntad de la persona; trabaja su voluntad para que libremente desea ser salvo. Exactamente como Dios salva un alma es una misteriosa combinación de la voluntad del individuo, el poder de la convicción de pecado por parte del Espíritu Santo, la gracia de Dios, el sacrificio de Cristo, las intercesiones de otros creyentes y la eterna elección de Dios. Todo influye, cada cosa en su esfera. Cada escuela de teología tiene su énfasis particular, pero todas estas ideas forman parte del proceso de la salvación y no tenemos derecho a excluir ninguna de ellas. El caso de Israel da mucho sufrimiento a Pablo por el lugar tan especial que Israel ha ocupado en los propósitos de Dios: Israel es el primogénito de Dios y Él es el Padre de Israel; ellos han visto la gloria de Dios que ha llenado primero el Tabernáculo y posteriormente el Templo; Dios ha hecho pactos con Israel; a ellos les ha dado su ley, escrito por su propio dedo; ellos han tenido el sacerdocio y los sacrificios por el pecado; Dios les ha revelado sus promesas, sobre todo, la del Mesías; Dios les ha dado los patriarcas, y Moisés, Josué, Samuel y David; y Cristo nació de su misma raza. Estos son ocho motivos poderosos que deberían de haberles conducido a la fe en Cristo, pero en lugar de esto, han endurecido sus corazones, haciéndose aún más culpables, y la justicia de su condenación le da al apóstol aún más dolor. Cuánto más privilegio, más culpable es la persona que rechaza al Salvador. El amor nuestro hacía la persona perdida es un vivo reflejo del amor de Dios.",
+          "passage_text" : "“Tengo gran tristeza y continuo dolor en mi corazón, porque deseara yo mismo ser anatema, separado de Cristo, por amor a mis hermanos, los que son mis parientes según la carne”",
+          "passage_reference" : "Rom. 10:2, 3",
+          "bible_reading" : "Romanos 10:1-5",
+          "author" : "Margarita Burt",
+          "publisher" : "David y Margarita Burt"
+        }
+      },
+      {
+        "_index" : "devotionals",
+        "_type" : "_doc",
+        "_id" : "4290aa32-73d4-4f73-839d-6780d3d5ecd7",
+        "_score" : 3.2952223,
+        "_source" : {
+          "title" : "NUESTRO AMIGO",
+          "plans" : "Plan 2019",
+          "year" : 2019,
+          "content" : "Uno hay por encima de todos los demás que bien merece el nombre de Amigo: \n\nSu amor excede el de un hermano: es valioso, nos viene gratis y no tiene fin; \n\nLos que prueban su bondad encuentran que es amor eterno. \n\n¿Cuál de todos nuestros amigos estaría dispuesto a derramar su sangre para salvarnos?\n\nNinguno. Sin embargo nuestro Salvador lo hizo para reconciliarnos en sí mismo con Dios: \n\n¡El suyo fue amor sin límite de verdad! Jesús es un Amigo cuando más lo necesitamos. \n\nCuando vivía humillado en la tierra, “Amigo de pecadores” fue su nombre;\n\nAhora, exaltado sobre toda gloria, todavía se gloría en el mismo nombre: \n\nTodavía nos llama hermanos, amigos, y todavía atiende a todas nuestras necesidades. \n\n¿Podríamos soportar los unos de los otros lo que Él diariamente soporta de nosotros? \n\nNo obstante este glorioso Amigo y Hermano nos ama, a pesar de que le tratemos así;\n\nAunque le paguemos mal por bien, todavía nos cuenta como hermanos suyos. \n\n¡O, para gracia para ablandar nuestros corazones! Enséñanos, Señor, por fin, a amar:\n\n¡Qué pena! que nosotros olvidemos demasiadas veces qué Amigo tenemos arriba;\n\nPero, cuando nuestras almas lleguen a casa, entonces te amaremos como debemos.\n\nJohn Newton, 1725-1807\n\nSALMO 131\n\n“En verdad que me he comportado y he acallado mi alma como un niño destetado de su madre; como un niño destetado está mi alma” Salmo 131:2).\n\nTranquiliza, Señor, mi corazón rebelde; hazme enseñable y manso,\n\nCorrecto, humilde y sincero; hazme como un niño destetado,\n\nLibre de sospecha y envidia, contento con lo que te contenta a ti.\n\nLo que Tú provees hoy, que lo pueda recibir como un niño,\n\nLo que pase mañana, que pueda dejarlo a tu sabiduría: \n\nBasta que Tú te ocupes de él; ¿por qué debo preocuparme yo?\n\nComo un niño depende de los que se ocupan de él, \n\nSabe que no es ni fuerte, ni sabio, y teme tomar un paso solito,\n\nQue yo permanezca como niño contigo como mi Padre, mi Guardián, y Guía. \n\nAsí, protegido de las trampas de Satanás, guardado de peligros, libre de temores,\n\nQue pueda vivir de tus sonrisas, hasta que llegue la hora designada, \n\nCuando los hijos de Dios comprueben la totalidad del amor sin medida de su Padre.  \n\nJohn Newton, 1725-1807\n\n",
+          "passage_text" : "“Dicen: He aquí un hombre comilón, y bebedor de vino, amigo de publicanos y de pecadores” (Mat. 11:19). “Nadie tiene mayor amor que este, que uno ponga su vida por sus amigos (Juan 15:13). “He aquí mi madre y mis hermanos” (Mt. 12:46).",
+          "passage_reference" : "",
+          "bible_reading" : "",
+          "author" : "Margarita Burt",
+          "publisher" : "David y Margarita Burt"
+        }
+      },
+      {
+        "_index" : "devotionals",
+        "_type" : "_doc",
+        "_id" : "2061ead9-d557-4252-b5cc-9318eca3f53b",
+        "_score" : 2.460227,
+        "_source" : {
+          "title" : "EL MUNDO RENUNCIADO",
+          "plans" : "Plan 2019",
+          "year" : 2019,
+          "content" : "Una vez que el creyente ha visto a Jesús, el mundo no le guarda ningún atractivo. Palidece ante la gloriosa luz del Señor. Para él el mundo ha perdido todo su atractivo. Sus placeres momentáneos no le llenaron cuando andaban en ellas, y ahora menos; nada de lo que el mundo podría ofrecerle le movería de dejar lo que ha encontrado en Cristo. En el siguiente himno, John Newton expresa su repudia de mundo: \n\nDeja que las mentes mundanas sigan al mundo,\n\nNo tiene ningún encanto para mí:\n\nUna vez también admiraba sus ofertas,\n\nPero la gracia me ha hecho libre. \n\nSus placeres ya no me agradan,\n\nYa no me pueden satisfacer;\n\nQue se alejen de mi corazón sus goces,\n\nAhora he visto al Señor. \n\nComo con la luz del nuevo día\n\nTodas las estrellas son escondidas,\n\nAsí desvanecen los placeres de este mundo\n\nCuando Jesús es revelado. \n\nTales cosas ya no me atraen,\n\nLos mando a todos que se vayan;\n\nSu nombre, y amor, y voz de gracia,\n\nHan cautivado mi inestable corazón. \n\nAhora, Señor, quisiera ser solo tuyo,\n\nY vivir enteramente para ti;\n\nDe pura gracia amas y tienes como propio\n\n¡A un gusano miserable como yo! \n\n¡Sí! Aunque de pecadores soy el peor, \n\nNo puedo dudar de tu voluntad; \n\nPorque si no me hubieses amado primero,\n\nTodavía yo te rechazaría.       John Newton, 1725-1807\n\nJohn Newton nunca dejó de maravillarse de la gracia de Dios que le alcanzo aun a él. \n\nYa había visto lo terrible que es este mundo; nada podría inducirle a volver a él una vez que había encontrado el amor de Cristo.  \n\n",
+          "passage_text" : "“No amen al mundo ni nada de lo que hay en él. Si alguien ama al mundo, no tiene el amor del Padre. Porque nada de lo que hay en el mundo, los malos deseos que hay en el mundo, los malos deseos del cuerpo, la codicia de los ojos y la arrogancia de la vida, no provienen del Padre sino del mundo. El mundo se acaba con sus malos deseos, pero el que hace la voluntad de Dios permanece para siempre”",
+          "passage_reference" : "(1 Juan 2:15-17, NVI).",
+          "bible_reading" : "",
+          "author" : "Margarita Burt",
+          "publisher" : "David y Margarita Burt"
+        }
+      },
+      {
+        "_index" : "devotionals",
+        "_type" : "_doc",
+        "_id" : "e1ad8d55-36db-4fef-b2a2-78062911da3f",
+        "_score" : 1.951944,
+        "_source" : {
+          "title" : "EL CAMINO MÁS EXCELENTE",
+          "plans" : "Plan 2019",
+          "year" : 2019,
+          "content" : "El apóstol escribió: Yo os muestro un camino aun más excelente”, y preguntamos, ¿Más excelente de qué? Más excelente que servir a Dios con los dones que tenemos, pues esto es el tema que acaba de abordar Pablo. Es necesario que usemos nuestros dones para servir al Señor, pero es aun más importante que aprendamos a amar. Los dones sin el amor solo glorifican a la persona que los emplea y no edifican, ni a él, ni a los que pretende servir. Pero el amor transforma. Cambia nuestros corazones duros. Bendice a los que amamos. Glorifica a Dios siempre, porque procede de Él y solo un Dios como el nuestro podría poner amor en un corazón tan duro como el nuestro. \n\nEl Pablo que tenía toda la razón, que defendía a ultranza el judaísmo, brillante en su conocimiento de las Escrituras, dedicado y celoso para el honor de Dios, no causaba más que daño a otros y gloria para sí mismo con todos sus dones. ¡Pero cómo glorificó a Dios cuando recibió Su amor por la misma gente a la que perseguía! Es hermoso ver a Pablo sirviendo a los gentiles, sacrificándose por amor a ellos, amándoles como una madre ama a sus hijos, comprendiéndoles, adaptándose a ellos, extendiéndose para que ellos tuvieran el evangelio y, finalmente, dando su vida por ellos. ¡Esto es evidencia de la existencia de Dios! Esto sí, glorifica a Dios, porque solo Dios puede hacerlo.\n\nEl amor habla más fuerte que las palabras. Podemos ser expertos en apologética, pero convencimos más con gestos de amor que con mil palabras. Como decía San Francisco de Asis: “Basta vivir a Cristo. Solo usa palabras cuando hagan falta”. La calidad de tu vida habla por ti.  \n\n“El amor sea sin fingimiento. Aborreced lo malo, seguid lo bueno. Amaos los unos a los otros con amor fraternal; en canto a honra, prefiriéndoos los unos a los otros” (Rom. 12:9, 10). El amor genuino solo puede proceder de Dios. Cuánto más difícil es amar a una persona, más gloria trae a Dios cuando lo hacemos. ¿Qué hacer con el pastor que nos molesta por su personalidad? Amarle. ¿Qué hacer con la cuñada que no nos puede ver? Amarla. ¿Qué hacer con la nuera que no quiere venir a visitarnos? Amarla. ¿Qué hacer con la suegra que hace todo a la perfección, que tiene una casa inmaculada, cocina de maravilla, cose, decora, pinta y tiene mil amigas? Amarla. ¿Qué hacer con el vecino que hace ruido y nos despierta por las noches? Amarle. ¿Qué hacer con la amiga que no deja de hablar? Amarla. ¿Qué hacer con las personas imperfectas? Amarles. El amor nos da paz a nosotros, comunica aceptación a la otra persona y glorifica a Dios. ¡Amar es todo un ministerio!\n\nPor lo tanto, como dice el apóstol Pedro: “Añadid a vuestra fe virtud; a la virtud, conocimiento; al conocimiento, dominio propio; al dominio propio, paciencia; a la paciencia, piedad; a la piedad, afecto fraternal; y al afecto fraternal, amor” (2 Pedro 1: 5-7). Al afecto fraternal, que es para los hermanos en Cristo, hemos de añadir amor para todos. Esto les abre los ojos para que vean que, efectivamente, hay un Dios en los cielos. \n\n",
+          "passage_text" : "“Yo os muestro un camino aun más excelente”",
+          "passage_reference" : "(1 Cor. 12:31). ",
+          "bible_reading" : "Lectura: 1 Cor. 13:1-13.",
+          "author" : "Margarita Burt",
+          "publisher" : "David y Margarita Burt"
+        }
+      },
+      {
+        "_index" : "devotionals",
+        "_type" : "_doc",
+        "_id" : "8b5ced21-2e02-4381-8afd-90720fd7c39f",
+        "_score" : 1.9024333,
+        "_source" : {
+          "title" : "UN SUSTITUTO POBRE",
+          "plans" : "Plan 2019",
+          "year" : 2019,
+          "content" : "Como mujeres es muy difícil saber lo que pasa en la cabeza de un hombre, pero algunas cosas las tenemos claras de las Escrituras. Cuando el hombre dice que ya no está enamorado de su mujer, que no siente nada por ella y que se va de casa, lo que la Biblia dice es que encontrará la pasión que busca en una mujer inmoral, pero no el amor. Si ha perdido sus sentimientos románticos, o su pasión sexual por su esposa, lo que tiene que entender es que con una mujer de la calle (“con una mujer extraña”, RV) los recuperaría enseguida, porque la pasión que ella despierta en el hombre es fuerte, estimulante, emocionante y fascinante; aviva los deseos sexuales propios de un hombre. Cuando hace el amor con ella, le satisface sexualmente, le atrae, pero esto no es amor. Encontrará lo que busca, pero no encontrará el amor. El amor viene después de conocer a la persona profundamente, entenderla, entregarse a ella para protegerla, cuidarla y darse para su bienestar en una relación segura, comprometiéndose con ella de por vida. \n\nLa cuestión es: ¿pasión o amor? La pasión satisface por un momento, pero después conduce a la ruina: “Al final, gemirás de angustia cuando la enfermedad consuma tu cuerpo. Dirás: ¡Cuánto odié la disciplina! ¡Si tan solo no hubiera despreciado todas las advertencias! ¿Por qué no escuché a mis maestros? ¿Por qué no presté atención a mis instructores?  He llegado al borde de la ruina y ahora mi vergüenza será conocida por todos” (Prov. 5:11-14).  \n\nEste capítulo empezó: “Hijo mío, presta atención a mi sabiduría” (5:1). El padre presenta el camino del bien, da buenos consejos y advertencias, y el hombre sensato lo respeta y le hace caso. El hombre inteligente escucha este consejo de un padre sabio: “Bebe el agua de tu propio pozo, comparte tu amor sólo con tu esposa. ¿Para qué derramar por las calles el agua de tus manantiales teniendo sexo con cualquiera? Debes reservarla sólo para los dos; jamás la compartas con desconocidos. Que tu esposa sea una fuente de bendición para ti. Alégrate con la esposa de tu juventud. Es una cierva amorosa, una gacela llena de gracia. Que sus pechos te satisfagan siempre. Que siempre seas cautivado por su amor. Hijo mío, ¿por qué dejarte cautivar por una mujer inmoral o acariciar los pechos de una mujer promiscua?” (5:18-20).  \n\nConcluye la advertencia del sabio: “Pues el Señor ve con claridad lo que hace el hombre, examina cada senda que toma. Un hombre malvado queda preso por sus propios pecados; son cuerdas que lo atrapan y no lo sueltan. Morirá por falta de control propio; se perderá a causa de su insensatez” (5:21-23). Cada hombre es libre para decidir. La vida y la muerte están en la balanza. Lo que decide determinará su suerte eterna: “No os engañéis a vosotros mismos. Los que se entregan al pecado sexual, o cometen adulterio, o son prostitutos, o practican la homosexualidad: ninguno de esos heredará el reino de Dios” (1 Cor. 6:9-10). La fuerza del aviso es en proporción a las consecuencias, y viene motivada por el amor del Calvario.  \n\n",
+          "passage_text" : "“Pues los labios de una mujer inmoral son tan dulces como la miel y su boca es más suave que el aceite. Pero al final ella resulta ser tan amarga como el veneno, tan peligrosa como una espada de dos filos. Sus pies descienden a la muerte; sus pasos conducen al Seol”",
+          "passage_reference" : "(Prov. 5:3-5, NTV). ",
+          "bible_reading" : "Lectura: Prov. 5:1-23.",
+          "author" : "Margarita Burt",
+          "publisher" : "David y Margarita Burt"
+        }
+      },
+      {
+        "_index" : "devotionals",
+        "_type" : "_doc",
+        "_id" : "d3c74279-b4f4-425a-87fb-85c3f2bff52f",
+        "_score" : 1.6539903,
+        "_source" : {
+          "title" : "UNIDAD Y DIVERSIDAD",
+          "plans" : "Plan 2019",
+          "year" : 2019,
+          "content" : "Unidos en el Espíritu\n\nEl nuevo creyente pronto descubre que su conversión le ha conducido a conflictos con otros, porque Dios le ha llamado a vivir una vida de santidad, y esto produce tensiones con los que no son cristianos. La unidad de la cual habla la Biblia no es con todo ser humano, sino entre los que tienen el Espíritu Santo. Viene dado por el Espíritu, quien es común a todos los creyentes, pues es la unidad del Espíritu. No creamos la unidad, la guardamos, pues la Escritura dice: “solícitos en guardar la unidad del Espíritu en el vinculo de la paz” (v. 3). Y esto lo hacemos “con toda humildad y mansedumbre, soportándoos con paciencia los unos a los otros en amor” (v. 2). La unidad se guarda, sobre todo, en medio de tensiones y conflictos, siendo cada uno humilde, manso, paciente y amoroso. Requiere un gran esfuerzo de nuestra parte, y madurez y dominio propio para comportarnos como sabemos que tenemos que comportarnos cuando las cosas se complican. Los apóstoles tuvieron sus diferencias de opinión, pero siempre mantuvieron el respeto y el amor los unos para con los otros.\n\nUnidad y diversidad\n\nTodos los creyentes tenemos el mismo Espíritu, pero hay diversidad de dones. Todos tenemos diferentes dones del Espíritu: “Pero a cada uno de nosotros fue dada la gracia conforme a la medida del don de Cristo. Por lo cual dice: … Dio dones a los hombres… Él mismo constituyó a unos apóstoles, a otros, profetas; a otros, evangelistas; a otros, pastores y maestros” (v 7-11). Notamos que aquí los dones son personas, no ministerios: apóstoles, profetas, evangelistas, pastores y maestros. Hay tantos dones como hay cristianos. Tú eres un don. No hay dos creyentes iguales, y cada uno en sí es un don para su iglesia, con la combinación única de dones que tiene, expresada por medio de su personalidad única y su carácter cristiano. \n\nLos ministerios tienen el “fin de perfeccionar a los santos para la obra del ministerio, para la edificación del cuerpo de Cristo” (v.12). La idea es que cada persona ha de ejercer su ministerio para la edificación de la iglesia. Si el don se emplea de parte de una persona que tiene un carácter cristiano, es decir, si tiene las cualidades aquí nombradas de humildad, mansedumbre, paciencia, y amor, el resultado es la edificación de la iglesia, a no ser que pretenda usar dones que no tiene, en cuyo caso el resultado sería la desunión. Si no estoy seguro si tengo un don en concreto, lo uso, y si los demás lo reconocen y reciben edificación, es evidencia de que lo tengo. Si el uso de mi don crea división, debería seguir probando hasta que encuentre el don que puedo usar acertadamente. Los demás lo confirmarán y me darán las gracias por servirles, estaré contento con el don que el Señor me ha dado, Él será glorificado y la iglesia edificada.      \n\n",
+          "passage_text" : "“Solícitos en guardar la unidad del Espíritu en el vínculo de la paz”",
+          "passage_reference" : "(Ef. 4:3).",
+          "bible_reading" : "Lectura: Ef. 4:1-11.",
+          "author" : "Margarita Burt",
+          "publisher" : "David y Margarita Burt"
+        }
+      },
+      {
+        "_index" : "devotionals",
+        "_type" : "_doc",
+        "_id" : "20e95663-7088-4ff9-b775-2a761ec7f623",
+        "_score" : 1.6331706,
+        "_source" : {
+          "title" : "DIAGNÓSTICO INCORRECTO",
+          "plans" : "Plan 2019",
+          "year" : 2019,
+          "content" : "Dentro del hombre existe una pasión por lo novedoso, el deseo de tener una aventura amorosa, algo excitante; quiere conquistar nuevos terrenos. Lo desconocido le llama la atención y quiere probarlo. Los exploradores fueron motivados por un sentido de aventura para descubrir nuevos mundos, subir montañas, enfrentar riesgos, y su cuerpo producía la adrenalina necesaria para llegar a la cúspide. Dicen que Alejandro Magno lloró cuando ya no le quedaban nuevos mundos por conquistar. Esto es propio del hombre. Pero, por la naturaleza de lo novedoso, una vez realizada la conquista, una vez que ha logrado enamorar a la mujer, ya puede buscarse a otra, porque ésta ya la tiene conquistada. El mismo impulso y sentido de aventura que le impulsó hacia ésta, le empujará hacia la siguiente. \n\nLa Biblia dice que el creyente tiene paz con Dios, pero guerra dentro de su cuerpo por las pasiones carnales que luchan contra la ley de Dios (Romanos 7:14-25). ¿Qué dice la ley de Dios? “No cometerás adulterio”. Y la carne se rebela contra la ley de Dios, porque sus pasiones pecaminosas piden satisfacción. Sus apetitos carnales le impulsan hacia la aventura amorosa de la misma manera que un hombre hambriento es impulsado a robar para comer, o un drogadicto es impulsado a robar para satisfacer su deseo fortísimo para la droga. Este deseo es muy difícil de controlar. \n\nEl creyente se casa muy enamorado y piensa que esta emoción le va a durar toda la vida. Cuando llega a los 38 o 40 años se sorprende al descubrir que el deseo de la aventura amorosa, de un nuevo amor, le apetece. Quiere conquistar a otra mujer, porque ésta ya la tiene conquistada; ya la conoce, no hay nada nuevo por descubrir en ella, y la aventura le llama. Como tiene estas sensaciones, piensa que ya no ama a su mujer, pero este no es el diagnóstico correcto. Lo que le pasa es que su latente deseo varonil de conquista se le ha despertado. Siempre estaba, pero antes lo ignoraba. No lo tenía en cuenta. Cuando lo descubre, ¿qué tiene que hacer? ¿Divorciarse de su esposa? No. “Hagan morir las cosas pecaminosas y terrenales que acechan dentro de ustedes. No tengan nada que ver con la inmoralidad sexual, la impureza, las bajas pasiones y los malos deseos” (Col 3:5 NTV). \n\nTiene que reconocer que estos deseos son “normales”, que forman parte de “su cuerpo pecaminoso”, “su vieja naturaleza”, “el hombre viejo”, y que hay que contar con ellos. Existen. Y los tiene que matar. O bien los crucifica, o bien deja que lo lleven al pecado y a la inmoralidad, y finalmente a la perdición. Siempre lucharemos con el pecado hasta que estemos con el Señor. Pero el hombre que mata estos deseos descubrirá una satisfacción profunda en el Señor y en la familia que Dios le ha dado, una satisfacción duradera que llenará su espíritu, porque, además de tener un alma con sus instintos carnales, tiene un espíritu con deseos de Dios, y cuando el espíritu está satisfecho con el Señor, el hombre estará realmente feliz.   \n\n",
+          "passage_text" : "“Haced morir, pues, lo terrenal en vosotros: fornicación, impureza, pasiones desordenadas, malos deseos… cosas por las cuales la ira de Dios viene sobre los hijos de desobediencia”",
+          "passage_reference" : "(Col. 3:5,6).",
+          "bible_reading" : "Lectura: Col. 3:5-10.",
+          "author" : "Margarita Burt",
+          "publisher" : "David y Margarita Burt"
+        }
+      },
+      {
+        "_index" : "devotionals",
+        "_type" : "_doc",
+        "_id" : "d42d8298-1c74-420c-aa37-418237e3092d",
+        "_score" : 1.5981619,
+        "_source" : {
+          "title" : "ASPIRACIONES DEL CIELO",
+          "plans" : "Plan 2019",
+          "year" : 2019,
+          "content" : "El breve día de la vida llega a su ocaso,\n\nEl amanecer apunta en el cielo; \n\nLa mañana primaveral que he suspirado,\n\nLa hermosa, dulce mañana, se despierta:\n\nOscuro, oscuro ha sido la medianoche,\n\nPero la aurora está a punto de asomarse, \n\nY la gloria, la gloria, reside \n\nEn la tierra de Emanuel. \n\nOh Cristo, Él es la fuente,\n\nEl profundo y dulce pozo del amor,\n\nLos arroyos de la tierra he probado, \n\nMás profundamente beberé arriba:\n\nAllí como la plenitud de un océano, \n\nSe extiende Su misericordia, \n\nY la gloria, la gloria, reside \n\nEn la tierra de Emanuel.\n\nCon misericordia y con juicio, \n\nMi telaraña temporal Él ha tejido, \n\nY aun los rocíos de tristeza \n\nLa ha hermoseado con su amor;\n\nBendeciré la mano que me guió, \n\nBendeciré el corazón que planeó, \n\nEntronado donde reside la gloria\n\nEn la tierra de Emanuel. \n\nLa novia no mira su vestido, \n\nSino a la cara de su amado,\n\nNo miraré la gloria,\n\nSino a mi Rey de gracia,\n\nDescanso en su mérito,\n\nNo conozco otra postura: \n\nEl Cordero es toda la gloria\n\nDe la tierra de Emanuel. \n\nHe luchado para llegar al Cielo,\n\nContra tormenta, viento y marea,\n\nAhora, como viajero cansado\n\nQue se apoya sobre su guía \n\nEntre las sombras del anochecer\n\nMientras se declina el día de la vida,\n\nSaludaré la gloria amaneciente   \n\nDesde la tierra de Emanuel.   \n\nAnne Ross Cousin, 1824-1906\n\n",
+          "passage_text" : "“La ciudad no tiene necesidad de sol ni de luna que brillen en ella; porque la gloria de Dios la ilumina, y el Cordero es su lumbrera”",
+          "passage_reference" : "(Ap. 21:23).",
+          "bible_reading" : "",
+          "author" : "Margarita Burt",
+          "publisher" : "David y Margarita Burt"
+        }
+      },
+      {
+        "_index" : "devotionals",
+        "_type" : "_doc",
+        "_id" : "93a4e650-ef45-44fe-b66b-2d6fd9394b29",
+        "_score" : 1.5627465,
+        "_source" : {
+          "title" : "LA TENTACIÓN DE DUDAR DE DIOS",
+          "plans" : "Plan 2019",
+          "year" : 2019,
+          "content" : "La tentación es sutil. Viene desfasada como algo bueno y deseable, algo que nos corresponde, que debemos tener. Eva no creía que estaba haciendo nada malo, sino algo que le daría lo que necesitaba. Le faltaba sabiduría (Sant. 1:5) para detectar el engaño del enemigo. Cuando hubo hambre en la tierra de Canaán y Abraham decidió descender a Egipto, le faltó la paciencia (Sant. 1:4) para esperar la provisión de Dios. Cuando Jesús tuvo hambre y fue tentado, esperó, y Dios envió ángeles a atenderle (Mat. 4:11). Esaú volvió de la caza con mucha hambre y se impacientó y vendió su primogenitura para satisfacer su apetito inmediatamente: “Nuestros propios deseos nos seducen y nos arrastran”. Una chica decide que ya ha esperado un novio cristiano bastante tiempo, así que, coge y se va a vivir con uno del mundo. Le falta la paciencia y la sabiduría, pero la tentación cala más que nada por su desconfianza en Dios (Sant. 1:17).\n\nDios solo puede dar lo bueno. Sus dones nunca son malos. Aunque no entendemos su voluntad, nunca puede ser mala. Jesús dice que cuando un hijo de Dios le pide pan, Dios no le dará una piedra (Lu. 11:11). La tentación viene por cuestionar la bondad de Dios en lo que no nos da o lo que permite. La afirmación aquí es: “Toda buena dádiva desciende de lo alto”, de nuestro Padre que nos hizo nacer de nuevo por la predicación del evangelio (1:21). Fue un acto de amor por su parte, y todo lo que hace a continuación en nuestras vidas sigue siendo inspirado por el mismo amor. \n\nDios no da malos regalos. Nada de lo que desciende de lo alto es malo para nosotros. Dios solo da buenos regalos a sus hijos. Viene el tentador y nos dice que Dios nos ha hecho una mala jugada, que ha envidado algo malo. Es una tentación terrible de albergar dudas acerca del carácter de Dios, de sus motivaciones y deseos para nosotros. Si creemos sus mentiras, entraremos en la oscuridad espiritual. Todo lo que Dios hace y permite en nuestra vida es inspirado por su amor paternal para ayudarnos a madurar en nuestra fe. Lo que tenemos que hacer es confiar y no dudar: “Una persona que  duda tiene la lealtad dividida y es tan inestable como una ola del mar que el viento arrastra y empuja de un lado a otro” (1:6).  \n\nDios nos ha implantado nueva vida que nos capacita para la santidad. Con el poder de esta vida confiamos en Dios en medio de las pruebas. Recibimos todo lo que nos pasa como una buena dádiva que ha descendido del Padre de luces que nos ama.\n\nPadre, te adoramos porque tu eres luz y moras en luz, totalmente apartado de la oscuridad e incapaz de hacer lo malo. Todo lo que desciende de lo alto, lo que envías de tu morada celestial, no tiene ni sombra de maldad; es sumamente bueno. Tus deseos para nosotros y tu cuidado de nosotros son perfectos, porque tú eres perfecto. Amén.\n\n",
+          "passage_text" : "“Dios nunca es tentado a hacer el mal y jamás tienta a nadie. La tentación viene de nuestros propios deseos, los cuales nos seducen y nos arrastran….Así que no se dejen engañar, mis amados hermanos. Todo lo que es bueno y perfecto desciende a nosotros de parte de Dios nuestro Padre”",
+          "passage_reference" : "(Santiago 1:14, 16, 17, NTV).",
+          "bible_reading" : "Lectura: Santiago 1:12-18.",
+          "author" : "Margarita Burt",
+          "publisher" : "David y Margarita Burt"
+        }
+      },
+      {
+        "_index" : "devotionals",
+        "_type" : "_doc",
+        "_id" : "48e550cf-3c7e-41ab-a091-9bd6e520e8b3",
+        "_score" : 1.5380461,
+        "_source" : {
+          "title" : "PERSONALIDADES BÍBLICAS: SANTIAGO (4)",
+          "plans" : "Plan 2019",
+          "year" : 2019,
+          "content" : "Seguimos con nuestra lista comparando la enseñanza de Santiago con la del Señor Jesús, pues su enseñanza describe su carácter. \n\nLa lengua: Santiago escribió: “Si alguno se cree religioso entre vosotros, y no refrena su lengua, sino que engaña su corazón, la religión del tal es vana” (1:26); Jesús dijo: “De la abundancia del corazón habla la boca” (Mat. 12:34). \n\nNuestras palabras: Santiago escribió: “Así hablad, como los que habéis de ser juzgados” (2:12); Jesús dijo: “Mas yo os digo que de toda palabra ociosa que hablen los hombres, de ella darán cuenta en el día del juicio, porque por tus palabras serás justificado, y por tus palabras serás condenado”  (Mateo 12:36). \n\nEl corazón humano: Santiago escribió: “Acercaos a Dios, y él se acercará a vosotros. Pecadores, limpiad las manos; y vosotros los de doble ánimo, purificad vuestros corazones” (4:8, 9); Jesús dijo: “Porque de dentro, del corazón de los hombres, salen los malos pensamientos, los adulterios, las fornicaciones…” (Marcos 7:21). \n\nEl jurar: Santiago escribió: “Hermanos míos, no juréis, ni por el cielo, ni por la tierra, ni por ningún otro juramento; sino que vuestro sí sea sí, y vuestro no sea no, para que no caigáis en condenación” (5:12); Jesús dijo: “No juréis en ninguna manera; ni por el cielo, porque es el trono de Dios; ni por la tierra, porque es el estrado de sus pies… Pero sea vuestro hablar: Sí, sí; no, no; porque lo que es más de esto, del mal procede” (Mat 5:34-37).\n\nEl juicio por las obras: Santiago escribió: “Así hablad, y así haced, como los que habéis de ser juzgados por la ley de la libertad” (2:12);  Jesús dijo: “No todo el que me dice: Señor, Señor, entrará en el reino de los cielos, sino el que hace la voluntad de mi Padre que está en los cielos” (Mat. 7:21). \n\nEl oír y el hacer: Santiago escribió: “Sed hacedores de la palabra, y no tan solamente oidores, engañándoos a vosotros mismos” (1:22); Jesús dijo: “Cualquiera, pues, que me oye estas palabras, y las hace, le compararé a un hombre prudente” (Mat. 7:24).\n\nEnjuiciar al hermano: Santiago escribió: “Pero tú, ¿quién eres para que juzgues a otro? Porque juicio sin misericordia se hará con aquel que no hiciere misericordia” (4:2; 2:13); Jesús dijo: “No juzguéis, para que no seáis juzgados, porque con el juicio con que juzgáis, seréis juzgados” (Mat 7:1, 2).\n\nLos diez mandamientos: Santiago escribió: “Porque el que dijo: No cometerás adulterio, también ha dicho: No matarás” (2:11); Jesús dijo: “Oísteis que fue dicho: No cometerás adulterio” (Mat. 5:27). “Bien invalidáis el mandamiento de Dios para guardar vuestra tradición. Porque Moisés dijo: Honra a tu padre y a tu madre” (Mar. 7:9, 10).\n\nEstas citas bastan para mostrar la similitud entre Santiago y el Señor Jesús. Los dos hablaban del amor y del juicio y advertían de engañarse a uno mismo, ser oidores y no hacedores, y de la consecuente condenación. El amor avisa; dejar a la otra persona en su error no es amor. Santiago amaba la ley de Dios y al hermano. Ocupa un lugar muy importante en las Escrituras. \n\n",
+          "passage_text" : "“La sabiduría que es de lo alto es primeramente pura, después pacífica, amable, benigna, llena de misericordia y de buenos frutos, sin incertidumbre ni hipocresía”",
+          "passage_reference" : "(Santiago 3:17).",
+          "bible_reading" : "",
+          "author" : "Margarita Burt",
+          "publisher" : "David y Margarita Burt"
+        }
+      }
+    ]
+  }
+}

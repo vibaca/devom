@@ -44,11 +44,11 @@
 		"post-install-cmd": [
 			"local/hooks/install-hooks.sh"
 		],
-		"phpunit": "phpunit --exclude-group='disabled'",
-	    "phpstan": "phpstan analyse -l 5 -c local/phpstan/phpstan.neon src --quiet",
+		"phpunit": "phpunit --log-junit var/test-reports/junit.xml --exclude-group='disabled'",
+	    "phpstan": "APP_ENV=test phpstan analyse -l 5 -c local/phpstan/phpstan.neon src --quiet",
 	    "phpcs": "phpcs",
 	    "phpcbf": "phpcbf",
-	    "behat": "behat --config tests/Acceptance/Appto/behat.yml",
+	    "behat": "behat --config tests/Acceptance/Appto/behat.yml -f pretty -o std -f junit -o var/test-reports/behat",
 	    "test": ["@phpunit", "@phpstan", "@phpcs", "@behat"]
 	  },
 	"config" : {

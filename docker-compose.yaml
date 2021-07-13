@@ -9,12 +9,12 @@ services:
             dockerfile: Dockerfile
         restart: unless-stopped
         networks:
-            - devom
-        volumes:
-            - .:/app:delegated
+            - appto
         env_file:
             - .env
+        volumes:
+            - .:/app:delegated
 
 networks:
-    devom:
-        name: devom_net
+    appto:
+        name: appto_net

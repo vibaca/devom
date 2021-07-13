@@ -3,10 +3,9 @@ data
 .buildpath
 .project
 .settings/
+.vscode
 .~
-.env.local
 .DS_Store
-build/
 src/Controller/
 src/Entity/
 src/Repository/

@@ -42,5 +42,4 @@ volumes:
 
 networks:
     appto:
-        # external: true
         name: appto_net

@@ -2,6 +2,7 @@
 .buildpath
 .project
 .settings
+.vscode
 .~
 .DS_Store
 .git
@@ -20,5 +21,4 @@ var
 vendor/*
 local/Dockerfile
 local/docker-compose
-tests/_data
 

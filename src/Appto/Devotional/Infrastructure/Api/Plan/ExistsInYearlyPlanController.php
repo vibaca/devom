@@ -32,7 +32,7 @@ class ExistsInYearlyPlanController
      *     summary="Devotional exists in Yearly Plans",
      *     description="Check if devotional exists in yearly plans",
      *     operationId="existsYearlyPlan",
-     *      @OA\Parameter(
+     *     @OA\Parameter(
      *          name="devotionalId",
      *          in="query",
      *          description="Devotional ID to Find",
@@ -41,7 +41,7 @@ class ExistsInYearlyPlanController
      *                  type="string",
      *                  format="uuid"
      *              )
-     *      ),
+     *     ),
      *     @OA\Response(
      *         response=200,
      *         description="Exists"

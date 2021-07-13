@@ -40,14 +40,10 @@ class ListDevotionalController extends AbstractController
      *             type="array",
      *             @OA\Items(ref="#/components/schemas/DevotionalView")
      *         )
-     *     ),
-     *     @OA\Response(
-     *         response=400,
-     *         description="Invalid status value"
      *     )
      * )
      */
-    public function list(DevotionalViewRepository $devotionalViewRepository)
+    public function __invoke(DevotionalViewRepository $devotionalViewRepository)
     {
         return new JsonResponse($devotionalViewRepository->all(), Response::HTTP_OK);
     }

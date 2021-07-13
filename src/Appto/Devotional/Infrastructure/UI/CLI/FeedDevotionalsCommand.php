@@ -93,7 +93,7 @@ class FeedDevotionalsCommand extends Command
             $doc = array_merge(
                 $this->indexDefinition,
                 [
-                    'id' => sprintf('%s.%s', $plan->id, $devotional->id),
+                    'id' => $devotional->id,
                     'body' => [
                         'title' => $devotional->title,
                         'plans' => $plan->title,
