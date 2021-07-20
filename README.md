@@ -34,7 +34,7 @@ The devotinal publishers can publish devotionals and plans.
 git clone git@bitbucket.org:appto/devom.git
 ```
 
-Copy `.env` to `.env.local` and update your environment `APP_ENV=dev`
+Copy `.env` to `.env.local` if you need to customize ENV vars
 
 
 3. Build or Up container
@@ -69,6 +69,11 @@ composer phpunit
 Acceptance Tests
 ```
 composer behat
+```
+
+Run a feature
+```
+vendor/bin/behat --config tests/Acceptance/Appto/behat.yml --tags @api
 ```
 
 Test Coverage

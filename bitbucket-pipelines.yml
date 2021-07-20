@@ -10,7 +10,7 @@
 pipelines:
   default:
     - step:
-        name : Build and test
+        name : Build and Tests
         services:
           - docker
         caches:
@@ -26,6 +26,29 @@ pipelines:
            - docker build -t devom-php --build-arg SSH_PRIVATE_KEY="$(cat ~/.ssh/id_rsa)"  .
            - docker run -d --name devom-php-ci devom-php
            - docker exec devom-php-ci composer test
+
+    # - parallel:
+    #     - step:
+    #         name: Unit Tests
+    #         services:
+    #           - docker
+    #         script:
+    #           - cat var/log/test.log
+    #           - docker exec devom-php-ci composer phpunit
+    #     - step:
+    #         name: Quality Code
+    #         services:
+    #           - docker
+    #         script:
+    #           - docker exec devom-php-ci composer phpstan
+    #           - docker exec devom-php-ci composer phpcs
+    #     - step:
+    #         name: Acceptance tests
+    #         services:
+    #           - docker
+    #         script:
+    #           - docker exec devom-php-ci composer behat
+
   tags:
     '*':    # specify the tag
         - step:

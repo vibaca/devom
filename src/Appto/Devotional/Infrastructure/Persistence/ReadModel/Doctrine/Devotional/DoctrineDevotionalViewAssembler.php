@@ -12,7 +12,7 @@ use Appto\Devotional\View\Devotional\PassageView;
 
 class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
 {
-    public function assemble(Devotional $devotional): DevotionalView
+    public function assemble($devotional): DevotionalView
     {
         return new DevotionalView(
             (string)$devotional->id(),

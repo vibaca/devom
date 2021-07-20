@@ -25,7 +25,8 @@ RUN echo "Host bitbucket.org\n\tStrictHostKeyChecking no\n" >> /root/.ssh/config
 COPY . ./
 
 RUN mkdir -p /app/var/cache
-RUN mkdir -p /app/var/logs
+RUN mkdir -p /app/var/log
+RUN mkdir -p /app/var/test-reports
 RUN chown -R www-data /app/var/
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

@@ -43,7 +43,7 @@ final class ExceptionSubscriber implements EventSubscriberInterface
             'status' => $statusCode,
         ];
 
-        if ('dev' === $this->environment) {
+        if (in_array($this->environment, ['dev', 'test'])) {
             $data['error']['meta'] = [
               'file' =>  $exception->getFile(),
               'line' =>  $exception->getLine(),

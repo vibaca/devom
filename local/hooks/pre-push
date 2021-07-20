@@ -15,7 +15,7 @@ NA='\033[0m'
 
 echo ""
 echo -e "Running pre-push hook… "
-#echo "(you can omit this with --no-verify, but don't)"
+echo "(you can omit this with --no-verify, but don't)"
 
 #echo -e "${CYAN}* Moving to the project directory…"
 _DIR=$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )

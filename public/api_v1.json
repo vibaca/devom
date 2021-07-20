@@ -46,9 +46,6 @@
                                 }
                             }
                         }
-                    },
-                    "400": {
-                        "description": "Invalid status value"
                     }
                 }
             },
@@ -151,6 +148,42 @@
                     },
                     "409": {
                         "description": "Conflict - You cannot delete a devotional used in a plan"
+                    }
+                }
+            }
+        },
+        "/search": {
+            "get": {
+                "tags": [
+                    "Devotional"
+                ],
+                "summary": "Search Devotional",
+                "description": "Search devotional",
+                "operationId": "searchDevotional",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "description": "search query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/DevotionalView"
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }

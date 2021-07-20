@@ -1,4 +1,4 @@
-@plan @list-devotionals
+@devotional @list-devotionals
 Feature: List devotionals
   In order to list devotionals on the platform
   As a reader
