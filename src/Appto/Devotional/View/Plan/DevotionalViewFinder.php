@@ -1,11 +1,11 @@
 <?php
 
-namespace Appto\Devotional\View\Devotional;
+namespace Appto\Devotional\View\Plan;
 
 interface DevotionalViewFinder
 {
     /**
-     * @return DevotionalView[]
+     * @return SearchDevotionalView[]
      */
     public function find(string $query): array;
 }
