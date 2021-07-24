@@ -6,7 +6,7 @@ namespace Appto\Devotional\Application\Query\Devotional;
 
 use Appto\Common\Application\Query\QueryHandler;
 use Appto\Devotional\View\Devotional\DevotionalView;
-use Appto\Devotional\View\Devotional\DevotionalViewFinder;
+use Appto\Devotional\View\Plan\DevotionalViewFinder;
 
 class FindDevotional implements QueryHandler
 {
