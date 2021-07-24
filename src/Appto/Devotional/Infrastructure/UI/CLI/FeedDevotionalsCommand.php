@@ -96,8 +96,8 @@ class FeedDevotionalsCommand extends Command
                     'id' => $devotional->id,
                     'body' => [
                         'title' => $devotional->title,
-                        'plans' => $plan->title,
-                        'year' => $plan->year,
+                        'plan' => $plan->title,
+                        'plans' => [$plan],
                         'content' => $devotional->content,
                         'passage_text' => $devotional->passage->text,
                         'passage_reference' => $devotional->passage->reference,
@@ -176,13 +176,10 @@ class FeedDevotionalsCommand extends Command
                                     // "analyzer" => "autocomplete",
                                     // "search_analyzer" => "standard"
                                 ],
-                                "plans" => [
+                                "plan" => [
                                     "type" => "text",
                                     "analyzer" => "autocomplete",
                                     "search_analyzer" => "standard"
-                                ],
-                                "year" => [
-                                    "type" => "short",
                                 ],
                                 "author" => [
                                     "type" => "text",

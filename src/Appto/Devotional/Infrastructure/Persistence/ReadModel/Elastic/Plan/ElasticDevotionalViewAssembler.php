@@ -2,15 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Es\Devotional;
+namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Elastic\Plan;
 
 use Appto\Devotional\View\Devotional\DevotionalViewAssembler;
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Devotional\PassageView;
 
-class EsDevotionalViewAssembler implements DevotionalViewAssembler
+class ElasticDevotionalViewAssembler implements DevotionalViewAssembler
 {
-
     public function assemble($hit): DevotionalView
     {
         $devotional = $hit['_source'];

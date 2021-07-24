@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Es\Devotional;
+namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Elastic\Plan;
 
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalNotFoundException;
-use Appto\Devotional\View\Devotional\DevotionalView;
-use Appto\Devotional\View\Devotional\DevotionalViewFinder;
+use Appto\Devotional\View\Plan\SearchDevotionalView;
+use Appto\Devotional\View\Plan\DevotionalViewFinder;
 use Elasticsearch\Client;
 
-class EsDevotionalViewFinder implements DevotionalViewFinder
+class ElasticDevotionalViewFinder implements DevotionalViewFinder
 {
     private const ES_DEVOTIONAL_INDEX = 'devotionals';
 
@@ -19,14 +19,14 @@ class EsDevotionalViewFinder implements DevotionalViewFinder
 
     public function __construct(
         Client $client,
-        EsDevotionalViewAssembler $devotionalViewAssembler
+        ElasticSearchDevotionalViewAssembler $devotionalViewAssembler
     ) {
         $this->client = $client;
         $this->devotionalViewAssembler = $devotionalViewAssembler;
     }
 
     /**
-     * @return DevotionalView[]
+     * @return SearchDevotionalView[]
      */
     public function find(string $query): array
     {
@@ -47,7 +47,6 @@ class EsDevotionalViewFinder implements DevotionalViewFinder
         ];
 
         $response = $this->client->search($params);
-
         return array_map(
             fn($hit) => $this->devotionalViewAssembler->assemble($hit),
             $response['hits']['hits']
