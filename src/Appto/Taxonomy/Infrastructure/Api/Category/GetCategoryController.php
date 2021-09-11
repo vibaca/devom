@@ -44,10 +44,7 @@ class GetCategoryController
      *     @OA\Response(
      *         response=200,
      *         description="Success",
-     *         @OA\JsonContent(
-     *             type="array",
-     *             @OA\Items(ref="#/components/schemas/CategoryView")
-     *         )
+     *         @OA\JsonContent(ref="#/components/schemas/CategoryView")
      *     ),
      *     @OA\Response(
      *         response=404,

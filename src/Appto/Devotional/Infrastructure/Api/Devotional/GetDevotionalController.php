@@ -45,10 +45,7 @@ class GetDevotionalController extends AbstractController
      *     @OA\Response(
      *         response=200,
      *         description="Success",
-     *         @OA\JsonContent(
-     *             type="array",
-     *             @OA\Items(ref="#/components/schemas/DevotionalView")
-     *         )
+     *         @OA\JsonContent(ref="#/components/schemas/DevotionalView")
      *     ),
      *     @OA\Response(
      *         response=404,

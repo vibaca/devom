@@ -25,6 +25,48 @@
         }
     ],
     "paths": {
+        "/devotionals/{id}/topics/add": {
+            "post": {
+                "tags": [
+                    "Devotional"
+                ],
+                "summary": "Add Topic",
+                "description": "Add devotional topic",
+                "operationId": "addTopic",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of Devotional",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "request": "AddTopicRequest",
+                    "description": "AddTopic request",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddTopicRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    }
+                }
+            }
+        },
         "/devotionals": {
             "get": {
                 "tags": [
@@ -107,10 +149,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/DevotionalView"
-                                    }
+                                    "$ref": "#/components/schemas/DevotionalView"
                                 }
                             }
                         }
@@ -400,10 +439,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/DailyDevotionalView"
-                                    }
+                                    "$ref": "#/components/schemas/DailyDevotionalView"
                                 }
                             }
                         }
@@ -481,10 +517,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/YearlyPlanView"
-                                    }
+                                    "$ref": "#/components/schemas/YearlyPlanView"
                                 }
                             }
                         }
@@ -605,10 +638,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/CategoryView"
-                                    }
+                                    "$ref": "#/components/schemas/CategoryView"
                                 }
                             }
                         }
@@ -622,6 +652,30 @@
     },
     "components": {
         "schemas": {
+            "AddTopicRequest": {
+                "title": "AddTopicRequest model",
+                "description": "AddTopicRequest model",
+                "required": [
+                    "devotionalId",
+                    "topicId"
+                ],
+                "properties": {
+                    "devotionalId": {
+                        "description": "The devotional Id",
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "topicId": {
+                        "description": "",
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "AddTopicRequest"
+                }
+            },
             "DevotionalView": {
                 "title": "Devotional model",
                 "description": "Devotional model",
@@ -736,6 +790,55 @@
                 "type": "object",
                 "xml": {
                     "name": "DailyDevotionalView"
+                }
+            },
+            "PlanView": {
+                "title": "Plan model",
+                "description": "Plan model",
+                "required": [
+                    "id",
+                    "title"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "coverPhotoUrl": {
+                        "type": "string",
+                        "format": "url",
+                        "nullable": true
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "PlanView"
+                }
+            },
+            "SearchDevotionalView": {
+                "title": "SearchDevotional model",
+                "description": "SearchDevotional model",
+                "required": [
+                    "devotionalId",
+                    "plans"
+                ],
+                "properties": {
+                    "devotional": {
+                        "$ref": "#/components/schemas/DevotionalView"
+                    },
+                    "plans": {
+                        "type": "array",
+                        "items": {
+                            "ref": null
+                        }
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "SearchDevotionalView"
                 }
             },
             "YearlyPlanView": {

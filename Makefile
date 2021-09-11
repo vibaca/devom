@@ -89,6 +89,5 @@ make sh:
 		
 # 📝 Api commands
 api-doc: ## generate or update swagger API Doc
-	@docker exec -it $(CONTAINER_PHP) vendor/zircote/swagger-php/bin/openapi src/Appto -o public/api_v1.json
-
+	@docker exec -it $(CONTAINER_PHP) vendor/zircote/swagger-php/bin/openapi src/Appto -o public/api_v1.json --debug
 

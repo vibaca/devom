@@ -44,10 +44,7 @@ class GetYearlyPlanController
      *     @OA\Response(
      *         response=200,
      *         description="Success",
-     *         @OA\JsonContent(
-     *             type="array",
-     *             @OA\Items(ref="#/components/schemas/YearlyPlanView")
-     *         )
+     *         @OA\JsonContent(ref="#/components/schemas/YearlyPlanView")
      *     ),
      *     @OA\Response(
      *         response=404,
