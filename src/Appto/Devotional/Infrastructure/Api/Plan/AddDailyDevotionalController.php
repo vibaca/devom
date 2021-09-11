@@ -32,7 +32,7 @@ class AddDailyDevotionalController
      *     summary="Add DailyDevotional to YearlyPlan",
      *     description="Add DailyDevotional to YearlyPlan",
      *     operationId="AddDailyDevotional",
-     *      @OA\Parameter(
+     *     @OA\Parameter(
      *          name="id",
      *          in="path",
      *          description="ID of Plan",
@@ -41,8 +41,8 @@ class AddDailyDevotionalController
      *                  type="string",
      *                  format="uuid"
      *              )
-     *      ),
-     *    @OA\RequestBody(
+     *     ),
+     *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
      *             @OA\Schema(
