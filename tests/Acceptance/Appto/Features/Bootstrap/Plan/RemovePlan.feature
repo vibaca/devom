@@ -9,18 +9,24 @@ Feature: Remove a yearly plan
     """
     {
         "id": "aac62f38-46b8-43f2-9526-f0a757275488",
-        "year": 2080,
         "title": "plan 2080",
-        "coverPhotoUrl": null
+        "description": "plan description...",
+        "coverPhotoUrl": null,
+        "year": 2080,
+        "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"
      }
     """
     Given I send a POST request to "/yearly-plans" with body:
     """
     {
         "id": "bbc62f38-46b8-43f2-9526-f0a757275488",
-        "year": 2080,
         "title": "plan 2080",
-        "coverPhotoUrl": null
+        "description": "plan description...",
+        "coverPhotoUrl": null,
+        "year": 2080,
+        "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"
      }
     """
 

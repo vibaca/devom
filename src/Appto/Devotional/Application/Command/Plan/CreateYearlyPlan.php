@@ -11,6 +11,8 @@ use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Common\Domain\DateTime\Year;
 use Appto\Devotional\Domain\Plan\Title;
 use Appto\Common\Domain\Url\Url;
+use Appto\Devotional\Domain\Devotional\AuthorId;
+use Appto\Devotional\Domain\Devotional\PublisherId;
 use Appto\Common\Application\Command\CommandHandler;
 
 class CreateYearlyPlan implements CommandHandler
@@ -30,8 +32,11 @@ class CreateYearlyPlan implements CommandHandler
 
         $yearlyPlan = new YearlyPlan(
             new PlanId($command->id()),
-            new Year($command->year()),
             new Title($command->title()),
+            $command->description(),
+            new AuthorId($command->authorId()),
+            new PublisherId($command->publisherId()),
+            new Year($command->year()),
             $command->coverPhotoUrl() ? new Url($command->coverPhotoUrl()) : null,
         );
 

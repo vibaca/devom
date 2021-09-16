@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan;
 
+use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Appto\Devotional\Domain\Plan\PlanNotFoundException;
-use Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\Entity\DoctrineYearlyPlanViewRepository;
 use Appto\Devotional\View\Plan\DailyDevotionalView;
 use Appto\Devotional\View\Plan\Filter;
 use Appto\Devotional\View\Plan\SearchCriteria;
@@ -13,6 +13,7 @@ use Appto\Devotional\View\Plan\YearlyPlanView;
 use Appto\Devotional\View\Plan\YearlyPlanViewAssembler;
 use Appto\Devotional\View\Plan\DailyDevotionalViewAssembler;
 use Appto\Devotional\View\Plan\YearlyPlanViewRepository;
+use Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\Entity\DoctrineYearlyPlanViewRepository;
 
 class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
 {
@@ -52,17 +53,17 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
 
     public function find(string $id): ?YearlyPlanView
     {
-        $yearlyPlan = $this->repository->findById($id);
+        $yearlyPlan = $this->repository->find($id);
         return $yearlyPlan ? $this->yearlyPlanViewAssembler->assemble($yearlyPlan) : $yearlyPlan;
     }
 
     public function get(string $id): YearlyPlanView
     {
-        $yearlyPlan = $this->repository->findById($id);
+        $yearlyPlan = $this->find($id);
         if (!$yearlyPlan) {
             throw new PlanNotFoundException($id);
         }
-        return $this->yearlyPlanViewAssembler->assemble($yearlyPlan);
+        return $yearlyPlan;
     }
 
     /**
@@ -70,11 +71,10 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
      */
     public function all(SearchCriteria $criteria): array
     {
-        //WIP criteria to DQL/SQL
         $plans = $this->repository->findAllByCriteria($criteria);
 
         return array_map(
-            fn(\stdClass $yearlyPlan) => $this->yearlyPlanViewAssembler->assemble($yearlyPlan),
+            fn(YearlyPlan $yearlyPlan) => $this->yearlyPlanViewAssembler->assemble($yearlyPlan),
             $plans
         );
     }
