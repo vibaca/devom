@@ -71,55 +71,24 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
         return $result ? $result : null;
     }
 
-    public function findById(string $planId): ?\stdClass
-    {
-        $conn = $this->registry->getConnection();
-
-        $sql = "SELECT y.id, y.year_value as year, y.title as title, y.cover_photo_url_value as \"coverPhotoUrl\"
-                FROM dev_yearly_plan y
-                WHERE y.id = ?";
-        $stmt = $conn->prepare($sql);
-        $stmt->bindValue(1, $planId);
-        $stmt->execute();
-
-        $yearlyPlan =  $stmt->fetch(FetchMode::STANDARD_OBJECT);
-        return $yearlyPlan ? $yearlyPlan : null;
-    }
-
+    /**
+     * @return YearlyPlan[]
+     */
     public function findAllByCriteria(SearchCriteria $criteria): array
     {
-        $conn = $this->registry->getConnection();
+        $qb = $this->createQueryBuilder('p')
+                ->orderBy('p.year.value', 'DESC');
 
-        $sql = $this->selectAllSQL();
         /** @var Filter $filter */
         foreach ($criteria->filters() as $filter) {
             if ('devotionalId' === $filter->name()) {
-                $sql = $this->filterByDevotionalIdSQL($filter->value(), $sql);
+                $qb->leftJoin('p.dailyDevotionals', 'dd')
+                    ->andWhere('dd.devotionalId.value = :devotionalId')
+                    ->setParameter('devotionalId', $filter->value());
             }
         }
 
-        $stmt = $conn->prepare($sql);
-        $stmt->execute();
-
-        return $stmt->fetchAll(FetchMode::STANDARD_OBJECT);
-    }
-
-
-    private function selectAllSQL(): string
-    {
-        $sql = "SELECT y.id, y.year_value as year, y.title as title, y.cover_photo_url_value as \"coverPhotoUrl\"
-                FROM dev_yearly_plan y";
-        return $sql;
-    }
-
-    private function filterByDevotionalIdSQL(string $devotionalId, string $sql = ''): string
-    {
-        $sql = "$sql 
-                LEFT JOIN dev_yearly_plan_daily_devotionals yd
-                ON y.id = yd.plan_id
-                LEFT JOIN dev_daily_devotional dd
-                ON dd.entity_id = yd.daily_devotional_id
-                WHERE dd.devotional_id = '$devotionalId'";
-        return $sql;
+        $query = $qb->getQuery();
+        return $query->execute();
     }
 }

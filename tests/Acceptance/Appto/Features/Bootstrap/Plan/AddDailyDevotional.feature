@@ -9,7 +9,7 @@ Feature: Add Daily Devotional
     """
     {
       "id": "d90ee3c1-1ea8-48c7-a835-081704729498",
-      "title": "string",
+      "title": "Devotional d9",
       "passage": {
         "text": "string",
         "reference": "string"
@@ -25,11 +25,12 @@ Feature: Add Daily Devotional
       "status": 0
     }
     """
+    # Then the response status code should be 201
     Given I send a POST request to "/devotionals" with body:
     """
     {
       "id": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
-      "title": "string",
+      "title": "Devotional 65",
       "passage": {
         "text": "string",
         "reference": "string"
@@ -45,15 +46,21 @@ Feature: Add Daily Devotional
       "status": 0
     }
     """
+    # Then the response status code should be 201
     Given I send a POST request to "/yearly-plans" with body:
     """
     {
         "id": "9d48c3cf-d72a-40c5-afd4-7e250b5368f8",
-        "year": 2060,
         "title": "plan 2060",
-        "coverPhotoUrl": null
+        "description": "plan description...",
+        "coverPhotoUrl": null,
+        "year": 2060,
+        "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"            
      }
     """
+    # Then the response status code should be 201
+
 
 
   Scenario: A non existing Devotional
@@ -64,7 +71,7 @@ Feature: Add Daily Devotional
       "day": 1
     }
     """
-    Then the response status code should be 404
+    Then the response status code should be 409
 
 
   Scenario: An existing Devotional
@@ -82,7 +89,7 @@ Feature: Add Daily Devotional
     {
         "devotional": {
             "id": "d90ee3c1-1ea8-48c7-a835-081704729498",
-            "title": "string",
+            "title": "Devotional d9",
             "passage": {
                 "text": "string",
                 "reference": "string"
@@ -102,7 +109,7 @@ Feature: Add Daily Devotional
     """
 
 
-  Scenario: An existing Daily Devotional, Conflicts when the devotional already exists
+  Scenario: An existing Daily Devotional, Conflicts when devotionalId already exists
     When I send a POST request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals" with body:
     """
     {
@@ -113,7 +120,7 @@ Feature: Add Daily Devotional
     Then the response status code should be 409
 
 
-  Scenario: An existing Daily Devotional, Conflicts when there is a devotional in this day
+  Scenario: An existing Daily Devotional, Conflicts when there is a daily devotional in this day
     When I send a POST request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals" with body:
     """
     {

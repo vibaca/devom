@@ -25,7 +25,7 @@ final class Version20210405080245 extends AbstractMigration
         $this->addSql('ALTER TABLE dev_yearly_plan ADD title VARCHAR(255) NULL');
         $this->addSql('ALTER TABLE dev_yearly_plan ADD cover_photo_url_value VARCHAR(255) NULL');
         $this->addSql("UPDATE dev_yearly_plan SET title='', cover_photo_url_value=''");
-        $this->addSql('ALTER TABLE dev_yearly_plan ALTER COLUMN title SET NOT NULL, ALTER COLUMN cover_photo_url_value SET NOT NULL ');
+        $this->addSql('ALTER TABLE dev_yearly_plan ALTER COLUMN title SET NOT NULL');
     }
 
     public function down(Schema $schema) : void

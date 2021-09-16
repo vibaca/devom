@@ -20,12 +20,7 @@ class YearlyPlanTest extends UnitTest
 {
     public function testCreateYearlyPlanSuccess(): void
     {
-        $plan = new YearlyPlan(
-            new PlanId($this->faker->uuid),
-            new Year($this->faker->year),
-            new Title($this->faker->title),
-            new Url($this->faker->url)
-        );
+        $plan = YearlyPlanMother::random();
 
         self::assertTrue($plan->dailyDevotionals()->isEmpty());
         self::assertEquals(PlanStatus::created(), $plan->status());

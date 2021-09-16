@@ -6,6 +6,8 @@ namespace Appto\Devotional\Domain\Plan;
 
 use Appto\Common\Domain\DateTime\Year;
 use Appto\Common\Domain\DateTime\YearlyDay;
+use Appto\Devotional\Domain\Devotional\AuthorId;
+use Appto\Devotional\Domain\Devotional\PublisherId;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
 use Appto\Devotional\Domain\Plan\Exception\CannotRemoveDevotionalDoesNotTheLastException;
 use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
@@ -17,23 +19,32 @@ use Appto\Common\Domain\Url\Url;
 class YearlyPlan
 {
     private $id;
-    private $year;
-    private $dailyDevotionals;
-    private $status;
     private $title;
+    private $description;
     private $coverPhotoUrl;
+    private $status;
+    private $year;
+    private $authorId;
+    private $publisherId;
+    private $dailyDevotionals;
 
     public function __construct(
         PlanId $id,
-        Year $year,
         Title $title,
+        string $description,
+        AuthorId $authorId,
+        PublisherId $publisherId,
+        Year $year,
         ?Url $coverPhotoUrl
     ) {
         $this->id = $id;
-        $this->year = $year;
         $this->title = $title;
+        $this->description = $description;
         $this->coverPhotoUrl = $coverPhotoUrl;
         $this->status = PlanStatus::created();
+        $this->year = $year;
+        $this->authorId = $authorId;
+        $this->publisherId = $publisherId;
         $this->dailyDevotionals = new ArrayCollection();
     }
 
@@ -110,19 +121,39 @@ class YearlyPlan
         return $this->id;
     }
 
-    public function year(): Year
-    {
-        return $this->year;
-    }
-
     public function title(): Title
     {
         return $this->title;
     }
 
+    public function description(): string
+    {
+        return $this->description;
+    }
+
     public function coverPhotoUrl(): ?Url
     {
         return $this->coverPhotoUrl;
+    }
+
+    public function status(): PlanStatus
+    {
+        return $this->status;
+    }
+
+    public function year(): Year
+    {
+        return $this->year;
+    }
+
+    public function authorId(): AuthorId
+    {
+        return $this->authorId;
+    }
+
+    public function publisherId(): PublisherId
+    {
+        return $this->publisherId;
     }
 
     /**
@@ -131,10 +162,5 @@ class YearlyPlan
     public function dailyDevotionals(): Collection
     {
         return $this->dailyDevotionals;
-    }
-
-    public function status(): PlanStatus
-    {
-        return $this->status;
     }
 }

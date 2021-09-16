@@ -12,7 +12,7 @@ use Appto\Common\View\View;
  * @OA\Schema(
  *     title="YearlyPlan model",
  *     description="YearlyPlan model",
- *     required={"id", "year", "title"},
+ *     required={"id", "year", "title", "authorId", "publisherId"},
  *     @OA\Xml(
  *         name="yearlyPlanView"
  *     )
@@ -27,6 +27,24 @@ class YearlyPlanView implements View
     public $id;
 
     /**
+     * @OA\Property()
+     * @var string
+     */
+    public $title;
+
+    /**
+     * @OA\Property()
+     * @var string
+     */
+    public $description;
+
+    /**
+     * @OA\Property(format="url")
+     * @var null|string
+     */
+    public $coverPhotoUrl;
+
+    /**
      * @OA\Property(
      *     format="int",
      *     description="year > 0",
@@ -37,26 +55,36 @@ class YearlyPlanView implements View
     public $year;
 
     /**
-     * @OA\Property()
+     * @OA\Property(
+     *     format="uuid",
+     * )
      * @var string
      */
-    public $title;
+    public $authorId;
 
     /**
-     * @OA\Property(format="url")
-     * @var null|string
+     * @OA\Property(
+     *     format="uuid",
+     * )
+     * @var string
      */
-    public $coverPhotoUrl;
+    public $publisherId;
 
     public function __construct(
         string $id,
-        int $year,
         string $title,
+        string $description,
+        string $authorId,
+        string $publisherId,
+        int $year,
         ?string $coverPhotoUrl
     ) {
         $this->id = $id;
-        $this->year = $year;
         $this->title = $title;
+        $this->description = $description;
+        $this->year = $year;
+        $this->authorId = $authorId;
+        $this->publisherId = $publisherId;
         $this->coverPhotoUrl = $coverPhotoUrl;
     }
 
@@ -65,18 +93,33 @@ class YearlyPlanView implements View
         return $this->id;
     }
 
-    public function year(): int
-    {
-        return $this->year;
-    }
-
     public function title(): string
     {
         return $this->title;
     }
 
+    public function description(): string
+    {
+        return $this->description;
+    }
+
     public function coverPhotoUrl(): ?string
     {
         return $this->coverPhotoUrl;
+    }
+
+    public function year(): int
+    {
+        return $this->year;
+    }
+
+    public function authorId(): string
+    {
+        return $this->authorId;
+    }
+
+    public function publisherId(): string
+    {
+        return $this->publisherId;
     }
 }

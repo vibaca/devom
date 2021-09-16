@@ -49,9 +49,12 @@ Feature: Get Daily Devotionals
     """
     {
         "id": "5a5e382a-f29b-4538-9bb1-62f22f5c7e17",
-        "year": 2030,
-        "title": "plan 2030",
-        "coverPhotoUrl": null
+        "title": "plan 2060",
+        "description": "plan description...",
+        "coverPhotoUrl": null,
+        "year": 2060,
+        "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"
      }
     """
 

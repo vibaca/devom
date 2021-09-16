@@ -56,8 +56,11 @@ class CreateYearlyPlanController
         $body = json_decode((string)$request->getContent());
         $createYearlyPlan(new CreateYearlyPlanRequest(
             $body->id,
-            $body->year,
             $body->title,
+            $body->description,
+            $body->authorId,
+            $body->publisherId,
+            $body->year,
             $body->coverPhotoUrl
         ));
 

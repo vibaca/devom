@@ -9,16 +9,28 @@ use Appto\Common\Infrastructure\PHPUnit\Mother;
 use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Appto\Devotional\Domain\Plan\Title;
+use Appto\Devotional\Domain\Devotional\AuthorId;
+use Appto\Devotional\Domain\Devotional\PublisherId;
 use Appto\Common\Domain\Url\Url;
 
 class YearlyPlanMother extends Mother
 {
-    public static function create(string $id, int $year, string $title, ?string $coverPhotoUrl): YearlyPlan
-    {
+    public static function create(
+        string $id,
+        string $title,
+        string $description,
+        string $authorId,
+        string $publisherId,
+        int $year,
+        ?string $coverPhotoUrl
+    ): YearlyPlan {
         return new YearlyPlan(
             new PlanId($id),
-            new Year($year),
             new Title($title),
+            $description,
+            new AuthorId($authorId),
+            new PublisherId($publisherId),
+            new Year($year),
             $coverPhotoUrl ? new Url($coverPhotoUrl) : null
         );
     }
@@ -27,8 +39,11 @@ class YearlyPlanMother extends Mother
     {
         return self::create(
             self::faker()->uuid,
-            self::faker()->numberBetween(1, 365),
             self::faker()->title,
+            self::faker()->paragraph,
+            self::faker()->uuid,
+            self::faker()->uuid,
+            self::faker()->numberBetween(1, 365),
             self::faker()->url
         );
     }

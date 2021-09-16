@@ -9,10 +9,10 @@
         <embedded name="content" class="Appto\Devotional\Domain\Devotional\Content" use-column-prefix="false"/>
         <field name="bibleReading" nullable="true"/>
         <embedded name="audioUrl" class="Appto\Common\Domain\Url\Url"/>
-        <embedded name="authorId" class="Appto\Devotional\Domain\Devotional\AuthorId" use-column-prefix="false"/>
-        <embedded name="publisherId" class="Appto\Devotional\Domain\Devotional\PublisherId" use-column-prefix="false"/>
         <embedded name="passage" class="Appto\Devotional\Domain\Devotional\Passage"/>
         <embedded name="status" class="Appto\Devotional\Domain\Devotional\DevotionalStatus" use-column-prefix="false"/>
+        <embedded name="authorId" class="Appto\Devotional\Domain\Devotional\AuthorId" use-column-prefix="false"/>
+        <embedded name="publisherId" class="Appto\Devotional\Domain\Devotional\PublisherId" use-column-prefix="false"/>
         <field name="topics"  type="json" nullable="true"/>
 
         <lifecycle-callbacks>
