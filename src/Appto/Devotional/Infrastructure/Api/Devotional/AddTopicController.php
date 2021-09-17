@@ -57,6 +57,10 @@ class AddTopicController extends BaseController
      *     @OA\Response(
      *          response=400,
      *          description="Bad request"
+     *     ),
+     *     @OA\Response(
+     *          response=404,
+     *          description="Resource Not found"
      *     )
      * )
      */

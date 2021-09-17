@@ -63,6 +63,9 @@
                     },
                     "400": {
                         "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not found"
                     }
                 }
             }
@@ -351,7 +354,8 @@
                         "in": "query",
                         "description": "Filter by Year",
                         "schema": {
-                            "type": "string"
+                            "type": "integer",
+                            "format": "int"
                         }
                     },
                     {
@@ -359,7 +363,8 @@
                         "in": "query",
                         "description": "Filter by Status",
                         "schema": {
-                            "type": "string"
+                            "type": "integer",
+                            "format": "int"
                         }
                     }
                 ],
@@ -376,6 +381,9 @@
                                 }
                             }
                         }
+                    },
+                    "400": {
+                        "description": "Bad request"
                     }
                 }
             },
@@ -407,34 +415,6 @@
                     },
                     "409": {
                         "description": "Conflict"
-                    }
-                }
-            },
-            "head": {
-                "tags": [
-                    "YearlyPlan"
-                ],
-                "summary": "Devotional exists in Yearly Plans",
-                "description": "Check if devotional exists in yearly plans",
-                "operationId": "existsYearlyPlan",
-                "parameters": [
-                    {
-                        "name": "devotionalId",
-                        "in": "query",
-                        "description": "Devotional ID to Find",
-                        "required": true,
-                        "schema": {
-                            "type": "string",
-                            "format": "uuid"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Exists"
-                    },
-                    "204": {
-                        "description": "Not Exists"
                     }
                 }
             }

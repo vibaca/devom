@@ -57,7 +57,8 @@ class ListYearlyPlanController extends BaseController
      *          in="query",
      *          description="Filter by Year",
      *          @OA\Schema(
-     *              type="string"
+     *              type="integer",
+     *              format="int"
      *          )
      *     ),
      *     @OA\Parameter(
@@ -65,7 +66,8 @@ class ListYearlyPlanController extends BaseController
      *          in="query",
      *          description="Filter by Status",
      *          @OA\Schema(
-     *              type="string"
+     *              type="integer",
+     *              format="int"
      *          )
      *     ),
      *     @OA\Response(
@@ -75,6 +77,10 @@ class ListYearlyPlanController extends BaseController
      *             type="array",
      *             @OA\Items(ref="#/components/schemas/YearlyPlanView")
      *         )
+     *     ),
+     *     @OA\Response(
+     *         response=400,
+     *         description="Bad request"
      *     )
      * )
      */
@@ -87,9 +93,9 @@ class ListYearlyPlanController extends BaseController
         );
 
         return new JsonResponse($listYearlyPlan(new ListYearlyPlanRequest(
-            $request->query->get('status'), 
-            $request->query->get('devotionalId'), 
-            $request->query->get('authorId'), 
+            $request->query->get('status') ? (int)$request->query->get('status') : null,
+            $request->query->get('devotionalId'),
+            $request->query->get('authorId'),
             $request->query->get('year') ? (int)$request->query->get('year') : null
         )), Response::HTTP_OK);
     }

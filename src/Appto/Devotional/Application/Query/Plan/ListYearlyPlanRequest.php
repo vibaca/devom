@@ -8,24 +8,24 @@ use Appto\Common\Application\Query\Query;
 
 class ListYearlyPlanRequest implements Query
 {
-    private ?string $status;
+    private ?int $status;
     private ?string $devotionalId;
     private ?string $authorId;
     private ?int $year;
 
     public function __construct(
-        ?string $status = null,
+        ?int $status = null,
         ?string $devotionalId = null,
         ?string $authorId = null,
         ?int $year = null
-    ){
+    ) {
         $this->status = $status;
         $this->devotionalId = $devotionalId;
         $this->authorId = $authorId;
         $this->year = $year;
     }
 
-    public function status(): ?string
+    public function status(): ?int
     {
         return $this->status;
     }

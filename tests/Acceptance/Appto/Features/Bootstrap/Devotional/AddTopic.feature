@@ -27,7 +27,7 @@ Feature: Add Topic
 
 
 
-  Scenario: An existing Devotional without topic
+  Scenario: Devotional without topic
     When I send a POST request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498/topics/add" with body:
     """
     {
@@ -59,7 +59,7 @@ Feature: Add Topic
     """    
 
 
-  Scenario: An existing Devotional with existing topic
+  Scenario: Devotional with same topic
     When I send a POST request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498/topics/add" with body:
     """
     {
@@ -90,7 +90,7 @@ Feature: Add Topic
     }
     """
 
-  Scenario: An existing Devotional with other topic
+  Scenario: Adding Other topic
     When I send a POST request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498/topics/add" with body:
     """
     {
