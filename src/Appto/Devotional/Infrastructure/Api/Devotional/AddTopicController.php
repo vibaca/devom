@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Devotional;
 
-use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Validator\Constraints as Assert;
 use Appto\Common\Infrastructure\Symfony\UI\Rest\BaseController;
+use OpenApi\Annotations as OA;
 use Appto\Devotional\Application\Command\Devotional\AddTopic;
 use Appto\Devotional\Application\Command\Devotional\AddTopicRequest;
 use Appto\Devotional\View\Devotional\PassageView;
-use OpenApi\Annotations as OA;
 
 /**
  * @Route(
@@ -57,6 +57,10 @@ class AddTopicController extends BaseController
      *     @OA\Response(
      *          response=400,
      *          description="Bad request"
+     *     ),
+     *     @OA\Response(
+     *          response=404,
+     *          description="Resource Not found"
      *     )
      * )
      */

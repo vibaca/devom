@@ -10,7 +10,7 @@ class Filter
     private $operator;
     private $value;
 
-    public function __construct(string $name, string $operator, string $value)
+    public function __construct(string $name, string $operator, $value)
     {
         $this->name = $name;
         $this->operator = $operator;
@@ -27,7 +27,7 @@ class Filter
         return $this->operator;
     }
 
-    public function value(): string
+    public function value()
     {
         return $this->value;
     }

@@ -81,10 +81,24 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
 
         /** @var Filter $filter */
         foreach ($criteria->filters() as $filter) {
-            if ('devotionalId' === $filter->name()) {
-                $qb->leftJoin('p.dailyDevotionals', 'dd')
+            switch ($filter->name()) {
+                case 'status':
+                    $qb->andWhere('p.status.value = :status')
+                    ->setParameter('status', $filter->value());
+                    break;
+                case 'devotionalId':
+                    $qb->leftJoin('p.dailyDevotionals', 'dd')
                     ->andWhere('dd.devotionalId.value = :devotionalId')
                     ->setParameter('devotionalId', $filter->value());
+                    break;
+                case 'authorId':
+                    $qb->andWhere('p.authorId.value = :authorId')
+                    ->setParameter('authorId', $filter->value());
+                    break;
+                case 'year':
+                    $qb->andWhere('p.year.value = :year')
+                    ->setParameter('year', $filter->value());
+                    break;
             }
         }
 
