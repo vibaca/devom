@@ -34,6 +34,15 @@ class ListYearlyPlan implements QueryHandler
         if ($query->devotionalId()) {
             $criteria->add(new Filter('devotionalId', '=', $query->devotionalId()));
         }
+        if ($query->status()) {
+            $criteria->add(new Filter('status', '=', $query->status()));
+        }
+        if ($query->authorId()) {
+            $criteria->add(new Filter('authorId', '=', $query->authorId()));
+        }
+        if ($query->year()) {
+            $criteria->add(new Filter('year', '=', $query->year()));
+        }
         return $criteria;
     }
 }

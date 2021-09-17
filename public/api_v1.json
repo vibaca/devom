@@ -327,6 +327,42 @@
                 "summary": "List YearlyPlans",
                 "description": "List YearlyPlans",
                 "operationId": "listYearlyPlan",
+                "parameters": [
+                    {
+                        "name": "devotionalId",
+                        "in": "query",
+                        "description": "Filter by Devotional ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "authorId",
+                        "in": "query",
+                        "description": "Filter by Author",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "year",
+                        "in": "query",
+                        "description": "Filter by Year",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "Filter by Status",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "Success",
@@ -666,7 +702,7 @@
                         "format": "uuid"
                     },
                     "topicId": {
-                        "description": "",
+                        "description": "The topic Id",
                         "type": "string",
                         "format": "uuid"
                     }
@@ -847,12 +883,25 @@
                 "required": [
                     "id",
                     "year",
-                    "title"
+                    "title",
+                    "authorId",
+                    "publisherId"
                 ],
                 "properties": {
                     "id": {
                         "type": "string",
                         "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "coverPhotoUrl": {
+                        "type": "string",
+                        "format": "url",
+                        "nullable": true
                     },
                     "year": {
                         "title": "year",
@@ -860,13 +909,13 @@
                         "type": "integer",
                         "format": "int"
                     },
-                    "title": {
-                        "type": "string"
-                    },
-                    "coverPhotoUrl": {
+                    "authorId": {
                         "type": "string",
-                        "format": "url",
-                        "nullable": true
+                        "format": "uuid"
+                    },
+                    "publisherId": {
+                        "type": "string",
+                        "format": "uuid"
                     }
                 },
                 "type": "object",
