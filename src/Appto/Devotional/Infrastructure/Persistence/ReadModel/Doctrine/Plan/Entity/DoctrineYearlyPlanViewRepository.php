@@ -76,8 +76,7 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
      */
     public function findAllByCriteria(SearchCriteria $criteria): array
     {
-        $qb = $this->createQueryBuilder('p')
-                ->orderBy('p.year.value', 'DESC');
+        $qb = $this->createQueryBuilder('p');
 
         /** @var Filter $filter */
         foreach ($criteria->filters() as $filter) {
@@ -95,9 +94,9 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
                     $qb->andWhere('p.authorId.value = :authorId')
                     ->setParameter('authorId', $filter->value());
                     break;
-                case 'year':
-                    $qb->andWhere('p.year.value = :year')
-                    ->setParameter('year', $filter->value());
+                case 'topicId':
+                    $qb->andWhere('p.topicId.value = :topicId')
+                    ->setParameter('topicId', $filter->value());
                     break;
             }
         }

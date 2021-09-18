@@ -9,7 +9,7 @@
         <field name="description" column="description" type="text"/>
         <embedded name="coverPhotoUrl" class="Appto\Common\Domain\Url\Url"/>
         <embedded name="status" class="Appto\Devotional\Domain\Plan\PlanStatus" use-column-prefix="false"/>
-        <embedded name="year" class="Appto\Common\Domain\DateTime\Year"/>
+        <embedded name="topicId" class="Appto\Devotional\Domain\Devotional\TopicId" use-column-prefix="false"/>
         <embedded name="authorId" class="Appto\Devotional\Domain\Devotional\AuthorId" use-column-prefix="false"/>
         <embedded name="publisherId" class="Appto\Devotional\Domain\Devotional\PublisherId" use-column-prefix="false"/>
         <many-to-many field="dailyDevotionals" target-entity="Appto\Devotional\Domain\Plan\DailyDevotional" fetch="EAGER" orphan-removal="true">

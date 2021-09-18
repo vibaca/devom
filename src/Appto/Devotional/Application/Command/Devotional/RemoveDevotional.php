@@ -26,7 +26,7 @@ class RemoveDevotional implements CommandHandler
 
     public function __invoke(RemoveDevotionalRequest $command): void
     {
-        $yearlyPlans = ($this->listYearlyPlan)(new ListYearlyPlanRequest(null, $command->devotionalId()));
+        $yearlyPlans = ($this->listYearlyPlan)(new ListYearlyPlanRequest(['devotionalId' => $command->devotionalId()]));
         if ($yearlyPlans) {
             throw new CannotRemoveDevotionalInPlanException($command->devotionalId());
         }

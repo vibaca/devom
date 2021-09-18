@@ -54,7 +54,7 @@ Feature: Add Daily Devotional
         "title": "plan 2060",
         "description": "plan description...",
         "coverPhotoUrl": null,
-        "year": 2060,
+        "topicId": "2060f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
         "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"            
      }
@@ -142,15 +142,15 @@ Feature: Add Daily Devotional
     Then the response status code should be 409
 
 
-  Scenario: An invalid YearlyDay
-    When I send a POST request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals" with body:
-    """
-    {
-      "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
-      "day": 367
-    }
-    """
-    Then the response status code should be 400
+#  Scenario: An invalid YearlyDay
+#    When I send a POST request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals" with body:
+#    """
+#    {
+#      "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
+#      "day": 367
+#    }
+#    """
+#    Then the response status code should be 400
 
 
   Scenario: A non existing plan

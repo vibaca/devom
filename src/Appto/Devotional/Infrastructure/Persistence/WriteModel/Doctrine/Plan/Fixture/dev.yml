@@ -1,6 +1,6 @@
 yearly_plan:
   1bec054b-ec6c-4ec0-becc-1a46bee429fb:
-    year: 2019
+    topicId: '2019f630-f0f2-460e-9090-c8850f63be45'
     title: 'Plan 2019'
     description: 'Plan description...'
     authorId: 'eeef78ed-043e-40db-9eae-8a0d77950ceb'
@@ -9,7 +9,7 @@ yearly_plan:
     devotionals:
 
   a3f25740-d365-4c0e-8bd7-8dbb0a50cae3:
-    year: 2020
+    topicId: '2020f630-f0f2-460e-9090-c8850f63be45'
     title: 'Plan 2020'
     description: 'Plan description...'
     authorId: 'eeef78ed-043e-40db-9eae-8a0d77950ceb'
@@ -24,7 +24,7 @@ yearly_plan:
       - { devotional_id: 'fd78f54c-e15a-4b28-b6e7-d552947c3b83', day: 6 }
 
   23a63256-f264-4d94-b7ed-8ce60f744ae3:
-    year: 2021
+    topicId: '2021f630-f0f2-460e-9090-c8850f63be45'
     title: 'Plan 2021'
     description: 'Plan description...'
     authorId: 'eeef78ed-043e-40db-9eae-8a0d77950ceb'

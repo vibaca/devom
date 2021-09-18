@@ -12,7 +12,7 @@ Feature: Create a new yearly plan
         "title": "plan 2025",
         "description": "plan description",
         "coverPhotoUrl": null,
-        "year": 2025,        
+        "topicId": "2025f630-f0f2-460e-9090-c8850f63be45",        
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
         "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"               
      }
@@ -28,7 +28,7 @@ Feature: Create a new yearly plan
         "title": "plan 2025",
         "description": "plan description",
         "coverPhotoUrl": null,
-        "year": 2025,        
+        "topicId": "2025f630-f0f2-460e-9090-c8850f63be45",        
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
         "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"
     }
@@ -43,7 +43,7 @@ Feature: Create a new yearly plan
         "title": "plan 2025",
         "description": "plan description",
         "coverPhotoUrl": null,
-        "year": 2025,        
+        "topicId": "2025f630-f0f2-460e-9090-c8850f63be45",        
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
         "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"  
     }
@@ -56,7 +56,7 @@ Feature: Create a new yearly plan
 #    """
 #    {
 #        "id": <id>,
-#        "year": <year>,
+#        "topicId": <year>,
 #        "title": <title>,
 #        "coverPhotoUrl": <cover_photo_url>
 #     }

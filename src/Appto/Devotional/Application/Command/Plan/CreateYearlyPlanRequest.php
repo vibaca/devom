@@ -12,7 +12,7 @@ class CreateYearlyPlanRequest implements Command
     private $title;
     private $description;
     private $coverPhotoUrl;
-    private $year;
+    private $topicId;
     private $authorId;
     private $publisherId;
 
@@ -22,14 +22,14 @@ class CreateYearlyPlanRequest implements Command
         string $description,
         string $authorId,
         string $publisherId,
-        int $year,
+        string $topicId,
         ?string $coverPhotoUrl
     ) {
         $this->id = $id;
         $this->title = $title;
         $this->description = $description;
         $this->coverPhotoUrl = $coverPhotoUrl;
-        $this->year = $year;
+        $this->topicId = $topicId;
         $this->authorId = $authorId;
         $this->publisherId = $publisherId;
     }
@@ -54,9 +54,9 @@ class CreateYearlyPlanRequest implements Command
         return $this->coverPhotoUrl;
     }
 
-    public function year(): int
+    public function topicId(): string
     {
-        return $this->year;
+        return $this->topicId;
     }
 
     public function authorId(): string

@@ -46,13 +46,11 @@ class YearlyPlanView implements View
 
     /**
      * @OA\Property(
-     *     format="int",
-     *     description="year > 0",
-     *     title="year",
+     *     format="uuid",
      * )
-     * @var integer
+     * @var string
      */
-    public $year;
+    public $topicId;
 
     /**
      * @OA\Property(
@@ -76,13 +74,13 @@ class YearlyPlanView implements View
         string $description,
         string $authorId,
         string $publisherId,
-        int $year,
+        string $topicId,
         ?string $coverPhotoUrl
     ) {
         $this->id = $id;
         $this->title = $title;
         $this->description = $description;
-        $this->year = $year;
+        $this->topicId = $topicId;
         $this->authorId = $authorId;
         $this->publisherId = $publisherId;
         $this->coverPhotoUrl = $coverPhotoUrl;
@@ -108,9 +106,9 @@ class YearlyPlanView implements View
         return $this->coverPhotoUrl;
     }
 
-    public function year(): int
+    public function topicId(): string
     {
-        return $this->year;
+        return $this->topicId;
     }
 
     public function authorId(): string

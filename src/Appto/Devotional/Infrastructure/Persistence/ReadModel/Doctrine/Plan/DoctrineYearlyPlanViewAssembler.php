@@ -18,7 +18,7 @@ class DoctrineYearlyPlanViewAssembler implements YearlyPlanViewAssembler
             $yearlyPlan->description(),
             (string)$yearlyPlan->authorId(),
             (string)$yearlyPlan->publisherId(),
-            $yearlyPlan->year()->value(),
+            (string)$yearlyPlan->topicId(),
             $yearlyPlan->coverPhotoUrl() ? (string)$yearlyPlan->coverPhotoUrl() : null
         );
 

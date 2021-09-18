@@ -1,4 +1,16 @@
 category:
+  2019f630-f0f2-460e-9090-c8850f63be45:
+    title: '2019'
+    description: '2019'
+    position: 2019
+  2020f630-f0f2-460e-9090-c8850f63be45:
+    title: '2020'
+    description: '2020'
+    position: 2020
+  2021f630-f0f2-460e-9090-c8850f63be45:
+    title: '2021'
+    description: '2021'
+    position: 2021
   8e0b9ef5-5c5f-4cb8-874a-578d3690b7d2:
     title: 'Centralidad en Cristo'
     description: 'Centralidad en Cristo'
@@ -12,12 +24,6 @@ category:
     title: 'David Clemens'
     description: ''
     position: 3
-  #existent title
-  ba022c12-62d5-49c4-8c41-9da1d0a8d8bd:
-    title: 'David Clemens'
-    description: 'Evangelio'
-    position: 4
-  #existent position
   fb7ac01f-1d58-41c3-87ca-1ec3ea2d4121:
     title: 'Himnos'
     description: 'Himnos'
