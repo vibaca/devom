@@ -31,7 +31,7 @@ Feature: Get Daily Devotional
         "title": "plan 2050",
         "description": "plan description...",
         "coverPhotoUrl": null,
-        "year": 2050,
+        "topicId": "2050f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
         "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"  
      }

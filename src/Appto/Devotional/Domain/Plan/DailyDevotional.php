@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Domain\Plan;
 
-use Appto\Common\Domain\DateTime\YearlyDay;
-
 class DailyDevotional
 {
     private $devotionalId;
@@ -14,7 +12,7 @@ class DailyDevotional
     /** @var string $entityId ONLY FOR DOCTRINE MAPPING*/
     private $entityId;
 
-    public function __construct(DevotionalId $devotionalId, YearlyDay $day)
+    public function __construct(DevotionalId $devotionalId, Day $day)
     {
         $this->devotionalId = $devotionalId;
         $this->day = $day;
@@ -25,7 +23,7 @@ class DailyDevotional
         return $this->devotionalId;
     }
 
-    public function day(): YearlyDay
+    public function day(): Day
     {
         return $this->day;
     }

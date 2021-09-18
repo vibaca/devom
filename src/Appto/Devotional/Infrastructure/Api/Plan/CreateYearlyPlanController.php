@@ -60,7 +60,7 @@ class CreateYearlyPlanController
             $body->description,
             $body->authorId,
             $body->publisherId,
-            $body->year,
+            $body->topicId,
             $body->coverPhotoUrl
         ));
 

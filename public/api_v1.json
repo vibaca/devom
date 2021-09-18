@@ -334,7 +334,7 @@
                     {
                         "name": "devotionalId",
                         "in": "query",
-                        "description": "Filter by Devotional ID",
+                        "description": "Filter by Devotional",
                         "schema": {
                             "type": "string",
                             "format": "uuid"
@@ -350,12 +350,12 @@
                         }
                     },
                     {
-                        "name": "year",
+                        "name": "topicId",
                         "in": "query",
-                        "description": "Filter by Year",
+                        "description": "Filter by Topic",
                         "schema": {
-                            "type": "integer",
-                            "format": "int"
+                            "type": "string",
+                            "format": "uuid"
                         }
                     },
                     {
@@ -883,11 +883,9 @@
                         "format": "url",
                         "nullable": true
                     },
-                    "year": {
-                        "title": "year",
-                        "description": "year > 0",
-                        "type": "integer",
-                        "format": "int"
+                    "topicId": {
+                        "type": "string",
+                        "format": "uuid"
                     },
                     "authorId": {
                         "type": "string",

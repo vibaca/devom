@@ -6,6 +6,7 @@ namespace Test\Unit\Appto\Devotional\Domain\Plan;
 
 use Appto\Common\Domain\DateTime\Year;
 use Appto\Common\Infrastructure\PHPUnit\Mother;
+use Appto\Devotional\Domain\Devotional\TopicId;
 use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Appto\Devotional\Domain\Plan\Title;
@@ -21,7 +22,7 @@ class YearlyPlanMother extends Mother
         string $description,
         string $authorId,
         string $publisherId,
-        int $year,
+        string $topicId,
         ?string $coverPhotoUrl
     ): YearlyPlan {
         return new YearlyPlan(
@@ -30,7 +31,7 @@ class YearlyPlanMother extends Mother
             $description,
             new AuthorId($authorId),
             new PublisherId($publisherId),
-            new Year($year),
+            new TopicId($topicId),
             $coverPhotoUrl ? new Url($coverPhotoUrl) : null
         );
     }
@@ -43,7 +44,7 @@ class YearlyPlanMother extends Mother
             self::faker()->paragraph,
             self::faker()->uuid,
             self::faker()->uuid,
-            self::faker()->numberBetween(1, 365),
+            self::faker()->uuid,
             self::faker()->url
         );
     }

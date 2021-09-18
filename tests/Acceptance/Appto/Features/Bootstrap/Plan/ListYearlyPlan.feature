@@ -12,7 +12,7 @@ Feature: List YearlyPlan
         "title": "plan 2070",
         "description": "plan description...",
         "coverPhotoUrl": null,
-        "year": 2070,
+        "topicId": "2070f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9a4",
         "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b7"        
      }
@@ -24,7 +24,7 @@ Feature: List YearlyPlan
         "title": "plan 2071",
         "description": "plan description...",
         "coverPhotoUrl": null,
-        "year": 2071,
+        "topicId": "2071f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
         "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"  
      }
@@ -36,7 +36,7 @@ Feature: List YearlyPlan
         "title": "plan 2072",
         "description": "plan description...",
         "coverPhotoUrl": null,
-        "year": 2072,
+        "topicId": "2072f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
         "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"  
      }
@@ -49,32 +49,32 @@ Feature: List YearlyPlan
     And the response content should be:
     """
     [
-      {
-        "id": "8f30ed42-367b-46eb-acfd-bee455ad8cfc",
-        "title": "plan 2072",
+       {
+        "id": "821665f1-ab0e-419c-9037-eb73bd4823cc",
+        "title": "plan 2070",
         "description": "plan description...",
         "coverPhotoUrl": null,
-        "year": 2072,
-        "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
-        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"  
+        "topicId": "2070f630-f0f2-460e-9090-c8850f63be45",
+        "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9a4",
+        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b7"
       },
       {
         "id": "7f30ed42-367b-46eb-acfd-bee455ad8cfc",
         "title": "plan 2071",
         "description": "plan description...",
         "coverPhotoUrl": null,
-        "year": 2071,
+        "topicId": "2071f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
         "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"
       },
       {
-        "id": "821665f1-ab0e-419c-9037-eb73bd4823cc",
-        "title": "plan 2070",
+        "id": "8f30ed42-367b-46eb-acfd-bee455ad8cfc",
+        "title": "plan 2072",
         "description": "plan description...",
         "coverPhotoUrl": null,
-        "year": 2070,
-        "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9a4",
-        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b7"  
+        "topicId": "2072f630-f0f2-460e-9090-c8850f63be45",
+        "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
+        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"
       }
     ]
     """
@@ -87,20 +87,20 @@ Feature: List YearlyPlan
     """
     [
       {
-        "id": "8f30ed42-367b-46eb-acfd-bee455ad8cfc",
-        "title": "plan 2072",
-        "description": "plan description...",
-        "coverPhotoUrl": null,
-        "year": 2072,
-        "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
-        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"  
-      },
-      {
         "id": "7f30ed42-367b-46eb-acfd-bee455ad8cfc",
         "title": "plan 2071",
         "description": "plan description...",
         "coverPhotoUrl": null,
-        "year": 2071,
+        "topicId": "2071f630-f0f2-460e-9090-c8850f63be45",
+        "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
+        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"
+      },
+      {
+        "id": "8f30ed42-367b-46eb-acfd-bee455ad8cfc",
+        "title": "plan 2072",
+        "description": "plan description...",
+        "coverPhotoUrl": null,
+        "topicId": "2072f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
         "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"
       }
@@ -108,8 +108,8 @@ Feature: List YearlyPlan
     """    
 
 
-  Scenario: filtered by year
-    When I send a GET request to "/yearly-plans?year=2071"
+  Scenario: filtered by topicId
+    When I send a GET request to "/yearly-plans?topicId=2071f630-f0f2-460e-9090-c8850f63be45"
     Then the response status code should be 200
     And the response content should be:
     """
@@ -119,7 +119,7 @@ Feature: List YearlyPlan
         "title": "plan 2071",
         "description": "plan description...",
         "coverPhotoUrl": null,
-        "year": 2071,
+        "topicId": "2071f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
         "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"
       }
@@ -128,7 +128,7 @@ Feature: List YearlyPlan
 
 
   Scenario: filtered by author and year
-    When I send a GET request to "/yearly-plans?authorId=a50616e6-cae3-42d1-aa43-d3606b70d9a5&year=2071"
+    When I send a GET request to "/yearly-plans?authorId=a50616e6-cae3-42d1-aa43-d3606b70d9a5&topicId=2071f630-f0f2-460e-9090-c8850f63be45"
     Then the response status code should be 200
     And the response content should be:
     """
@@ -138,7 +138,7 @@ Feature: List YearlyPlan
         "title": "plan 2071",
         "description": "plan description...",
         "coverPhotoUrl": null,
-        "year": 2071,
+        "topicId": "2071f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
         "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"
       }
@@ -189,7 +189,7 @@ Feature: List YearlyPlan
         "title": "plan 2070",
         "description": "plan description...",
         "coverPhotoUrl": null,
-        "year": 2070,
+        "topicId": "2070f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9a4",
         "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b7"  
       }
@@ -198,19 +198,15 @@ Feature: List YearlyPlan
 
 
   Scenario Outline: With invalid filters
-    When I send a GET request to "/yearly-plans?devotionalId=<devotionalId>&authorId=<authorId>&year=<year>&status=<status>"
+    When I send a GET request to "/yearly-plans?devotionalId=<devotionalId>&authorId=<authorId>&topicId=<topicId>&status=<status>"
     Then the response status code should be 400
     Examples:
-      | devotionalId                         | year | authorId                             | status |
-      |                                      | 2020 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 100    |
-      | 1                                    | 2020 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 100    |
-      | false                                | 2020 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 100    |
-      | invalid-uuid                         | 2020 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 100    |
-      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 100    |
-      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | -200 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 100    |
-      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | true | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 100    |
-      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | year | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 100    |
-      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | year | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |        |
-      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 2020 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 0      |
-      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 2020 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | true   |
-      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 2020 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | wip    |
+      | devotionalId                         | status | authorId                             | topicId                              |
+      |                                      | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | 1                                    | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | false                                | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | invalid-uuid                         | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |        | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 0      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | true   | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | wip    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |

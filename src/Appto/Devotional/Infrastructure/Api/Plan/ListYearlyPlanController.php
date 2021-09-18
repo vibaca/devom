@@ -37,7 +37,7 @@ class ListYearlyPlanController extends BaseController
      *     @OA\Parameter(
      *          name="devotionalId",
      *          in="query",
-     *          description="Filter by Devotional ID",
+     *          description="Filter by Devotional",
      *          @OA\Schema(
      *              type="string",
      *              format="uuid"
@@ -53,12 +53,12 @@ class ListYearlyPlanController extends BaseController
      *          )
      *     ),
      *     @OA\Parameter(
-     *          name="year",
+     *          name="topicId",
      *          in="query",
-     *          description="Filter by Year",
+     *          description="Filter by Topic",
      *          @OA\Schema(
-     *              type="integer",
-     *              format="int"
+     *              type="string",
+     *              format="uuid"
      *          )
      *     ),
      *     @OA\Parameter(
@@ -92,12 +92,7 @@ class ListYearlyPlanController extends BaseController
             $this->constraint()
         );
 
-        return new JsonResponse($listYearlyPlan(new ListYearlyPlanRequest(
-            $request->query->get('status') ? (int)$request->query->get('status') : null,
-            $request->query->get('devotionalId'),
-            $request->query->get('authorId'),
-            $request->query->get('year') ? (int)$request->query->get('year') : null
-        )), Response::HTTP_OK);
+        return new JsonResponse($listYearlyPlan(new ListYearlyPlanRequest($filters)), Response::HTTP_OK);
     }
 
     private function constraint(): Assert\Collection
@@ -106,7 +101,7 @@ class ListYearlyPlanController extends BaseController
             'status' => new Assert\Optional([new Assert\Positive()]),
             'devotionalId' => new Assert\Optional([new Assert\NotBlank(), new Assert\Uuid()]),
             'authorId' => new Assert\Optional([new Assert\NotBlank(), new Assert\Uuid()]),
-            'year' => new Assert\Optional([new Assert\Positive()])
+            'topicId' => new Assert\Optional([new Assert\NotBlank(), new Assert\Uuid()])
         ]);
     }
 }

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Query\Plan;
 
-use Appto\Common\Application\Query\Query;
 use Appto\Common\Application\Query\QueryHandler;
 use Appto\Devotional\View\Plan\Filter;
 use Appto\Devotional\View\Plan\SearchCriteria;
@@ -31,17 +30,8 @@ class ListYearlyPlan implements QueryHandler
     private function buildSearchCriteria(ListYearlyPlanRequest $query): SearchCriteria
     {
         $criteria = new SearchCriteria();
-        if ($query->devotionalId()) {
-            $criteria->add(new Filter('devotionalId', '=', $query->devotionalId()));
-        }
-        if ($query->status()) {
-            $criteria->add(new Filter('status', '=', $query->status()));
-        }
-        if ($query->authorId()) {
-            $criteria->add(new Filter('authorId', '=', $query->authorId()));
-        }
-        if ($query->year()) {
-            $criteria->add(new Filter('year', '=', $query->year()));
+        foreach ($query->filters() as $key => $value) {
+            $criteria->add(new Filter($key, '=', $value));
         }
         return $criteria;
     }

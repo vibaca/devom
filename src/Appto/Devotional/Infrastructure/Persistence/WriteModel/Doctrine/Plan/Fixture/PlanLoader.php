@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Plan\Fixture;
 
-use Appto\Common\Domain\DateTime\Year;
+use Appto\Devotional\Domain\Devotional\TopicId;
 use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
@@ -32,7 +32,7 @@ class PlanLoader extends FixtureLoader implements FixtureGroupInterface
                 $data['description'],
                 new AuthorId($data['authorId']),
                 new PublisherId($data['publisherId']),
-                new Year($data['year']),
+                new TopicId($data['topicId']),
                 $data['coverPhotoUrl'] ? new Url($data['coverPhotoUrl']) : null
             );
 

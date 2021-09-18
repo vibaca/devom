@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Application\Command\Plan;
 
+use Appto\Devotional\Domain\Devotional\TopicId;
 use Appto\Devotional\Domain\Plan\PlanAlreadyExistsException;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
@@ -36,7 +37,7 @@ class CreateYearlyPlan implements CommandHandler
             $command->description(),
             new AuthorId($command->authorId()),
             new PublisherId($command->publisherId()),
-            new Year($command->year()),
+            new TopicId($command->topicId()),
             $command->coverPhotoUrl() ? new Url($command->coverPhotoUrl()) : null,
         );
 

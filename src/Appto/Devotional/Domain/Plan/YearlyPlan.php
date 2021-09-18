@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Domain\Plan;
 
-use Appto\Common\Domain\DateTime\Year;
-use Appto\Common\Domain\DateTime\YearlyDay;
+use Appto\Devotional\Domain\Devotional\TopicId;
 use Appto\Devotional\Domain\Devotional\AuthorId;
 use Appto\Devotional\Domain\Devotional\PublisherId;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
@@ -23,7 +22,7 @@ class YearlyPlan
     private $description;
     private $coverPhotoUrl;
     private $status;
-    private $year;
+    private $topicId;
     private $authorId;
     private $publisherId;
     private $dailyDevotionals;
@@ -34,7 +33,7 @@ class YearlyPlan
         string $description,
         AuthorId $authorId,
         PublisherId $publisherId,
-        Year $year,
+        TopicId $topicId,
         ?Url $coverPhotoUrl
     ) {
         $this->id = $id;
@@ -42,7 +41,7 @@ class YearlyPlan
         $this->description = $description;
         $this->coverPhotoUrl = $coverPhotoUrl;
         $this->status = PlanStatus::created();
-        $this->year = $year;
+        $this->topicId = $topicId;
         $this->authorId = $authorId;
         $this->publisherId = $publisherId;
         $this->dailyDevotionals = new ArrayCollection();
@@ -50,7 +49,7 @@ class YearlyPlan
 
     public function addDailyDevotional(DevotionalId $devotionalId, int $day): void
     {
-        $dailyDevotional = new DailyDevotional($devotionalId, new YearlyDay($this->year, $day));
+        $dailyDevotional = new DailyDevotional($devotionalId, new Day($day));
         $this->assertDailyDevotional($dailyDevotional);
         $this->dailyDevotionals->add($dailyDevotional);
     }
@@ -141,9 +140,9 @@ class YearlyPlan
         return $this->status;
     }
 
-    public function year(): Year
+    public function topicId(): TopicId
     {
-        return $this->year;
+        return $this->topicId;
     }
 
     public function authorId(): AuthorId
