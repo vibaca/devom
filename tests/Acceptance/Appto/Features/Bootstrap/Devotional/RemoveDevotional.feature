@@ -9,7 +9,7 @@ Feature: Remove Devotional
     """
     {
       "id": "d01ee3c1-1ea8-48c7-a835-081704729498",
-      "title": "string",
+      "title": "string d01",
       "passage": {
         "text": "string",
         "reference": "string"
@@ -28,7 +28,7 @@ Feature: Remove Devotional
     """
     {
       "id": "d02ee3c1-1ea8-48c7-a835-081704729498",
-      "title": "string",
+      "title": "string d02",
       "passage": {
         "text": "string",
         "reference": "string"

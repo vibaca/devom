@@ -4,21 +4,22 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Devotional;
 
-use Appto\Devotional\Application\Command\Devotional\CreateDevotional;
-use Appto\Devotional\Application\Command\Devotional\CreateDevotionalRequest;
-use Appto\Devotional\View\Devotional\PassageView;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Validator\Constraints as Assert;
+use Appto\Common\Infrastructure\Symfony\UI\Rest\BaseController;
+use Appto\Devotional\Application\Command\Devotional\CreateDevotional;
+use Appto\Devotional\Application\Command\Devotional\CreateDevotionalRequest;
+use Appto\Devotional\View\Devotional\PassageView;
 
 /**
  * @Route(
  *     "/devotionals", name="devotional_"
  * )
  */
-class CreateDevotionalController
+class CreateDevotionalController extends BaseController
 {
     /**
      * @Route(
@@ -56,32 +57,42 @@ class CreateDevotionalController
     public function __invoke(Request $request, CreateDevotional $createDevotional)
     {
         $body = json_decode((string)$request->getContent());
-
-        if (
-            empty($body->id) || !is_string($body->id)
-            || empty($body->title) || !is_string($body->title)
-            || empty($body->content) || !is_string($body->title)
-            || empty($body->authorId) || !is_string($body->authorId)
-            || empty($body->publisherId) || !is_string($body->publisherId)
-            || (isset($body->topics) && !is_array($body->topics))
-        ) {
-            throw new BadRequestHttpException("Bad request");
-        }
+        $this->ensureValid(
+            (array)$body,
+            $this->constraint()
+        );
 
         $createDevotional(new CreateDevotionalRequest(
             $body->id,
             $body->title,
             $body->content,
-            isset($body->bibleReading) ? $body->bibleReading : null,
-            isset($body->audioUrl) ? $body->audioUrl : null,
+            $body->bibleReading ?? null,
+            $body->audioUrl ?? null,
             $body->authorId,
             $body->publisherId,
             isset($body->passage)
                 ? new PassageView($body->passage->text, $body->passage->reference)
                 : null,
-            isset($body->topics) ? $body->topics : null
+            $body->topics ??  null
         ));
 
         return new Response(null, Response::HTTP_CREATED);
+    }
+
+    private function constraint(): Assert\Collection
+    {
+        return new Assert\Collection(
+            [
+                'id' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
+                'title' => new Assert\Required([new Assert\NotBlank(), new Assert\Type(['type' => 'string'])]),
+                'content' => new Assert\Required([new Assert\NotBlank(), new Assert\Type(['type' => 'string'])]),
+                'bibleReading' => new Assert\Optional([new Assert\Type(['type' => 'string'])]),
+                'audioUrl' => new Assert\Optional([new Assert\Url(), new Assert\Type(['type' => 'string'])]),
+                'passage' => new Assert\Optional([new Assert\Type(['type' => 'object'])]),
+                'authorId' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
+                'publisherId' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
+                'topics' => new Assert\Optional([new Assert\Type(['type' => 'array'])]),
+            ]
+        );
     }
 }

@@ -8,9 +8,11 @@
         <embedded name="title" class="Appto\Taxonomy\Domain\Category\Title" use-column-prefix="false"/>
         <field name="description"/>
         <embedded name="position" class="Appto\Common\Domain\Number\NaturalNumber"/>
+
         <one-to-one field="parent" target-entity="Appto\Taxonomy\Domain\Category\Category">
             <join-column name="parent_id" referenced-column-name="id" />
         </one-to-one>
+
         <many-to-many field="subCategories" target-entity="Appto\Taxonomy\Domain\Category\Category">
             <cascade>
                 <cascade-all/>
@@ -24,5 +26,10 @@
                 </inverse-join-columns>
             </join-table>
         </many-to-many>
+
+        <unique-constraints>
+            <unique-constraint columns="title" name="category_idx" />
+        </unique-constraints>
+
     </entity>
 </doctrine-mapping>

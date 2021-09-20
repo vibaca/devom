@@ -8,5 +8,5 @@ use Appto\Devotional\Domain\Devotional\Devotional;
 
 interface DevotionalViewAssembler
 {
-    public function assemble($devotional): DevotionalView;
+    public function assemble(Devotional $devotional): DevotionalView;
 }

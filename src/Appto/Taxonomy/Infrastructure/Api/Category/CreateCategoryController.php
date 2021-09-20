@@ -4,19 +4,21 @@ declare(strict_types=1);
 
 namespace Appto\Taxonomy\Infrastructure\Api\Category;
 
-use Appto\Taxonomy\Application\Command\Category\CreateCategory;
-use Appto\Taxonomy\Application\Command\Category\CreateCategoryRequest;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Validator\Constraints as Assert;
 use OpenApi\Annotations as OA;
+use Appto\Common\Infrastructure\Symfony\UI\Rest\BaseController;
+use Appto\Taxonomy\Application\Command\Category\CreateCategory;
+use Appto\Taxonomy\Application\Command\Category\CreateCategoryRequest;
 
 /**
  * @Route(
  *     "/categories", name="category_"
  * )
  */
-class CreateCategoryController
+class CreateCategoryController extends BaseController
 {
     /**
      * @Route(
@@ -54,6 +56,10 @@ class CreateCategoryController
     public function __invoke(Request $request, CreateCategory $createCategory)
     {
         $body = json_decode((string)$request->getContent());
+        $this->ensureValid(
+            (array)$body,
+            $this->constraint()
+        );
 
         $createCategory(new CreateCategoryRequest(
             $body->id,
@@ -63,5 +69,15 @@ class CreateCategoryController
         ));
 
         return new Response(null, Response::HTTP_CREATED);
+    }
+
+    private function constraint(): Assert\Collection
+    {
+        return new Assert\Collection([
+                'id' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
+                'title' => new Assert\Required([new Assert\NotBlank(), new Assert\Type(['type' => 'string'])]),
+                'description' => new Assert\Optional([new Assert\Type(['type' => 'string'])]),
+                'position' => new Assert\Optional([new Assert\Type(['type' => 'integer']), new Assert\Positive()]),
+                                     ]);
     }
 }

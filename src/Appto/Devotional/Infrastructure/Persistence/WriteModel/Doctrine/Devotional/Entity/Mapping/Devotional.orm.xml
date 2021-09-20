@@ -15,6 +15,11 @@
         <embedded name="publisherId" class="Appto\Devotional\Domain\Devotional\PublisherId" use-column-prefix="false"/>
         <field name="topics"  type="json" nullable="true"/>
 
+
+        <unique-constraints>
+            <unique-constraint columns="title,author_id" name="devotional_idx" />
+        </unique-constraints>
+
         <lifecycle-callbacks>
             <lifecycle-callback type="postLoad" method="doctrinePostLoad"/>
             <lifecycle-callback type="prePersist" method="doctrinePrePersist"/>

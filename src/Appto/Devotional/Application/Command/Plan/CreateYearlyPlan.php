@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace Appto\Devotional\Application\Command\Plan;
 
 use Appto\Devotional\Domain\Devotional\TopicId;
-use Appto\Devotional\Domain\Plan\PlanAlreadyExistsException;
+use Appto\Devotional\Domain\Plan\UniquePlanValidator;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Appto\Devotional\Domain\Plan\YearlyPlanRepository;
 use Appto\Devotional\Domain\Plan\PlanId;
-use Appto\Common\Domain\DateTime\Year;
 use Appto\Devotional\Domain\Plan\Title;
 use Appto\Common\Domain\Url\Url;
 use Appto\Devotional\Domain\Devotional\AuthorId;
@@ -19,18 +18,18 @@ use Appto\Common\Application\Command\CommandHandler;
 class CreateYearlyPlan implements CommandHandler
 {
     private $yearlyPlanRepository;
+    private $uniquePlanValidator;
 
-    public function __construct(YearlyPlanRepository $yearlyPlanRepository)
-    {
+    public function __construct(
+        YearlyPlanRepository $yearlyPlanRepository,
+        UniquePlanValidator $planValidator
+    ) {
         $this->yearlyPlanRepository = $yearlyPlanRepository;
+        $this->uniquePlanValidator = $planValidator;
     }
 
     public function __invoke(CreateYearlyPlanRequest $command): void
     {
-        if ($this->yearlyPlanRepository->find($command->id())) {
-            throw new PlanAlreadyExistsException($command->id());
-        }
-
         $yearlyPlan = new YearlyPlan(
             new PlanId($command->id()),
             new Title($command->title()),
@@ -40,6 +39,8 @@ class CreateYearlyPlan implements CommandHandler
             new TopicId($command->topicId()),
             $command->coverPhotoUrl() ? new Url($command->coverPhotoUrl()) : null,
         );
+
+        $this->uniquePlanValidator->validate($yearlyPlan);
 
         $this->yearlyPlanRepository->save($yearlyPlan);
     }

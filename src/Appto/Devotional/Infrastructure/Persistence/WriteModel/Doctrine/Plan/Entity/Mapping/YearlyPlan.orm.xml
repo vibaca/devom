@@ -12,6 +12,7 @@
         <embedded name="topicId" class="Appto\Devotional\Domain\Devotional\TopicId" use-column-prefix="false"/>
         <embedded name="authorId" class="Appto\Devotional\Domain\Devotional\AuthorId" use-column-prefix="false"/>
         <embedded name="publisherId" class="Appto\Devotional\Domain\Devotional\PublisherId" use-column-prefix="false"/>
+
         <many-to-many field="dailyDevotionals" target-entity="Appto\Devotional\Domain\Plan\DailyDevotional" fetch="EAGER" orphan-removal="true">
             <cascade><cascade-all/></cascade>
             <join-table name="dev_yearly_plan_daily_devotionals">
@@ -23,6 +24,11 @@
                 </inverse-join-columns>
             </join-table>
         </many-to-many>
+
+        <unique-constraints>
+            <unique-constraint columns="title,author_id" name="plan_idx" />
+        </unique-constraints>
+
         <lifecycle-callbacks>
             <lifecycle-callback type="postLoad" method="doctrinePostLoad"/>
         </lifecycle-callbacks>

@@ -6,7 +6,7 @@
 		"php": "~7.4",
 		"ext-ctype": "*",
 		"ext-iconv": "*",
-		"appto/php-value-objects": "0.5.*",
+		"appto/php-value-objects": "0.6.*",
 		"auth0/jwt-auth-bundle": "~3.0",
 		"aws/aws-sdk-php": "^3.185",
 		"beberlei/assert": "^3.2",

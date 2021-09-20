@@ -12,16 +12,14 @@ class DoctrineYearlyPlanViewAssembler implements YearlyPlanViewAssembler
 {
     public function assemble(YearlyPlan $yearlyPlan): YearlyPlanView
     {
-        $view = new YearlyPlanView(
-            (string)$yearlyPlan->id(),
-            (string)$yearlyPlan->title(),
+        return new YearlyPlanView(
+            $yearlyPlan->id()->toString(),
+            $yearlyPlan->title()->toString(),
             $yearlyPlan->description(),
-            (string)$yearlyPlan->authorId(),
-            (string)$yearlyPlan->publisherId(),
-            (string)$yearlyPlan->topicId(),
-            $yearlyPlan->coverPhotoUrl() ? (string)$yearlyPlan->coverPhotoUrl() : null
+            $yearlyPlan->authorId()->toString(),
+            $yearlyPlan->publisherId()->toString(),
+            $yearlyPlan->topicId()->toString(),
+            $yearlyPlan->coverPhotoUrl() ? $yearlyPlan->coverPhotoUrl()->toString() : null
         );
-
-        return $view;
     }
 }

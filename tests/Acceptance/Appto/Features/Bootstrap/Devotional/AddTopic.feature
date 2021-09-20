@@ -19,15 +19,13 @@ Feature: Add Topic
       "audioUrl": "http://google.com",
       "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "topics": [
-      ],
-      "status": 0
+      "topics": []
     }
     """
 
 
 
-  Scenario: Devotional without topic
+  Scenario: To Devotional without topic
     When I send a POST request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498/topics/add" with body:
     """
     {
@@ -58,7 +56,7 @@ Feature: Add Topic
     """
 
 
-  Scenario: Devotional with same topic
+  Scenario: To Devotional with same topic
     When I send a POST request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498/topics/add" with body:
     """
     {

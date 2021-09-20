@@ -94,7 +94,7 @@ class YearlyPlan
         $dailyDevotional = $this->dailyDevotionals()->last();
 
         if (false === $dailyDevotional) {
-            throw new DailyDevotionalNotFoundException((string)$devotionalId);
+            throw new DailyDevotionalNotFoundException($devotionalId->toString());
         }
 
         if ($dailyDevotional->devotionalId()->equals($devotionalId)) {
@@ -114,7 +114,7 @@ class YearlyPlan
             }
         }
 
-        throw new DailyDevotionalNotFoundException((string)$devotionalId);
+        throw new DailyDevotionalNotFoundException($devotionalId->toString());
     }
 
     public function doctrinePostLoad(): void
