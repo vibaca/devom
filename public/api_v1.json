@@ -289,22 +289,13 @@
                     }
                 ],
                 "requestBody": {
+                    "request": "AddDailyDevotionalRequest",
+                    "description": "AddDailyDevotional request",
+                    "required": true,
                     "content": {
                         "application/json": {
                             "schema": {
-                                "properties": {
-                                    "devotionalId": {
-                                        "type": "uuid"
-                                    },
-                                    "day": {
-                                        "type": "integer"
-                                    }
-                                },
-                                "type": "object",
-                                "example": {
-                                    "devotionalId": "848de040-95ef-4636-9cc6-c2b3d7beaf55",
-                                    "day": 1
-                                }
+                                "$ref": "#/components/schemas/AddDailyDevotionalRequest"
                             }
                         }
                     }
@@ -312,6 +303,9 @@
                 "responses": {
                     "201": {
                         "description": "Success"
+                    },
+                    "400": {
+                        "description": "Bad Request"
                     },
                     "404": {
                         "description": "Not Found"
@@ -676,11 +670,6 @@
                     "topicId"
                 ],
                 "properties": {
-                    "devotionalId": {
-                        "description": "The devotional Id",
-                        "type": "string",
-                        "format": "uuid"
-                    },
                     "topicId": {
                         "description": "The topic Id",
                         "type": "string",
@@ -690,6 +679,30 @@
                 "type": "object",
                 "xml": {
                     "name": "AddTopicRequest"
+                }
+            },
+            "AddDailyDevotionalRequest": {
+                "title": "AddDailyDevotionalRequest model",
+                "description": "AddDailyDevotionalRequest model",
+                "required": [
+                    "devotionalId"
+                ],
+                "properties": {
+                    "devotionalId": {
+                        "description": "The devotional Id",
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "day": {
+                        "description": "The devotional day",
+                        "type": "integer",
+                        "format": "integer",
+                        "nullable": true
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "AddDailyDevotionalRequest"
                 }
             },
             "DevotionalView": {
@@ -862,8 +875,9 @@
                 "description": "YearlyPlan model",
                 "required": [
                     "id",
-                    "year",
                     "title",
+                    "description",
+                    "topicId",
                     "authorId",
                     "publisherId"
                 ],

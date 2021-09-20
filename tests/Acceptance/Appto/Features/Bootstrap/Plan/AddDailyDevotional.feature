@@ -29,6 +29,27 @@ Feature: Add Daily Devotional
     Given I send a POST request to "/devotionals" with body:
     """
     {
+      "id": "d80ee3c1-1ea8-48c7-a835-081704729498",
+      "title": "Devotional d8",
+      "passage": {
+        "text": "string",
+        "reference": "string"
+      },
+      "content": "string",
+      "bibleReading": "string",
+      "audioUrl": "http://google.com",
+      "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "topics": [
+        "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      ],
+      "status": 0
+    }
+    """
+    # Then the response status code should be 201
+    Given I send a POST request to "/devotionals" with body:
+    """
+    {
       "id": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
       "title": "Devotional 65",
       "passage": {
@@ -109,6 +130,40 @@ Feature: Add Daily Devotional
     """
 
 
+  Scenario: Add into the generated next day
+    When I send a POST request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals" with body:
+    """
+    {
+      "devotionalId": "d80ee3c1-1ea8-48c7-a835-081704729498"
+    }
+    """
+    Then the response status code should be 201
+    When I send a GET request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals/d80ee3c1-1ea8-48c7-a835-081704729498"
+    Then the response content should be:
+    """
+    {
+        "devotional": {
+            "id": "d80ee3c1-1ea8-48c7-a835-081704729498",
+            "title": "Devotional d8",
+            "passage": {
+                "text": "string",
+                "reference": "string"
+            },
+            "content": "string",
+            "bibleReading": "string",
+            "audioUrl": "http://google.com",
+            "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            "topics": [
+                "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+            ],
+            "status": 100
+        },
+        "day": 2
+    }
+    """
+
+
   Scenario: An existing Daily Devotional, Conflicts when devotionalId already exists
     When I send a POST request to "/yearly-plans/9d48c3cf-d72a-40c5-afd4-7e250b5368f8/devotionals" with body:
     """
@@ -136,7 +191,7 @@ Feature: Add Daily Devotional
     """
     {
       "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
-      "day": 3
+      "day": 30
     }
     """
     Then the response status code should be 409
@@ -162,3 +217,25 @@ Feature: Add Daily Devotional
     }
     """
     Then the response status code should be 404
+
+
+  Scenario Outline: With invalid values
+    When I send a POST request to "/yearly-plans/<planId>/devotionals" with body:
+    """
+    {
+      "devotionalId": <devotionalId>,
+      "day": <day>
+    }
+    """
+    Then the response status code should be 400
+    Examples:
+      | devotionalId                           | day    | planId                               |
+      | ""                                     | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | 1                                      | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | false                                  | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | null                                   | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | "invalid-uuid"                         | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | "a50616e6-cae3-42d1-aa43-d3606b70d9a5" | ""     | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | "a50616e6-cae3-42d1-aa43-d3606b70d9a5" | 0      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | "a50616e6-cae3-42d1-aa43-d3606b70d9a5" | true   | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | "a50616e6-cae3-42d1-aa43-d3606b70d9a5" | null   | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |

@@ -4,20 +4,22 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
-use Appto\Devotional\Application\Command\Plan\AddDailyDevotional;
-use Appto\Devotional\Application\Command\Plan\AddDailyDevotionalRequest;
-use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Validator\Constraints as Assert;
+use OpenApi\Annotations as OA;
+use Appto\Common\Infrastructure\Symfony\UI\Rest\BaseController;
+use Appto\Devotional\Application\Command\Plan\AddDailyDevotional;
+use Appto\Devotional\Application\Command\Plan\AddDailyDevotionalRequest;
 
 /**
  * @Route(
  *     "/yearly-plans", name="yearlyplans_"
  * )
  */
-class AddDailyDevotionalController
+class AddDailyDevotionalController extends BaseController
 {
     /**
      * @Route(
@@ -43,24 +45,18 @@ class AddDailyDevotionalController
      *              )
      *     ),
      *     @OA\RequestBody(
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 @OA\Property(
-     *                     property="devotionalId",
-     *                     type="uuid"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="day",
-     *                     type="integer"
-     *                 ),
-     *                 example={"devotionalId": "848de040-95ef-4636-9cc6-c2b3d7beaf55", "day": 1}
-     *             )
-     *         )
-     *     ),
+     *          request="AddDailyDevotionalRequest",
+     *          description="AddDailyDevotional request",
+     *          required=true,
+     *          @OA\JsonContent(ref="#/components/schemas/AddDailyDevotionalRequest")
+     *      ),
      *     @OA\Response(
      *          response=201,
      *          description="Success"
+     *     ),
+     *     @OA\Response(
+     *          response=400,
+     *          description="Bad Request"
      *     ),
      *     @OA\Response(
      *          response=404,
@@ -74,14 +70,28 @@ class AddDailyDevotionalController
      */
     public function __invoke(Request $request, string $id, AddDailyDevotional $addDailyDevotional)
     {
-        $body = json_decode((string)$request->getContent());
+        $body = json_decode((string)$request->getContent(), true);
+        $this->ensureValid(
+            array_merge($body, ['id' => $id]),
+            $this->constraint()
+        );
 
         $addDailyDevotional(new AddDailyDevotionalRequest(
             $id,
-            $body->devotionalId,
-            $body->day
+            $body['devotionalId'],
+            isset($body['day']) ? $body['day'] : null
         ));
 
         return new JsonResponse(null, Response::HTTP_CREATED);
+    }
+
+    private function constraint(): Assert\Collection
+    {
+        return new Assert\Collection([
+            'id' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
+            'devotionalId' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
+            'day' => new Assert\Optional([new Assert\NotNull(), new Assert\Type(['type' => 'integer']),
+                                             new Assert\Positive()]),
+                                     ]);
     }
 }

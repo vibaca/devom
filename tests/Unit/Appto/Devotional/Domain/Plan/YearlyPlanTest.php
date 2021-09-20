@@ -31,7 +31,7 @@ class YearlyPlanTest extends UnitTest
         $plan = YearlyPlanMother::random();
         $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
         $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 2);
-        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 3);
+        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class));
 
         self::assertEquals(3, \count($plan->dailyDevotionals()));
     }

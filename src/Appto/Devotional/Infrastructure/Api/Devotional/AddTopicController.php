@@ -12,7 +12,6 @@ use Appto\Common\Infrastructure\Symfony\UI\Rest\BaseController;
 use OpenApi\Annotations as OA;
 use Appto\Devotional\Application\Command\Devotional\AddTopic;
 use Appto\Devotional\Application\Command\Devotional\AddTopicRequest;
-use Appto\Devotional\View\Devotional\PassageView;
 
 /**
  * @Route(
@@ -66,18 +65,13 @@ class AddTopicController extends BaseController
      */
     public function __invoke(Request $request, string $id, AddTopic $addTopic)
     {
-        $body = json_decode((string)$request->getContent());
-
+        $body = json_decode((string)$request->getContent(), true);
         $this->ensureValid(
-            [
-                'id' => $id,
-                'devotionalId' => $body->devotionalId,
-                'topicId' => $body->topicId
-            ],
+            array_merge($body, ['id' => $id]),
             $this->constraint()
         );
 
-        $addTopic(new AddTopicRequest($body->devotionalId, $body->topicId));
+        $addTopic(new AddTopicRequest($id, $body['topicId']));
 
         return new Response(null, Response::HTTP_CREATED);
     }
@@ -85,9 +79,8 @@ class AddTopicController extends BaseController
     private function constraint(): Assert\Collection
     {
         return new Assert\Collection([
-            'id' => new Assert\Required([new Assert\Uuid(), new Assert\NotNull()]),
-            'devotionalId' => new Assert\Required([new Assert\Uuid(), new Assert\NotNull()]),
-            'topicId' => new Assert\Required([new Assert\Uuid(), new Assert\NotNull()]),
+            'id' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
+            'topicId' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
         ]);
     }
 }

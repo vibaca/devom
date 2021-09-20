@@ -14,4 +14,9 @@ class Day extends IntegerValueObject
             throw new InvalidDayException($value);
         }
     }
+
+    public function add(int $days): Day
+    {
+        return new Day($this->value + $days);
+    }
 }

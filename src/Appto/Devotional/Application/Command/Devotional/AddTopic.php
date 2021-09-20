@@ -23,7 +23,7 @@ class AddTopic implements CommandHandler
     {
         $devotional = $this->devotionalRepository->get($command->devotionalId());
 
-        $devotional->addTopic(new TopicId($command->topicId));
+        $devotional->addTopic(new TopicId($command->topicId()));
 
         $this->devotionalRepository->save($devotional);
     }
