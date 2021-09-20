@@ -12,7 +12,7 @@ use Appto\Common\View\View;
  * @OA\Schema(
  *     title="YearlyPlan model",
  *     description="YearlyPlan model",
- *     required={"id", "year", "title", "authorId", "publisherId"},
+ *     required={"id", "title", "description", "topicId", "authorId", "publisherId"},
  *     @OA\Xml(
  *         name="yearlyPlanView"
  *     )

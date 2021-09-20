@@ -9,8 +9,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Validator\Constraints as Assert;
-use Appto\Common\Infrastructure\Symfony\UI\Rest\BaseController;
 use OpenApi\Annotations as OA;
+use Appto\Common\Infrastructure\Symfony\UI\Rest\BaseController;
 use Appto\Devotional\Application\Query\Plan\ListYearlyPlan;
 use Appto\Devotional\Application\Query\Plan\ListYearlyPlanRequest;
 

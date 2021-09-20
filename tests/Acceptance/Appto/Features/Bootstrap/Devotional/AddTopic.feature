@@ -1,4 +1,4 @@
-@devotional @add-topic
+@devotional @add-devotional-topic
 Feature: Add Topic
   In order to add a topic to devotional
   As an author
@@ -31,7 +31,6 @@ Feature: Add Topic
     When I send a POST request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498/topics/add" with body:
     """
     {
-      "devotionalId": "d90ee3c1-1ea8-48c7-a835-081704729498",
       "topicId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
     }
     """
@@ -56,14 +55,13 @@ Feature: Add Topic
       ],
       "status": 100
     }
-    """    
+    """
 
 
   Scenario: Devotional with same topic
     When I send a POST request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498/topics/add" with body:
     """
     {
-      "devotionalId": "d90ee3c1-1ea8-48c7-a835-081704729498",
       "topicId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
     }
     """
@@ -94,7 +92,6 @@ Feature: Add Topic
     When I send a POST request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498/topics/add" with body:
     """
     {
-      "devotionalId": "d90ee3c1-1ea8-48c7-a835-081704729498",
       "topicId": "4fa85f64-5717-4562-b3fc-2c963f66afa6"
     }
     """
@@ -124,11 +121,30 @@ Feature: Add Topic
 
 
   Scenario: A non existing devotional
-    When I send a POST request to "/devotionals/e2aba724-ab76-4cc1-ae9b-71ca39abb27f/topic/add" with body:
+    When I send a POST request to "/devotionals/e2aba724-ab76-4cc1-ae9b-71ca39abb27f/topics/add" with body:
     """
     {
-      "devotionalId": "65b6bb4f-856b-42d9-8cf1-c9d27c5d6961",
       "topicId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
     }
     """
     Then the response status code should be 404
+
+
+  Scenario Outline: With invalid values
+    When I send a POST request to "/devotionals/<devotionalId>/topics/add" with body:
+    """
+    {
+      "topicId": <topicId>
+    }
+    """
+    Then the response status code should be 400
+    Examples:
+      | topicId                                | devotionalId                         |
+      | ""                                     | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | 1                                      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | false                                  | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | null                                   | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | "invalid-uuid"                         | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | "a50616e6-cae3-42d1-aa43-d3606b70d9a5" | 1                                    |
+      | "a50616e6-cae3-42d1-aa43-d3606b70d9a5" | true                                 |
+      | "a50616e6-cae3-42d1-aa43-d3606b70d9a5" | invalid-uuid                         |

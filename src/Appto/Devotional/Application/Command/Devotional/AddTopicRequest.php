@@ -18,19 +18,14 @@ use Appto\Common\Application\Command\Command;
  **/
 class AddTopicRequest implements Command
 {
-    /**
-     * The devotional Id
-     * @OA\Property(format="uuid")
-     * @var string
-     */
-    public $devotionalId;
+    private $devotionalId;
 
     /**
      * The topic Id
      * @OA\Property(format="uuid")
      * @var string
      */
-    public $topicId;
+    private $topicId;
 
     public function __construct(
         string $devotionalId,

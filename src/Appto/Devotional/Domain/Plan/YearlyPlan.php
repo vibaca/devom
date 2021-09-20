@@ -47,11 +47,20 @@ class YearlyPlan
         $this->dailyDevotionals = new ArrayCollection();
     }
 
-    public function addDailyDevotional(DevotionalId $devotionalId, int $day): void
+    public function addDailyDevotional(DevotionalId $devotionalId, ?int $day = null): void
     {
-        $dailyDevotional = new DailyDevotional($devotionalId, new Day($day));
+        $dailyDevotional = new DailyDevotional($devotionalId, $day ? new Day($day) : $this->nextDay());
         $this->assertDailyDevotional($dailyDevotional);
         $this->dailyDevotionals->add($dailyDevotional);
+    }
+
+    private function nextDay(): Day
+    {
+        $nextDay = $this->dailyDevotionals->last()
+            ? $this->dailyDevotionals->last()->day()->add(1)
+            : new Day(1);
+
+        return $nextDay;
     }
 
     private function assertDailyDevotional(DailyDevotional $dailyDevotional): void
