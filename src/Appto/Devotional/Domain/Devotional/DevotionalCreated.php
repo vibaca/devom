@@ -103,15 +103,15 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
         }, $this->topics());
 
         return [
-            'id' => (string)$this->id(),
-            'title' => (string)$this->title(),
-            'content' => (string)$this->content(),
+            'id' => $this->id()->toString(),
+            'title' => $this->title()->toString(),
+            'content' => $this->content()->toString(),
             'bibleReading' => $this->bibleReading(),
-            'audioUrl' => $this->audioUrl() ? (string)$this->audioUrl() : null,
-            'authorId' => (string)$this->authorId(),
-            'publisherId' => (string)$this->publisherId(),
-            'passageText' => (string)$this->passage()->text(),
-            'passageReference' => (string)$this->passage()->reference(),
+            'audioUrl' => $this->audioUrl() ? $this->audioUrl()->toString() : null,
+            'authorId' => $this->authorId()->toString(),
+            'publisherId' => $this->publisherId()->toString(),
+            'passageText' => $this->passage()->text(),
+            'passageReference' => $this->passage()->reference(),
             'topics' => $topics,
             'status' => $this->status()->value(),
         ];

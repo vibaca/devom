@@ -6,7 +6,7 @@ services:
 
     #DoctrineRepository
     Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\:
-        resource: '%kernel.project_dir%/src/Appto/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/**/{Entity,*Repository.php}'
+        resource: '%kernel.project_dir%/src/Appto/Devotional/Infrastructure/Persistence/WriteModel/Doctrine/**/*{Entity,Repository,Validator}.php'
         autoconfigure: true
 
     #EventSourcing
@@ -21,10 +21,10 @@ services:
 
     #Devotional
     Appto\Devotional\Domain\Devotional\DevotionalRepository: '@Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\DoctrineDevotionalRepository'
+    Appto\Devotional\Domain\Devotional\UniqueDevotionalValidator: '@Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\DoctrineUniqueDevotionalValidator'
 
-    #Category
-    Appto\Taxonomy\Domain\Category\CategoryRepository: '@Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\DoctrineCategoryRepository'
 
-    #YearlyPlan
+    #Plan
     Appto\Devotional\Domain\Plan\YearlyPlanRepository: '@Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Plan\DoctrineYearlyPlanRepository'
+    Appto\Devotional\Domain\Plan\UniquePlanValidator: '@Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Plan\DoctrineUniquePlanValidator'
 

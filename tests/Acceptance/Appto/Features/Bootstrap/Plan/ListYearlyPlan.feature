@@ -146,7 +146,6 @@ Feature: List YearlyPlan
     """    
 
 
-
   Scenario: filtered by Devotional
     Given I send a POST request to "/devotionals" with body:
     """
@@ -164,8 +163,7 @@ Feature: List YearlyPlan
       "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "topics": [
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-      ],
-      "status": 0
+      ]
     }
     """
     Then the response status code should be 201

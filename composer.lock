@@ -4,31 +4,32 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "73cc4284e02310ffb8ff0157fe3580bc",
+    "content-hash": "386490f85e148e2a6f06e4b8ffc41844",
     "packages": [
         {
             "name": "appto/php-value-objects",
-            "version": "0.5.1",
+            "version": "0.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/amelendres/php-value-objects.git",
-                "reference": "f0763f367b56b852339a137e83d0dcacc0420533"
+                "reference": "e59bd1ea7941867b925155111fc8b1e7221acc6a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/amelendres/php-value-objects/zipball/f0763f367b56b852339a137e83d0dcacc0420533",
-                "reference": "f0763f367b56b852339a137e83d0dcacc0420533",
+                "url": "https://api.github.com/repos/amelendres/php-value-objects/zipball/e59bd1ea7941867b925155111fc8b1e7221acc6a",
+                "reference": "e59bd1ea7941867b925155111fc8b1e7221acc6a",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.2.5",
+                "php": "^7.4",
                 "ramsey/uuid": "^3.9",
                 "symfony/intl": "^4.0"
             },
             "require-dev": {
                 "fzaninotto/faker": "^1.9",
                 "phpstan/phpstan": "^0.12.25",
-                "phpunit/phpunit": "^9.0"
+                "phpunit/phpunit": "^9.0",
+                "squizlabs/php_codesniffer": "^3.5"
             },
             "type": "library",
             "autoload": {
@@ -46,9 +47,9 @@
             "description": "PHP value objects",
             "support": {
                 "issues": "https://github.com/amelendres/php-value-objects/issues",
-                "source": "https://github.com/amelendres/php-value-objects/tree/0.5.1"
+                "source": "https://github.com/amelendres/php-value-objects/tree/0.6.2"
             },
-            "time": "2020-05-22T18:40:54+00:00"
+            "time": "2021-03-08T21:55:51+00:00"
         },
         {
             "name": "auth0/auth0-php",

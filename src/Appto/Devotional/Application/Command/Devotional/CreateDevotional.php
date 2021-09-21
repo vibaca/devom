@@ -7,7 +7,6 @@ namespace Appto\Devotional\Application\Command\Devotional;
 use Appto\Common\Application\Command\CommandHandler;
 use Appto\Devotional\Domain\Devotional\Content;
 use Appto\Devotional\Domain\Devotional\Devotional;
-use Appto\Devotional\Domain\Devotional\DevotionalAlreadyExistsException;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
 use Appto\Devotional\Domain\Devotional\Passage;
@@ -16,22 +15,23 @@ use Appto\Common\Domain\Url\Url;
 use Appto\Devotional\Domain\Devotional\AuthorId;
 use Appto\Devotional\Domain\Devotional\PublisherId;
 use Appto\Devotional\Domain\Devotional\TopicId;
+use Appto\Devotional\Domain\Devotional\UniqueDevotionalValidator;
 
 class CreateDevotional implements CommandHandler
 {
     private $devotionalRepository;
+    private $uniqueDevotionalValidator;
 
-    public function __construct(DevotionalRepository $devotionalRepository)
-    {
+    public function __construct(
+        DevotionalRepository $devotionalRepository,
+        UniqueDevotionalValidator $uniqueValidator
+    ) {
         $this->devotionalRepository = $devotionalRepository;
+        $this->uniqueDevotionalValidator = $uniqueValidator;
     }
 
     public function __invoke(CreateDevotionalRequest $command): void
     {
-        if ($this->devotionalRepository->find($command->devotionalId())) {
-            throw new DevotionalAlreadyExistsException($command->devotionalId());
-        }
-
         $devotional = new Devotional(
             new DevotionalId($command->devotionalId()),
             new Title($command->title()),
@@ -49,6 +49,8 @@ class CreateDevotional implements CommandHandler
                 }, $command->topics())
                 : []
         );
+
+        $this->uniqueDevotionalValidator->validate($devotional);
 
         $this->devotionalRepository->save($devotional);
     }

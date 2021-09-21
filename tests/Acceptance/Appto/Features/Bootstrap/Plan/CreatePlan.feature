@@ -12,9 +12,9 @@ Feature: Create a new yearly plan
         "title": "plan 2025",
         "description": "plan description",
         "coverPhotoUrl": null,
-        "topicId": "2025f630-f0f2-460e-9090-c8850f63be45",        
+        "topicId": "2025f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
-        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"               
+        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"
      }
     """
     Then the response status code should be 201
@@ -28,11 +28,12 @@ Feature: Create a new yearly plan
         "title": "plan 2025",
         "description": "plan description",
         "coverPhotoUrl": null,
-        "topicId": "2025f630-f0f2-460e-9090-c8850f63be45",        
+        "topicId": "2025f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
         "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"
     }
     """
+
 
 
   Scenario: A valid existing Yearly Plan, Conflict with duplicated id
@@ -43,49 +44,62 @@ Feature: Create a new yearly plan
         "title": "plan 2025",
         "description": "plan description",
         "coverPhotoUrl": null,
-        "topicId": "2025f630-f0f2-460e-9090-c8850f63be45",        
+        "topicId": "2025f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
-        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"  
+        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"
     }
     """
     Then the response status code should be 409
 
 
-#  Scenario Outline: An invalid Yearly Plan
-#    When I send a POST request to "/yearly-plans" with body:
-#    """
-#    {
-#        "id": <id>,
-#        "topicId": <year>,
-#        "title": <title>,
-#        "coverPhotoUrl": <cover_photo_url>
-#     }
-#    """
-#    Then the response status code should be 400
-#    Examples:
-#      | id                                    | year    | title        | cover_photo_url      |
-#      | 0                                     | 2020    | "plan title" | "http://domain.com"  |
-#      | true                                  | 2020    | "plan title" | "http://domain.com"  |
-#      | null                                  | 2020    | "plan title" | "http://domain.com"  |
-#      | ""                                    | 2020    | "plan title" | "http://domain.com"  |
-#      |                                       | 2020    | "plan title" | "http://domain.com"  |
-#      | "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| null    | "plan title" | "http://domain.com"  |
-#      | "02ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 0       | "plan title" | "http://domain.com"  |
-#      | "03ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| false   | "plan title" | "http://domain.com"  |
-#      | "04ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| true    | "plan title" | "http://domain.com"  |
-#      | "05ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|         | "plan title" | "http://domain.com"  |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "text"  | "plan title" | "http://domain.com"  |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    |              | "http://domain.com"  |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | ""           | "http://domain.com"  |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | null         | "http://domain.com"  |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | 0            | "http://domain.com"  |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | 9.99         | "http://domain.com"  |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | false        | "http://domain.com"  |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | "plan title" |                      |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | "plan title" | null                 |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | "plan title" | 0                    |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | "plan title" | false                |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | "plan title" | "text"               |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | "plan title" | "http://domain"      |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | "plan title" | "http://.com"        |
-#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2020    | "plan title" | "domain.com"         |
+
+  Scenario: A valid existing Yearly Plan, Conflict with duplicated title
+    When I send a POST request to "/yearly-plans" with body:
+    """
+    {
+        "id": "3c0616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "title": "plan 2025",
+        "description": "plan description",
+        "coverPhotoUrl": null,
+        "topicId": "2025f630-f0f2-460e-9090-c8850f63be45",
+        "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"
+    }
+    """
+    Then the response status code should be 409
+
+
+  Scenario Outline: With invalid values
+    When I send a POST request to "/yearly-plans" with body:
+    """
+    {
+        "id": <id>,
+        "title": <title>,
+        "description": <description>,
+        "authorId": <authorId>,
+        "publisherId": <publisherId>,
+        "topicId": <topicId>,
+        "coverPhotoUrl": <cover_photo_url>
+     }
+    """
+    Then the response status code should be 400
+    Examples:
+      | id                                    | title        | description   | cover_photo_url     | authorId                              | publisherId                           | topicId                               |
+      | 0                                     | "plan title" | "Description" | "http://domain.com" | "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | true                                  | "plan title" | "Description" | "http://domain.com" | "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | null                                  | "plan title" | "Description" | "http://domain.com" | "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | ""                                    | "plan title" | "Description" | "http://domain.com" | "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      |                                       | "plan title" | "Description" | "http://domain.com" | "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|              | "Description" | "http://domain.com" | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| ""           | "Description" | "http://domain.com" | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| null         | "Description" | "http://domain.com" | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 0            | "Description" | "http://domain.com" | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 9.99         | "Description" | "http://domain.com" | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| false        | "Description" | "http://domain.com" | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "plan title" | "Description" |                     | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "plan title" | "Description" | 0                   | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "plan title" | "Description" | false               | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "plan title" | "Description" | "text"              | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "plan title" | "Description" | "http://domain"     | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+#      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "plan title" | "Description" | "http://.com"       | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|
+      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "plan title" | "Description" | "domain.com"        | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|

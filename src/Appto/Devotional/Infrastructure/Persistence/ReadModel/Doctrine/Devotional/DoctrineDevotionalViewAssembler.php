@@ -12,19 +12,19 @@ use Appto\Devotional\View\Devotional\PassageView;
 
 class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
 {
-    public function assemble($devotional): DevotionalView
+    public function assemble(Devotional $devotional): DevotionalView
     {
         return new DevotionalView(
-            (string)$devotional->id(),
-            (string)$devotional->title(),
+            $devotional->id()->toString(),
+            $devotional->title()->toString(),
             new PassageView($devotional->passage()->text(), $devotional->passage()->reference()),
-            (string)$devotional->content(),
+            $devotional->content()->toString(),
             $devotional->bibleReading(),
-            $devotional->audioUrl() ? (string)$devotional->audioUrl() : null,
+            $devotional->audioUrl() ? $devotional->audioUrl()->toString() : null,
             $this->assembleTopicIds($devotional->topics()),
             $devotional->status()->value(),
-            (string)$devotional->authorId(),
-            (string)$devotional->publisherId()
+            $devotional->authorId()->toString(),
+            $devotional->publisherId()->toString()
         );
     }
 
@@ -35,7 +35,7 @@ class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
     private function assembleTopicIds(array $topics): array
     {
         return array_map(
-            fn(TopicId $topicId) => (string)$topicId,
+            fn(TopicId $topicId) => $topicId->toString(),
             $topics
         );
     }

@@ -4,19 +4,21 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Api\Plan;
 
-use Appto\Devotional\Application\Command\Plan\CreateYearlyPlan;
-use Appto\Devotional\Application\Command\Plan\CreateYearlyPlanRequest;
 use OpenApi\Annotations as OA;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Validator\Constraints as Assert;
+use Appto\Common\Infrastructure\Symfony\UI\Rest\BaseController;
+use Appto\Devotional\Application\Command\Plan\CreateYearlyPlan;
+use Appto\Devotional\Application\Command\Plan\CreateYearlyPlanRequest;
 
 /**
  * @Route(
  *     "/yearly-plans", name="yearlyplan_"
  * )
  */
-class CreateYearlyPlanController
+class CreateYearlyPlanController extends BaseController
 {
     /**
      * @Route(
@@ -54,6 +56,11 @@ class CreateYearlyPlanController
     public function __invoke(Request $request, CreateYearlyPlan $createYearlyPlan)
     {
         $body = json_decode((string)$request->getContent());
+        $this->ensureValid(
+            (array)$body,
+            $this->constraint()
+        );
+
         $createYearlyPlan(new CreateYearlyPlanRequest(
             $body->id,
             $body->title,
@@ -65,5 +72,20 @@ class CreateYearlyPlanController
         ));
 
         return new Response(null, Response::HTTP_CREATED);
+    }
+
+    private function constraint(): Assert\Collection
+    {
+        return new Assert\Collection(
+            [
+                'id' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
+                'title' => new Assert\Required([new Assert\NotBlank(), new Assert\Type(['type' => 'string'])]),
+                'description' => new Assert\Required([new Assert\Type(['type' => 'string'])]),
+                'authorId' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
+                'publisherId' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
+                'topicId' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
+                'coverPhotoUrl' => new Assert\Optional([new Assert\Url(), new Assert\Type(['type' => 'string'])]),
+            ]
+        );
     }
 }

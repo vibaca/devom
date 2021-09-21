@@ -9,7 +9,7 @@ Feature: Get Daily Devotionals
     """
     {
       "id": "c8c15ec7-daa0-4b81-86a0-66d0c38284fc",
-      "title": "string",
+      "title": "string c8",
       "passage": {
         "text": "string",
         "reference": "string"
@@ -21,15 +21,14 @@ Feature: Get Daily Devotionals
       "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "topics": [
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-      ],
-      "status": 0
+      ]
     }
     """
     Given I send a POST request to "/devotionals" with body:
     """
     {
       "id": "a7cf2372-4282-4687-bded-f7940d15f672",
-      "title": "string",
+      "title": "string a7",
       "passage": {
         "text": "string",
         "reference": "string"
@@ -41,8 +40,7 @@ Feature: Get Daily Devotionals
       "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "topics": [
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-      ],
-      "status": 0
+      ]
     }
     """
     Given I send a POST request to "/yearly-plans" with body:
@@ -88,7 +86,7 @@ Feature: Get Daily Devotionals
         {
             "devotional": {
                 "id": "a7cf2372-4282-4687-bded-f7940d15f672",
-                "title": "string",
+                "title": "string a7",
                 "passage": {
                     "text": "string",
                     "reference": "string"
@@ -108,7 +106,7 @@ Feature: Get Daily Devotionals
         {
             "devotional": {
                 "id": "c8c15ec7-daa0-4b81-86a0-66d0c38284fc",
-                "title": "string",
+                "title": "string c8",
                 "passage": {
                     "text": "string",
                     "reference": "string"
