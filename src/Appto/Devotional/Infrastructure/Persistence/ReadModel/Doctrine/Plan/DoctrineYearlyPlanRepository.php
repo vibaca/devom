@@ -7,7 +7,6 @@ namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Appto\Devotional\Domain\Plan\PlanNotFoundException;
 use Appto\Devotional\View\Plan\DailyDevotionalView;
-use Appto\Devotional\View\Plan\Filter;
 use Appto\Devotional\View\Plan\SearchCriteria;
 use Appto\Devotional\View\Plan\YearlyPlanView;
 use Appto\Devotional\View\Plan\YearlyPlanViewAssembler;
