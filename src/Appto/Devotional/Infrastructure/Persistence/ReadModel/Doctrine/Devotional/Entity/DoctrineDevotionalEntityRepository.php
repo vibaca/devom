@@ -44,6 +44,8 @@ class DoctrineDevotionalEntityRepository extends ServiceEntityRepository
                     break;
                 case 'topicId':
                     //WIP
+                    $qb->andWhere('d.topics LIKE :topicId%')
+                        ->setParameter('topicId', $filter->value());
                     break;
             }
         }
