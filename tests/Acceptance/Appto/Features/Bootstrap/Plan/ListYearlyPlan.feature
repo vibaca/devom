@@ -1,4 +1,4 @@
-@plan @list-plans
+@plan @list-plan
 Feature: List YearlyPlan
   In order to list YearlyPlans on the platform
   As a reader

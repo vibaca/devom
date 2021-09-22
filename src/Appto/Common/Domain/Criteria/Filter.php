@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Appto\Devotional\View\Plan;
+namespace Appto\Common\Domain\Criteria;
 
 class Filter
 {

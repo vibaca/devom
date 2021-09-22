@@ -84,7 +84,7 @@ class ListYearlyPlanController extends BaseController
      *     )
      * )
      */
-    public function list(Request $request, ListYearlyPlan $listYearlyPlan)
+    public function __invoke(Request $request, ListYearlyPlan $listYearlyPlan)
     {
         $filters = $request->query->all();
         $this->ensureValid(

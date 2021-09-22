@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan;
 
+use Appto\Common\Domain\Criteria\SearchCriteria;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Appto\Devotional\Domain\Plan\PlanNotFoundException;
 use Appto\Devotional\View\Plan\DailyDevotionalView;
-use Appto\Devotional\View\Plan\Filter;
-use Appto\Devotional\View\Plan\SearchCriteria;
 use Appto\Devotional\View\Plan\YearlyPlanView;
 use Appto\Devotional\View\Plan\YearlyPlanViewAssembler;
 use Appto\Devotional\View\Plan\DailyDevotionalViewAssembler;

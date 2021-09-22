@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Appto\Devotional\Application\Query\Plan;
 
 use Appto\Common\Application\Query\QueryHandler;
-use Appto\Devotional\View\Plan\Filter;
-use Appto\Devotional\View\Plan\SearchCriteria;
+use Appto\Common\Domain\Criteria\Filter;
+use Appto\Common\Domain\Criteria\SearchCriteria;
 use Appto\Devotional\View\Plan\YearlyPlanView;
 use Appto\Devotional\View\Plan\YearlyPlanViewRepository;
 

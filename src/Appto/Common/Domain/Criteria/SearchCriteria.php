@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Appto\Devotional\View\Plan;
+namespace Appto\Common\Domain\Criteria;
 
 class SearchCriteria
 {
     private $filters;
 
+    /**
+     * @var Filter[]
+     */
     public function __construct(array $filters = [])
     {
         $this->filters = [];
@@ -21,6 +24,9 @@ class SearchCriteria
         $this->filters[$filter->name()] = $filter;
     }
 
+    /**
+     * @return Filter[]
+     */
     public function filters(): array
     {
         return $this->filters;

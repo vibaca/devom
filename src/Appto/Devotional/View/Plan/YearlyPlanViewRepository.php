@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\View\Plan;
 
+use Appto\Common\Domain\Criteria\SearchCriteria;
+
 interface YearlyPlanViewRepository
 {
     /**

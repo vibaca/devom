@@ -2,6 +2,8 @@
 
 namespace Appto\Devotional\View\Devotional;
 
+use Appto\Common\Domain\Criteria\SearchCriteria;
+
 interface DevotionalViewRepository
 {
     public function find(string $id): ?DevotionalView;
@@ -9,5 +11,5 @@ interface DevotionalViewRepository
     /**
      * @return DevotionalView[]
      */
-    public function all(): array;
+    public function all(SearchCriteria $criteria): array;
 }

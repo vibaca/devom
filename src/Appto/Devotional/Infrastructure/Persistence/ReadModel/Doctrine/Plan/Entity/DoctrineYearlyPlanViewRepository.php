@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\Entity;
 
+use Appto\Common\Domain\Criteria\Filter;
+use Appto\Common\Domain\Criteria\SearchCriteria;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
-use Appto\Devotional\View\Plan\Filter;
-use Appto\Devotional\View\Plan\SearchCriteria;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
 use Doctrine\DBAL\FetchMode;

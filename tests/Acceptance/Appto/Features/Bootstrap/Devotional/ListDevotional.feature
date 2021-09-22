@@ -1,4 +1,4 @@
-@devotional @list-devotionals
+@devotional @list-devotional
 Feature: List devotionals
   In order to list devotionals on the platform
   As a reader
@@ -9,7 +9,7 @@ Feature: List devotionals
     """
     {
       "id": "01735589-e799-458c-af99-27b38d97b458",
-      "title": "string",
+      "title": "string 01",
       "passage": {
         "text": "string",
         "reference": "string"
@@ -28,7 +28,7 @@ Feature: List devotionals
     """
     {
       "id": "02735589-e799-458c-af99-27b38d97b458",
-      "title": "string",
+      "title": "string 02",
       "passage": {
         "text": "string",
         "reference": "string"
@@ -43,7 +43,172 @@ Feature: List devotionals
       ]
     }
     """
-  Scenario: A valid devotional list
+    Given I send a POST request to "/devotionals" with body:
+    """
+    {
+      "id": "03735589-e799-458c-af99-27b38d97b458",
+      "title": "string 03",
+      "passage": {
+        "text": "string",
+        "reference": "string"
+      },
+      "content": "string",
+      "bibleReading": "string",
+      "audioUrl": "http://apto.dev",
+      "authorId": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "publisherId": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "topics": [
+        "8fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "8da85f64-5717-4562-b3fc-2c963f66afa6"
+      ]
+    }
+    """
+
+
+  Scenario: Without filter
     When I send a GET request to "/devotionals"
     Then the response status code should be 200
-#    And the response content length should be 2
+    And the response content should be:
+    """
+    [
+      {
+        "id": "01735589-e799-458c-af99-27b38d97b458",
+        "title": "string 01",
+        "passage": {
+          "text": "string",
+          "reference": "string"
+        },
+        "content": "string",
+        "bibleReading": "string",
+        "audioUrl": "http://apto.dev",
+        "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "topics": [
+          "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+        ],
+        "status": 100
+      },
+      {
+        "id": "02735589-e799-458c-af99-27b38d97b458",
+        "title": "string 02",
+        "passage": {
+          "text": "string",
+          "reference": "string"
+        },
+        "content": "string",
+        "bibleReading": "string",
+        "audioUrl": "http://apto.dev",
+        "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "topics": [
+          "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+        ],
+        "status": 100
+      },
+      {
+        "id": "03735589-e799-458c-af99-27b38d97b458",
+        "title": "string 03",
+        "passage": {
+          "text": "string",
+          "reference": "string"
+        },
+        "content": "string",
+        "bibleReading": "string",
+        "audioUrl": "http://apto.dev",
+        "authorId": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "publisherId": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "topics": [
+          "8fa85f64-5717-4562-b3fc-2c963f66afa6",
+          "8da85f64-5717-4562-b3fc-2c963f66afa6"
+        ],
+        "status": 100
+      }
+    ]
+    """
+
+
+  Scenario: Filtered by author
+    When I send a GET request to "/devotionals?authorId=3fa85f64-5717-4562-b3fc-2c963f66afa6"
+    Then the response status code should be 200
+    And the response content should be:
+    """
+    [
+      {
+        "id": "01735589-e799-458c-af99-27b38d97b458",
+        "title": "string 01",
+        "passage": {
+          "text": "string",
+          "reference": "string"
+        },
+        "content": "string",
+        "bibleReading": "string",
+        "audioUrl": "http://apto.dev",
+        "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "topics": [
+          "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+        ],
+        "status": 100
+      },
+      {
+        "id": "02735589-e799-458c-af99-27b38d97b458",
+        "title": "string 02",
+        "passage": {
+          "text": "string",
+          "reference": "string"
+        },
+        "content": "string",
+        "bibleReading": "string",
+        "audioUrl": "http://apto.dev",
+        "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "topics": [
+          "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+        ],
+        "status": 100
+      }
+    ]
+    """
+
+
+#  Scenario: Filtered by topic
+#    When I send a GET request to "/devotionals?topicId=8da85f64-5717-4562-b3fc-2c963f66afa6"
+#    Then the response status code should be 200
+#    And the response content should be:
+#    """
+#    [
+#      {
+#        "id": "03735589-e799-458c-af99-27b38d97b458",
+#        "title": "string 03",
+#        "passage": {
+#          "text": "string",
+#          "reference": "string"
+#        },
+#        "content": "string",
+#        "bibleReading": "string",
+#        "audioUrl": "http://apto.dev",
+#        "authorId": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
+#        "publisherId": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
+#        "topics": [
+#          "8fa85f64-5717-4562-b3fc-2c963f66afa6",
+#          "8da85f64-5717-4562-b3fc-2c963f66afa6"
+#        ],
+#        "status": 100
+#      }
+#    ]
+#    """
+
+
+  Scenario Outline: With invalid filters
+    When I send a GET request to "/yearly-plans?authorId=<authorId>&topicId=<topicId>&status=<status>"
+    Then the response status code should be 400
+    Examples:
+      | authorId                             | status | topicId                              |
+      |                                      | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | 1                                    | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | false                                | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | invalid-uuid                         | 100    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |        | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | 0      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | true   | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
+      | a50616e6-cae3-42d1-aa43-d3606b70d9a5 | wip    | a50616e6-cae3-42d1-aa43-d3606b70d9a5 |
