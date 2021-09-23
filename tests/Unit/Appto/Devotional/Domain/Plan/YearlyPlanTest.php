@@ -22,7 +22,7 @@ class YearlyPlanTest extends UnitTest
     {
         $plan = YearlyPlanMother::random();
 
-        self::assertTrue($plan->dailyDevotionals()->isEmpty());
+        self::assertEmpty($plan->dailyDevotionals());
         self::assertEquals(PlanStatus::created(), $plan->status());
     }
 
@@ -70,7 +70,6 @@ class YearlyPlanTest extends UnitTest
         $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 2);
         $devotionalId = UuidMother::random(DevotionalId::class);
         $plan->addDailyDevotional($devotionalId, 3);
-
         $plan->removeDailyDevotional($devotionalId);
 
         self::assertEquals(2, \count($plan->dailyDevotionals()));

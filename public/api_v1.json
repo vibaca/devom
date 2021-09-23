@@ -78,6 +78,35 @@
                 "summary": "List Devotional",
                 "description": "List devotional",
                 "operationId": "listDevotional",
+                "parameters": [
+                    {
+                        "name": "authorId",
+                        "in": "query",
+                        "description": "Filter by Author",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "topicId",
+                        "in": "query",
+                        "description": "Filter by Topic",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "Filter by Status",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "Success",
@@ -187,6 +216,9 @@
                     },
                     "400": {
                         "description": "Bad Request"
+                    },
+                    "404": {
+                        "description": "Not Found"
                     },
                     "409": {
                         "description": "Conflict - You cannot delete a devotional used in a plan"

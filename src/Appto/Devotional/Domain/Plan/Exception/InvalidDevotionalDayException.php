@@ -8,8 +8,10 @@ use Appto\Devotional\Domain\Plan\Day;
 
 class InvalidDevotionalDayException extends \DomainException
 {
-    public function __construct(Day $day)
+    public function __construct(Day $day, Day $want)
     {
-        parent::__construct(sprintf('Does not valid day <%s>', $day->value()));
+        parent::__construct(
+            sprintf('Invalid day <%d>, expecting <%d>', $day->value(), $want->value())
+        );
     }
 }

@@ -6,6 +6,7 @@
 		"php": "~7.4",
 		"ext-ctype": "*",
 		"ext-iconv": "*",
+		"ext-json": "*",
 		"appto/php-value-objects": "0.6.*",
 		"auth0/jwt-auth-bundle": "~3.0",
 		"aws/aws-sdk-php": "^3.185",
@@ -22,7 +23,7 @@
 		"symfony/validator": "4.4.*",
 		"symfony/yaml": "4.4.*",
 		"zircote/swagger-php": "^3.0"
-	},
+    },
 	"require-dev" : {
 		"behat/behat": "^3.7",
 		"behat/mink": "^1.8",

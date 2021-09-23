@@ -23,6 +23,9 @@
                     <join-column name="daily_devotional_id" referenced-column-name="entity_id" on-delete="CASCADE"/>
                 </inverse-join-columns>
             </join-table>
+            <order-by>
+                <order-by-field name="day.value" direction="ASC" />
+            </order-by>
         </many-to-many>
 
         <unique-constraints>
