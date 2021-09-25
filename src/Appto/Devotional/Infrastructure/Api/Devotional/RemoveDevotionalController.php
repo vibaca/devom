@@ -51,6 +51,10 @@ class RemoveDevotionalController extends AbstractController
      *          description="Bad Request"
      *     ),
      *     @OA\Response(
+     *          response=404,
+     *          description="Not Found"
+     *     ),
+     *     @OA\Response(
      *          response=409,
      *          description="Conflict - You cannot delete a devotional used in a plan"
      *     )

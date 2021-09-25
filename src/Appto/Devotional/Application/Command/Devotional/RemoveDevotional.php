@@ -9,7 +9,6 @@ use Appto\Devotional\Application\Query\Plan\ListYearlyPlan;
 use Appto\Devotional\Application\Query\Plan\ListYearlyPlanRequest;
 use Appto\Devotional\Domain\Devotional\CannotRemoveDevotionalInPlanException;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
-use Appto\Devotional\View\Plan\DevotionalIdFilter;
 
 class RemoveDevotional implements CommandHandler
 {

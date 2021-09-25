@@ -10,8 +10,6 @@ use Appto\Devotional\Domain\Devotional\PublisherId;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
 use Appto\Devotional\Domain\Plan\Exception\CannotRemoveDevotionalDoesNotTheLastException;
 use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 use Appto\Common\Domain\Nullable;
 use Appto\Common\Domain\Url\Url;
 
@@ -44,81 +42,70 @@ class YearlyPlan
         $this->topicId = $topicId;
         $this->authorId = $authorId;
         $this->publisherId = $publisherId;
-        $this->dailyDevotionals = new ArrayCollection();
+        $this->dailyDevotionals = [];
     }
 
     public function addDailyDevotional(DevotionalId $devotionalId, ?int $day = null): void
     {
         $dailyDevotional = new DailyDevotional($devotionalId, $day ? new Day($day) : $this->nextDay());
         $this->assertDailyDevotional($dailyDevotional);
-        $this->dailyDevotionals->add($dailyDevotional);
+        $this->dailyDevotionals[$devotionalId->toString()] = $dailyDevotional;
     }
 
     private function nextDay(): Day
     {
-        $nextDay = $this->dailyDevotionals->last()
-            ? $this->dailyDevotionals->last()->day()->add(1)
+        return $this->lastDailyDevotional()
+            ? $this->lastDailyDevotional()->day()->add(1)
             : new Day(1);
+    }
 
-        return $nextDay;
+    private function lastDailyDevotional(): ?DailyDevotional
+    {
+        $dailyDevotional = end($this->dailyDevotionals);
+        return $dailyDevotional ? $dailyDevotional : null;
     }
 
     private function assertDailyDevotional(DailyDevotional $dailyDevotional): void
     {
-        $this->assertDay($dailyDevotional);
-
-        /** @var DailyDevotional $devotional */
-        foreach ($this->dailyDevotionals as $devotional) {
-            if ($devotional->devotionalId()->equals($dailyDevotional->devotionalId())) {
-                throw new DevotionalIdAlreadyExistsException($dailyDevotional->devotionalId());
-            }
+        if ($this->dailyDevotional($dailyDevotional->devotionalId())) {
+            throw new DevotionalIdAlreadyExistsException($dailyDevotional->devotionalId());
         }
-    }
-
-    private function assertDay(DailyDevotional $dailyDevotional): void
-    {
-        if ($this->dailyDevotionals->isEmpty() && $dailyDevotional->day()->value() != 1) {
-            throw new InvalidDevotionalDayException($dailyDevotional->day());
-        }
-        if (
-            $this->dailyDevotionals()->last()
-            && $this->dailyDevotionals()->last()->day()->value() != $dailyDevotional->day()->value() - 1
-        ) {
-            throw new InvalidDevotionalDayException($dailyDevotional->day());
+        if (!$dailyDevotional->day()->equals($this->nextDay())) {
+            throw new InvalidDevotionalDayException($dailyDevotional->day(), $this->nextDay());
         }
     }
 
     public function removeDailyDevotional(DevotionalId $devotionalId): void
     {
-        /** @var DailyDevotional $dailyDevotional */
-        $dailyDevotional = $this->dailyDevotionals()->last();
-
-        if (false === $dailyDevotional) {
+        if (!$this->dailyDevotional($devotionalId)) {
             throw new DailyDevotionalNotFoundException($devotionalId->toString());
         }
 
-        if ($dailyDevotional->devotionalId()->equals($devotionalId)) {
-            $this->dailyDevotionals()->removeElement($dailyDevotional);
+        if (
+            $this->lastDailyDevotional()
+            && $this->lastDailyDevotional()->devotionalId()->equals($devotionalId)
+        ) {
+            unset($this->dailyDevotionals[$devotionalId->toString()]);
             return;
         }
 
-        $dailyDevotional = $this->dailyDevotional($devotionalId);
-        throw new CannotRemoveDevotionalDoesNotTheLastException($dailyDevotional->devotionalId());
+        throw new CannotRemoveDevotionalDoesNotTheLastException($devotionalId);
     }
 
-    private function dailyDevotional(DevotionalId $devotionalId): DailyDevotional
+    private function dailyDevotional(DevotionalId $devotionalId): ?DailyDevotional
     {
-        foreach ($this->dailyDevotionals as $dailyDevotional) {
-            if ($dailyDevotional->devotionalId()->equals($devotionalId)) {
-                return $dailyDevotional;
-            }
-        }
-
-        throw new DailyDevotionalNotFoundException($devotionalId->toString());
+        return $this->dailyDevotionals[$devotionalId->toString()] ?? null;
     }
 
     public function doctrinePostLoad(): void
     {
+        $items = $this->dailyDevotionals;
+        $this->dailyDevotionals = [];
+        /** @var DailyDevotional $item */
+        foreach ($items as $item) {
+            $this->dailyDevotionals[$item->devotionalId()->toString()] = $item;
+        }
+
         if ($this->coverPhotoUrl instanceof Nullable && $this->coverPhotoUrl->isNull()) {
             $this->coverPhotoUrl = null;
         }
@@ -165,9 +152,9 @@ class YearlyPlan
     }
 
     /**
-     * @return DailyDevotional[]|Collection
+     * @return DailyDevotional[]
      */
-    public function dailyDevotionals(): Collection
+    public function dailyDevotionals(): array
     {
         return $this->dailyDevotionals;
     }

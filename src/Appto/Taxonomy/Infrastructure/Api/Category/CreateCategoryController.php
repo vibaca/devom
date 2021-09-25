@@ -77,7 +77,11 @@ class CreateCategoryController extends BaseController
                 'id' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
                 'title' => new Assert\Required([new Assert\NotBlank(), new Assert\Type(['type' => 'string'])]),
                 'description' => new Assert\Optional([new Assert\Type(['type' => 'string'])]),
-                'position' => new Assert\Optional([new Assert\Type(['type' => 'integer']), new Assert\Positive()]),
-                                     ]);
+                'position' => new Assert\Optional(
+                    [
+                        new Assert\Type(['type' => 'integer']),
+                    new Assert\PositiveOrZero()]
+                ),
+                    ]);
     }
 }
