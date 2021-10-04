@@ -24,7 +24,9 @@ class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
             $this->assembleTopicIds($devotional->topics()),
             $devotional->status()->value(),
             $devotional->authorId()->toString(),
-            $devotional->publisherId()->toString()
+            $devotional->publisherId()->toString(),
+            $devotional->createdAt()->toString(),
+            $devotional->updatedAt()->toString()
         );
     }
 

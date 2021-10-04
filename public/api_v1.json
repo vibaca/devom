@@ -743,6 +743,7 @@
                 "required": [
                     "id",
                     "title",
+                    "passage",
                     "content",
                     "authorId",
                     "publisherId"
@@ -788,6 +789,18 @@
                     },
                     "status": {
                         "type": "integer"
+                    },
+                    "createdAt": {
+                        "description": "DateTime UTC timezone and ISO8601 format",
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "updatedAt": {
+                        "description": "DateTime UTC timezone and ISO8601 format",
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
                     }
                 },
                 "type": "object",

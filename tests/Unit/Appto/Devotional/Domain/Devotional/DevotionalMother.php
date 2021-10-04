@@ -37,7 +37,9 @@ class DevotionalMother extends Mother
             new AuthorId($authorId),
             new PublisherId($publisherId),
             $passage,
-            $topics
+            $topics,
+            null,
+            null
         );
     }
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Appto\Devotional\Application\Command\Devotional;
 
 use Appto\Common\Application\Command\CommandHandler;
+use Appto\Common\Domain\DateTime\DateTime;
 use Appto\Devotional\Domain\Devotional\Content;
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
@@ -47,7 +48,9 @@ class CreateDevotional implements CommandHandler
                 ? array_map(function (string $topicId) {
                     return new TopicId($topicId);
                 }, $command->topics())
-                : []
+                : [],
+            $command->createdAt() ? DateTime::fromString($command->createdAt()) : null,
+            $command->updatedAt() ? DateTime::fromString($command->updatedAt()) : null
         );
 
         $this->uniqueDevotionalValidator->validate($devotional);

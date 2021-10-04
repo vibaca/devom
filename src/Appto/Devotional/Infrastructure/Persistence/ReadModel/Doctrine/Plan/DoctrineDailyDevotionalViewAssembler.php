@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan;
 
+use Appto\Common\Domain\DateTime\DateTime;
 use Appto\Devotional\Domain\Devotional\TopicId;
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Plan\DailyDevotionalView;
@@ -25,7 +26,9 @@ class DoctrineDailyDevotionalViewAssembler implements DailyDevotionalViewAssembl
                 $this->assembleTopicIds(json_decode($dailyDevotional->topics)),
                 (int)$dailyDevotional->status,
                 $dailyDevotional->authorId,
-                $dailyDevotional->publisherId
+                $dailyDevotional->publisherId,
+                DateTime::fromString($dailyDevotional->createdAt)->toString(),
+                DateTime::fromString($dailyDevotional->updatedAt)->toString()
             ),
             (int)$dailyDevotional->day
         );

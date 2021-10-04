@@ -8,18 +8,23 @@ use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;
 
-/**
- * Immutable DateTime implementation with some helper methods.
- */
 final class DateTime
 {
-    private const FORMAT_STRING = 'Y-m-d\TH:i:s.uP';
+    private const FORMAT_STRING = 'Y-m-d\TH:i:sP';
 
-    private $dateTime;
+    private ?DateTimeImmutable $dateTime;
 
     private function __construct(DateTimeImmutable $dateTime)
     {
+        if (!$this->isValid($dateTime)) {
+            throw new InvalidDateTimeException($dateTime->format(self::FORMAT_STRING));
+        }
         $this->dateTime = $dateTime;
+    }
+
+    public function isValid(DateTimeImmutable $dateTime): bool
+    {
+        return $dateTime->getTimezone()->getName() == '+00:00';
     }
 
     public static function now(): self
@@ -40,7 +45,16 @@ final class DateTime
 
     public static function fromString(string $dateTimeString): self
     {
-        return new self(new DateTimeImmutable($dateTimeString));
+        if (!self::isValidStringDate($dateTimeString)) {
+            throw new InvalidStringDateTimeException($dateTimeString);
+        }
+        $datetime = new \DateTimeImmutable($dateTimeString);
+        return new self(new \DateTimeImmutable($datetime->format(self::FORMAT_STRING)));
+    }
+
+    private static function isValidStringDate(string $dateTimeString): bool
+    {
+        return (bool)strtotime($dateTimeString);
     }
 
     public function equals(self $dateTime): bool
@@ -48,7 +62,12 @@ final class DateTime
         return $this->toString() === $dateTime->toString();
     }
 
-    public function comesAfter(self $dateTime): bool
+    public function lowerThan(self $dateTime): bool
+    {
+        return $this->dateTime < $dateTime->dateTime;
+    }
+
+    public function greaterThan(self $dateTime): bool
     {
         return $this->dateTime > $dateTime->dateTime;
     }

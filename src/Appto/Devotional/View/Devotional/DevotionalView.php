@@ -12,7 +12,7 @@ use Appto\Common\View\View;
  * @OA\Schema(
  *     title="Devotional model",
  *     description="Devotional model",
- *     required={"id", "title", "content","authorId", "publisherId"},
+ *     required={"id", "title", "passage", "content","authorId", "publisherId"},
  *     @OA\Xml(
  *         name="devotionalView"
  *     )
@@ -91,6 +91,24 @@ class DevotionalView implements View
      */
     public $status;
 
+    /**
+     * @OA\Property(
+     *     format="date-time",
+     *     description="DateTime UTC timezone and ISO8601 format"
+     * )
+     * @var null|string
+     */
+    public $createdAt;
+
+    /**
+     * @OA\Property(
+     *     format="date-time",
+     *     description="DateTime UTC timezone and ISO8601 format"
+     * )
+     * @var null|string
+     */
+    public $updatedAt;
+
     public function __construct(
         string $id,
         string $title,
@@ -101,7 +119,9 @@ class DevotionalView implements View
         array $topics,
         int $status,
         string $authorId,
-        string $publisherId
+        string $publisherId,
+        ?string $createdAt,
+        ?string $updatedAt
     ) {
         $this->id = $id;
         $this->title = $title;
@@ -113,6 +133,8 @@ class DevotionalView implements View
         $this->publisherId = $publisherId;
         $this->topics = $topics;
         $this->status = $status;
+        $this->createdAt = $createdAt;
+        $this->updatedAt = $updatedAt;
     }
 
     public function id(): string
@@ -163,5 +185,15 @@ class DevotionalView implements View
     public function status(): int
     {
         return $this->status;
+    }
+
+    public function createdAt(): ?string
+    {
+        return $this->createdAt;
+    }
+
+    public function updatedAt(): ?string
+    {
+        return $this->updatedAt;
     }
 }

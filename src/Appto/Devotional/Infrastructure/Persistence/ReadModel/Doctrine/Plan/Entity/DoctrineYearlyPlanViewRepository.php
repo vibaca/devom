@@ -28,10 +28,17 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
     {
         $conn = $this->registry->getConnection();
 
-        $sql = "SELECT d.id, d.title, d.passage_text as \"passageText\", 
-                d.passage_reference as \"passageReference\", d.content, d.bible_reading as \"bibleReading\", 
-                d.audio_url_value as \"audioUrl\", d.author_id as \"authorId\", d.publisher_id as \"publisherId\", 
-                d.topics, d.status, dd.day 
+        $sql = "SELECT d.id, d.title,
+                d.passage_text as \"passageText\", 
+                d.passage_reference as \"passageReference\",
+                d.content, d.bible_reading as \"bibleReading\", 
+                d.audio_url_value as \"audioUrl\",
+                d.author_id as \"authorId\",
+                d.publisher_id as \"publisherId\", 
+                d.topics, d.status, 
+                d.created_at_date_time as \"createdAt\",
+                d.created_at_date_time as \"updatedAt\",
+                dd.day
                 FROM dev_yearly_plan y
                 JOIN dev_yearly_plan_daily_devotionals yd ON y.id = yd.plan_id
                 JOIN dev_daily_devotional dd ON dd.entity_id = yd.daily_devotional_id
@@ -49,10 +56,17 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
     {
         $conn = $this->registry->getConnection();
 
-        $sql = "SELECT d.id, d.title, d.passage_text as \"passageText\", 
-                d.passage_reference as \"passageReference\", d.content, d.bible_reading as \"bibleReading\", 
-                d.audio_url_value as \"audioUrl\", d.author_id as \"authorId\", d.publisher_id as \"publisherId\", 
-                d.topics, d.status, dd.day 
+        $sql = "SELECT d.id, d.title,
+                d.passage_text as \"passageText\", 
+                d.passage_reference as \"passageReference\",
+                d.content, d.bible_reading as \"bibleReading\", 
+                d.audio_url_value as \"audioUrl\",
+                d.author_id as \"authorId\",
+                d.publisher_id as \"publisherId\", 
+                d.topics, d.status, 
+                d.created_at_date_time as \"createdAt\",
+                d.created_at_date_time as \"updatedAt\",
+                dd.day
                 FROM dev_yearly_plan y
                 JOIN dev_yearly_plan_daily_devotionals yd
                 ON y.id = yd.plan_id

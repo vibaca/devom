@@ -35,7 +35,7 @@ class DevotionalLoader extends FixtureLoader
 
             $devotional = new Devotional(
                 new DevotionalId($id),
-                new Title($data['title']),
+                new Title($data['title']." (fixture)"),
                 new Content($data['content']),
                 $data['bibleReading'],
                 $data['audioUrl'] ? new Url($data['audioUrl']) : null,

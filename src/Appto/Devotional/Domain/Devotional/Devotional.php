@@ -7,6 +7,7 @@ namespace Appto\Devotional\Domain\Devotional;
 use Appto\Common\Domain\EventSource\AggregateRoot;
 use Appto\Common\Domain\Nullable;
 use Appto\Common\Domain\Url\Url;
+use Appto\Common\Domain\DateTime\DateTime;
 
 class Devotional extends AggregateRoot
 {
@@ -20,6 +21,8 @@ class Devotional extends AggregateRoot
     private $publisherId;
     private $topics;
     private $status;
+    private $createdAt;
+    private $updatedAt;
 
     /**
      * @var TopicId[] $topics
@@ -33,19 +36,29 @@ class Devotional extends AggregateRoot
         AuthorId $authorId,
         PublisherId $publisherId,
         Passage $passage,
-        ?array $topics
+        ?array $topics,
+        ?DateTime $createdAt,
+        ?DateTime $updatedAt
     ) {
+        $createdAt = $createdAt ?? DateTime::now();
+        $updatedAt = $updatedAt ?? DateTime::now();
+        if ($updatedAt->lowerThan($createdAt)){
+            throw new InvalidUpdatedDateException($updatedAt, $createdAt);
+        }
+
         $this->record(new DevotionalCreated(
-            $id,
-            $title,
-            $content,
-            $bibleReading,
-            $audioUrl,
-            $authorId,
-            $publisherId,
-            $passage,
-            $topics,
-            DevotionalStatus::created()
+                          $id,
+                          $title,
+                          $content,
+                          $bibleReading,
+                          $audioUrl,
+                          $authorId,
+                          $publisherId,
+                          $passage,
+                          $topics,
+                          DevotionalStatus::created(),
+                          $createdAt,
+                          $updatedAt,
         ));
     }
 
@@ -60,6 +73,8 @@ class Devotional extends AggregateRoot
         $this->audioUrl = $event->audioUrl();
         $this->passage = $event->passage();
         $this->status = $event->status();
+        $this->createdAt = $event->createdAt();
+        $this->updatedAt = $event->updatedAt();
 
         $this->topics = [];
         array_map(function (TopicId $topicId) {
@@ -173,5 +188,15 @@ class Devotional extends AggregateRoot
     public function status(): DevotionalStatus
     {
         return $this->status;
+    }
+
+    public function createdAt(): DateTime
+    {
+        return $this->createdAt;
+    }
+
+    public function updatedAt(): DateTime
+    {
+        return $this->updatedAt;
     }
 }

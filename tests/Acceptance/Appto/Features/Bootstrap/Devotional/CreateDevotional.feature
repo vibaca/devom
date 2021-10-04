@@ -21,7 +21,9 @@ Feature: Create a new Devotional
       "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "topics": [
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-      ]
+      ],
+      "createdAt": "2021-03-10T17:01:46+00:00",
+      "updatedAt": "2021-03-10T17:01:46+00:00"
     }
     """
     Then the response status code should be 201
@@ -45,7 +47,9 @@ Feature: Create a new Devotional
       "topics": [
           "3fa85f64-5717-4562-b3fc-2c963f66afa6"
       ],
-      "status": 100
+      "status": 100,
+      "createdAt": "2021-03-10T17:01:46+00:00",
+      "updatedAt": "2021-03-10T17:01:46+00:00"
     }
     """
 
@@ -90,7 +94,34 @@ Feature: Create a new Devotional
       "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "topics": [
           "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-      ]
+      ],
+      "createdAt": "2021-03-10T17:01:46+00:00",
+      "updatedAt": "2021-03-10T17:01:45+00:00"
+    }
+    """
+    Then the response status code should be 409
+
+
+  Scenario: With Updated At lower than Created At
+    When I send a POST request to "/devotionals" with body:
+    """
+    {
+      "id": "17735589-e799-458c-af99-27b38d97b458",
+      "title": "string 2",
+      "passage": {
+        "text": "string",
+        "reference": "string"
+      },
+      "content": "string",
+      "bibleReading": "string",
+      "audioUrl": "http://apto.dev",
+      "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "topics": [
+        "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      ],
+      "createdAt": "2021-03-10T17:01:46+00:00",
+      "updatedAt": "2021-03-10T17:01:45+00:00"
     }
     """
     Then the response status code should be 409
