@@ -24,4 +24,10 @@ class Passage
     {
         return $this->text;
     }
+
+    public function equals(self $other): bool
+    {
+        return $this->text == $other->text
+            && $this->reference == $other->reference;
+    }
 }

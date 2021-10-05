@@ -70,9 +70,7 @@ class CreateDevotionalController extends BaseController
             $body->audioUrl ?? null,
             $body->authorId,
             $body->publisherId,
-            isset($body->passage)
-                ? new PassageView($body->passage->text, $body->passage->reference)
-                : null,
+            new PassageView($body->passage->text, $body->passage->reference),
             $body->topics ??  null,
             $body->createdAt ?? null,
             $body->updatedAt ?? null
@@ -90,7 +88,7 @@ class CreateDevotionalController extends BaseController
                 'content' => new Assert\Required([new Assert\NotBlank(), new Assert\Type(['type' => 'string'])]),
                 'bibleReading' => new Assert\Optional([new Assert\Type(['type' => 'string'])]),
                 'audioUrl' => new Assert\Optional([new Assert\Url(), new Assert\Type(['type' => 'string'])]),
-                'passage' => new Assert\Optional([new Assert\Type(['type' => 'object'])]),
+                'passage' => new Assert\Required([new Assert\Type(['type' => 'object'])]),
                 'authorId' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
                 'publisherId' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
                 'topics' => new Assert\Optional([new Assert\Type(['type' => 'array'])]),

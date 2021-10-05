@@ -71,6 +71,40 @@ class ApiContext extends RawMinkContext
     }
 
     /**
+     * @Then the response content contains:
+     */
+    public function theResponseContentContains(PyStringNode $expectedResponse): void
+    {
+        $expected = $this->outputAsArray($expectedResponse->getRaw());
+        $actual   = $this->outputAsArray($this->sessionHelper->getResponse());
+
+        $diff = array_udiff($expected, $actual, [self::class,'assertEquals']);
+        if (!empty($diff)) {
+            throw new RuntimeException(
+                sprintf("The outputs does not contain!\n\n-- Expected:\n%s\n\n-- Actual:\n%s", $expected, $actual)
+            );
+        }
+    }
+
+    public static function assertEquals($actual, $expected)
+    {
+        if (!is_array($expected) || !is_array($actual)) {
+            return $actual === $expected;
+        }
+        foreach ($expected as $key => $value) {
+            if (!self::assertEquals($actual[$key], $expected[$key])) {
+                return false;
+            }
+        }
+        foreach ($actual as $key => $value) {
+            if (!self::assertEquals($actual[$key], $expected[$key])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * @Then the response should be empty
      */
     public function theResponseShouldBeEmpty(): void
@@ -119,6 +153,11 @@ class ApiContext extends RawMinkContext
     private function sanitizeOutput(string $output)
     {
         return json_encode(json_decode(trim($output), true));
+    }
+
+    private function outputAsArray(string $output): array
+    {
+        return json_decode(trim($output), true);
     }
 
     /**

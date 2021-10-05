@@ -21,13 +21,24 @@ class DoctrineUniqueDevotionalValidator implements UniqueDevotionalValidator
     public function validate(Devotional $devotional): void
     {
         $qb = $this->repository->createQueryBuilder('d');
-        $qb->where('d.id.value = :devotionalId')
-            ->orWhere(
-                $qb->expr()->andX(
-                    $qb->expr()->eq('d.title.value', ':title'),
-                    $qb->expr()->eq('d.authorId.value', ':authorId')
-                )
-            )
+        if ($this->repository->isNew($devotional)) {
+            $qb->where('d.id.value = :devotionalId')
+                    ->orWhere(
+                        $qb->expr()->andX(
+                            $qb->expr()->eq('d.title.value', ':title'),
+                            $qb->expr()->eq('d.authorId.value', ':authorId')
+                        )
+                    );
+        } else {
+            $qb->where('d.id.value != :devotionalId')
+                ->andWhere(
+                    $qb->expr()->andX(
+                        $qb->expr()->eq('d.title.value', ':title'),
+                        $qb->expr()->eq('d.authorId.value', ':authorId')
+                    )
+                );
+        }
+        $qb
             ->setParameter('devotionalId', $devotional->id()->toString())
             ->setParameter('title', $devotional->title()->toString())
             ->setParameter('authorId', $devotional->authorId()->toString())

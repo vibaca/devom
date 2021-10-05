@@ -12,9 +12,9 @@ use Appto\Common\Domain\DateTime\DateTime;
 class Devotional extends AggregateRoot
 {
     private $id;
-    private $title;
-    private $passage;
-    private $content;
+    private Title $title;
+    private Passage $passage;
+    private Content $content;
     private $bibleReading;
     private $audioUrl;
     private $authorId;
@@ -37,28 +37,28 @@ class Devotional extends AggregateRoot
         PublisherId $publisherId,
         Passage $passage,
         ?array $topics,
-        ?DateTime $createdAt,
-        ?DateTime $updatedAt
+        ?DateTime $createdAt = null,
+        ?DateTime $updatedAt = null
     ) {
         $createdAt = $createdAt ?? DateTime::now();
         $updatedAt = $updatedAt ?? DateTime::now();
-        if ($updatedAt->lowerThan($createdAt)){
+        if ($updatedAt->lowerThan($createdAt)) {
             throw new InvalidUpdatedDateException($updatedAt, $createdAt);
         }
 
         $this->record(new DevotionalCreated(
-                          $id,
-                          $title,
-                          $content,
-                          $bibleReading,
-                          $audioUrl,
-                          $authorId,
-                          $publisherId,
-                          $passage,
-                          $topics,
-                          DevotionalStatus::created(),
-                          $createdAt,
-                          $updatedAt,
+            $id,
+            $title,
+            $content,
+            $bibleReading,
+            $audioUrl,
+            $authorId,
+            $publisherId,
+            $passage,
+            $topics,
+            DevotionalStatus::created(),
+            $createdAt,
+            $updatedAt,
         ));
     }
 
@@ -85,7 +85,7 @@ class Devotional extends AggregateRoot
 
     public function addTopic(TopicId $topicId): void
     {
-        if ($this->hasTopic($topicId)){
+        if ($this->hasTopic($topicId)) {
             return;
         }
         $this->topics[$topicId->value()] = $topicId;
@@ -96,6 +96,38 @@ class Devotional extends AggregateRoot
     public function removeTopic(TopicId $topicId): void
     {
         unset($this->topics[$topicId->value()]);
+    }
+
+    public function changeTitle(Title $title): void
+    {
+        if ($this->title->equals($title)) {
+            return;
+        }
+        $this->title = $title;
+        $this->updateDate();
+    }
+
+    public function changePassage(Passage $passage): void
+    {
+        if ($this->passage->equals($passage)) {
+            return;
+        }
+        $this->passage = $passage;
+        $this->updateDate();
+    }
+
+    public function changeContent(Content $content): void
+    {
+        if ($this->content->equals($content)) {
+            return;
+        }
+        $this->content = $content;
+        $this->updateDate();
+    }
+
+    private function updateDate(): void
+    {
+        $this->updatedAt = DateTime::now();
     }
 
     private function hasTopic(TopicId $topicId): bool

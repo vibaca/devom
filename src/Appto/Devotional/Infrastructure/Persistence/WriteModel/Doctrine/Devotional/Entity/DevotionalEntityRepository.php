@@ -7,6 +7,7 @@ namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devoti
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
+use Doctrine\ORM\UnitOfWork;
 
 class DevotionalEntityRepository extends ServiceEntityRepository
 {
@@ -28,5 +29,10 @@ class DevotionalEntityRepository extends ServiceEntityRepository
     {
         $this->getEntityManager()->remove($devotional);
         $this->getEntityManager()->flush($devotional);
+    }
+
+    public function isNew(Devotional $devotional): bool
+    {
+        return UnitOfWork::STATE_DETACHED == $this->getEntityManager()->getUnitOfWork()->getEntityState($devotional);
     }
 }

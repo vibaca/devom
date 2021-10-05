@@ -41,9 +41,7 @@ class CreateDevotional implements CommandHandler
             $command->audioUrl() ? new Url($command->audioUrl()) : null,
             new AuthorId($command->authorId()),
             new PublisherId($command->publisherId()),
-            !empty($command->passage())
-                ? new Passage($command->passage()->text, $command->passage()->reference)
-                : null,
+            new Passage($command->passage()->text, $command->passage()->reference),
             $command->topics()
                 ? array_map(function (string $topicId) {
                     return new TopicId($topicId);
