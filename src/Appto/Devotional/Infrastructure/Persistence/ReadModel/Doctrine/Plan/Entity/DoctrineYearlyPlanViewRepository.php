@@ -35,7 +35,8 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
                 d.audio_url_value as \"audioUrl\",
                 d.author_id as \"authorId\",
                 d.publisher_id as \"publisherId\", 
-                d.topics, d.status, 
+                d.topics,
+                d.status, 
                 d.created_at_date_time as \"createdAt\",
                 d.created_at_date_time as \"updatedAt\",
                 dd.day
@@ -63,7 +64,8 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
                 d.audio_url_value as \"audioUrl\",
                 d.author_id as \"authorId\",
                 d.publisher_id as \"publisherId\", 
-                d.topics, d.status, 
+                d.topics,
+                d.status, 
                 d.created_at_date_time as \"createdAt\",
                 d.created_at_date_time as \"updatedAt\",
                 dd.day

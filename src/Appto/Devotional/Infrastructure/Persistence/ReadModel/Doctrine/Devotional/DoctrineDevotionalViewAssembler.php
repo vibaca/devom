@@ -38,7 +38,7 @@ class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
     {
         return array_map(
             fn(TopicId $topicId) => $topicId->toString(),
-            $topics
+            array_values($topics)
         );
     }
 }

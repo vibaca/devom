@@ -85,10 +85,10 @@ class Devotional extends AggregateRoot
 
     public function addTopic(TopicId $topicId): void
     {
-        if (in_array($topicId, $this->topics)) {
+        if ($this->hasTopic($topicId)){
             return;
         }
-        array_push($this->topics, $topicId);
+        $this->topics[$topicId->value()] = $topicId;
 
         //WIP: record TopicAdded
     }
@@ -96,6 +96,11 @@ class Devotional extends AggregateRoot
     public function removeTopic(TopicId $topicId): void
     {
         unset($this->topics[$topicId->value()]);
+    }
+
+    private function hasTopic(TopicId $topicId): bool
+    {
+        return isset($this->topics[$topicId->value()]);
     }
 
     public function publish(): void
@@ -119,17 +124,19 @@ class Devotional extends AggregateRoot
             function (TopicId $topicId) {
                 return $topicId->value();
             },
-            $this->topics
+            array_values($this->topics)
         );
     }
 
     public function doctrinePostLoad(): void
     {
-        $this->topics = array_map(
+        $topics = $this->topics;
+        $this->topics = [];
+        array_map(
             function (string $topicId) {
-                return new TopicId($topicId);
+                $this->topics[$topicId] = new TopicId($topicId);
             },
-            $this->topics
+            $topics
         );
 
         if ($this->audioUrl instanceof Nullable && $this->audioUrl->isNull()) {
