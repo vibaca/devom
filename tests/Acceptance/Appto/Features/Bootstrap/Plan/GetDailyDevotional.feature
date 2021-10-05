@@ -21,7 +21,9 @@ Feature: Get Daily Devotional
       "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "topics": [
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-      ]
+      ],
+      "createdAt": "2021-03-10T17:01:46+00:00",
+      "updatedAt": "2021-03-10T17:01:46+00:00"
     }
     """
     Given I send a POST request to "/yearly-plans" with body:
@@ -70,7 +72,9 @@ Feature: Get Daily Devotional
             "topics": [
                 "3fa85f64-5717-4562-b3fc-2c963f66afa6"
             ],
-            "status": 100
+            "status": 100,
+            "createdAt": "2021-03-10T17:01:46+00:00",
+            "updatedAt": "2021-03-10T17:01:46+00:00"
         },
         "day": 1
     }

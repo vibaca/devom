@@ -6,6 +6,7 @@ namespace Appto\Devotional\Domain\Devotional;
 
 use Appto\Common\Domain\Serializable;
 use Appto\Common\Domain\Url\Url;
+use Appto\Common\Domain\DateTime\DateTime;
 
 class DevotionalCreated extends DevotionalEvent implements Serializable
 {
@@ -21,6 +22,8 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
     private $publisherId;
     private $topics;
     private $status;
+    private $createdAt;
+    private $updatedAt;
 
     public function __construct(
         DevotionalId $id,
@@ -32,7 +35,9 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
         PublisherId $publisherId,
         Passage $passage,
         ?array $topics,
-        DevotionalStatus $status
+        DevotionalStatus $status,
+        DateTime $createdAt,
+        DateTime $updatedAt
     ) {
         $this->id = $id;
         $this->title = $title;
@@ -44,6 +49,8 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
         $this->passage = $passage;
         $this->topics = $topics;
         $this->status = $status;
+        $this->createdAt = $createdAt;
+        $this->updatedAt = $updatedAt;
 
         parent::__construct();
     }
@@ -67,6 +74,8 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             'passageReference',
             'topics',
             'status',
+            'createdAt',
+            'updatedAt',
         ];
         if (!empty(array_diff($fields, array_keys($data)))) {
             throw new \InvalidArgumentException();
@@ -92,7 +101,9 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             new PublisherId($data['publisherId']),
             $passage,
             $topics,
-            new DevotionalStatus($data['status'])
+            new DevotionalStatus($data['status']),
+            DateTime::fromString($data['createAt']),
+            DateTime::fromString($data['updatedAt']),
         );
     }
 
@@ -114,6 +125,8 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             'passageReference' => $this->passage()->reference(),
             'topics' => $topics,
             'status' => $this->status()->value(),
+            'createdAt' => $this->createdAt()->toString(),
+            'updatedAt' => $this->updatedAt()->toString(),
         ];
     }
 
@@ -165,5 +178,15 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
     public function status(): DevotionalStatus
     {
         return $this->status;
+    }
+
+    public function createdAt(): DateTime
+    {
+        return $this->createdAt;
+    }
+
+    public function updatedAt(): DateTime
+    {
+        return $this->updatedAt;
     }
 }

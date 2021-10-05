@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Appto\Devotional\Application\Command\Devotional;
 
 use Appto\Common\Application\Command\CommandHandler;
+use Appto\Common\Domain\DateTime\DateTime;
 use Appto\Devotional\Domain\Devotional\Content;
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
@@ -40,14 +41,14 @@ class CreateDevotional implements CommandHandler
             $command->audioUrl() ? new Url($command->audioUrl()) : null,
             new AuthorId($command->authorId()),
             new PublisherId($command->publisherId()),
-            !empty($command->passage())
-                ? new Passage($command->passage()->text, $command->passage()->reference)
-                : null,
+            new Passage($command->passage()->text, $command->passage()->reference),
             $command->topics()
                 ? array_map(function (string $topicId) {
                     return new TopicId($topicId);
                 }, $command->topics())
-                : []
+                : [],
+            $command->createdAt() ? DateTime::fromString($command->createdAt()) : null,
+            $command->updatedAt() ? DateTime::fromString($command->updatedAt()) : null
         );
 
         $this->uniqueDevotionalValidator->validate($devotional);

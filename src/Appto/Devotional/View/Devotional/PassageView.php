@@ -39,4 +39,14 @@ class PassageView implements View
         $this->text = $text;
         $this->reference = $reference;
     }
+
+    public function text(): string
+    {
+        return $this->text;
+    }
+
+    public function reference(): string
+    {
+        return $this->reference;
+    }
 }

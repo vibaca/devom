@@ -191,6 +191,52 @@
                     }
                 }
             },
+            "put": {
+                "tags": [
+                    "Devotional"
+                ],
+                "summary": "Update Devotional",
+                "description": "Update devotional",
+                "operationId": "updateDevotional",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of Devotional",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "request": "Devotional",
+                    "description": "Devotional object",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DevotionalView"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success - No Content"
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not found"
+                    },
+                    "409": {
+                        "description": "Conflict"
+                    }
+                }
+            },
             "delete": {
                 "tags": [
                     "Devotional"
@@ -743,6 +789,7 @@
                 "required": [
                     "id",
                     "title",
+                    "passage",
                     "content",
                     "authorId",
                     "publisherId"
@@ -788,6 +835,18 @@
                     },
                     "status": {
                         "type": "integer"
+                    },
+                    "createdAt": {
+                        "description": "DateTime UTC timezone and ISO8601 format",
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "updatedAt": {
+                        "description": "DateTime UTC timezone and ISO8601 format",
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
                     }
                 },
                 "type": "object",

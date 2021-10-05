@@ -7,19 +7,22 @@ namespace Appto\Devotional\Domain\Devotional;
 use Appto\Common\Domain\EventSource\AggregateRoot;
 use Appto\Common\Domain\Nullable;
 use Appto\Common\Domain\Url\Url;
+use Appto\Common\Domain\DateTime\DateTime;
 
 class Devotional extends AggregateRoot
 {
     private $id;
-    private $title;
-    private $passage;
-    private $content;
+    private Title $title;
+    private Passage $passage;
+    private Content $content;
     private $bibleReading;
     private $audioUrl;
     private $authorId;
     private $publisherId;
     private $topics;
     private $status;
+    private $createdAt;
+    private $updatedAt;
 
     /**
      * @var TopicId[] $topics
@@ -33,8 +36,16 @@ class Devotional extends AggregateRoot
         AuthorId $authorId,
         PublisherId $publisherId,
         Passage $passage,
-        ?array $topics
+        ?array $topics,
+        ?DateTime $createdAt = null,
+        ?DateTime $updatedAt = null
     ) {
+        $createdAt = $createdAt ?? DateTime::now();
+        $updatedAt = $updatedAt ?? DateTime::now();
+        if ($updatedAt->lowerThan($createdAt)) {
+            throw new InvalidUpdatedDateException($updatedAt, $createdAt);
+        }
+
         $this->record(new DevotionalCreated(
             $id,
             $title,
@@ -45,7 +56,9 @@ class Devotional extends AggregateRoot
             $publisherId,
             $passage,
             $topics,
-            DevotionalStatus::created()
+            DevotionalStatus::created(),
+            $createdAt,
+            $updatedAt,
         ));
     }
 
@@ -60,6 +73,8 @@ class Devotional extends AggregateRoot
         $this->audioUrl = $event->audioUrl();
         $this->passage = $event->passage();
         $this->status = $event->status();
+        $this->createdAt = $event->createdAt();
+        $this->updatedAt = $event->updatedAt();
 
         $this->topics = [];
         array_map(function (TopicId $topicId) {
@@ -70,10 +85,10 @@ class Devotional extends AggregateRoot
 
     public function addTopic(TopicId $topicId): void
     {
-        if (in_array($topicId, $this->topics)) {
+        if ($this->hasTopic($topicId)) {
             return;
         }
-        array_push($this->topics, $topicId);
+        $this->topics[$topicId->value()] = $topicId;
 
         //WIP: record TopicAdded
     }
@@ -81,6 +96,43 @@ class Devotional extends AggregateRoot
     public function removeTopic(TopicId $topicId): void
     {
         unset($this->topics[$topicId->value()]);
+    }
+
+    public function changeTitle(Title $title): void
+    {
+        if ($this->title->equals($title)) {
+            return;
+        }
+        $this->title = $title;
+        $this->updateDate();
+    }
+
+    public function changePassage(Passage $passage): void
+    {
+        if ($this->passage->equals($passage)) {
+            return;
+        }
+        $this->passage = $passage;
+        $this->updateDate();
+    }
+
+    public function changeContent(Content $content): void
+    {
+        if ($this->content->equals($content)) {
+            return;
+        }
+        $this->content = $content;
+        $this->updateDate();
+    }
+
+    private function updateDate(): void
+    {
+        $this->updatedAt = DateTime::now();
+    }
+
+    private function hasTopic(TopicId $topicId): bool
+    {
+        return isset($this->topics[$topicId->value()]);
     }
 
     public function publish(): void
@@ -104,17 +156,19 @@ class Devotional extends AggregateRoot
             function (TopicId $topicId) {
                 return $topicId->value();
             },
-            $this->topics
+            array_values($this->topics)
         );
     }
 
     public function doctrinePostLoad(): void
     {
-        $this->topics = array_map(
+        $topics = $this->topics;
+        $this->topics = [];
+        array_map(
             function (string $topicId) {
-                return new TopicId($topicId);
+                $this->topics[$topicId] = new TopicId($topicId);
             },
-            $this->topics
+            $topics
         );
 
         if ($this->audioUrl instanceof Nullable && $this->audioUrl->isNull()) {
@@ -173,5 +227,15 @@ class Devotional extends AggregateRoot
     public function status(): DevotionalStatus
     {
         return $this->status;
+    }
+
+    public function createdAt(): DateTime
+    {
+        return $this->createdAt;
+    }
+
+    public function updatedAt(): DateTime
+    {
+        return $this->updatedAt;
     }
 }

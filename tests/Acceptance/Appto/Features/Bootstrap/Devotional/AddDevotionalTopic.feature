@@ -19,7 +19,9 @@ Feature: Add Topic
       "audioUrl": "http://google.com",
       "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "topics": []
+      "topics": [],
+      "createdAt": "2021-03-10T17:01:46+00:00",
+      "updatedAt": "2021-03-10T17:01:46+00:00"
     }
     """
 
@@ -51,7 +53,9 @@ Feature: Add Topic
       "topics": [
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
       ],
-      "status": 100
+      "status": 100,
+      "createdAt": "2021-03-10T17:01:46+00:00",
+      "updatedAt": "2021-03-10T17:01:46+00:00"
     }
     """
 
@@ -82,7 +86,9 @@ Feature: Add Topic
       "topics": [
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
       ],
-      "status": 100
+      "status": 100,
+      "createdAt": "2021-03-10T17:01:46+00:00",
+      "updatedAt": "2021-03-10T17:01:46+00:00"
     }
     """
 
@@ -113,7 +119,9 @@ Feature: Add Topic
         "3fa85f64-5717-4562-b3fc-2c963f66afa6",
         "4fa85f64-5717-4562-b3fc-2c963f66afa6"
       ],
-      "status": 100
+      "status": 100,
+      "createdAt": "2021-03-10T17:01:46+00:00",
+      "updatedAt": "2021-03-10T17:01:46+00:00"
     }
     """
 

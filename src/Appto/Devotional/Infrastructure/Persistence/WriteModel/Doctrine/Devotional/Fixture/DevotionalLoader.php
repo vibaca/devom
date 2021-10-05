@@ -17,13 +17,15 @@ use Appto\Common\Infrastructure\Persistence\Doctrine\FixtureLoader;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\Yaml\Yaml;
 
+use function dirname;
+
 class DevotionalLoader extends FixtureLoader
 {
     public const REFERENCE = 'devotional';
 
     public function load(ObjectManager $manager)
     {
-        $content = Yaml::parseFile(\dirname(__DIR__) . '/Fixture/dev.yml');
+        $content = Yaml::parseFile(dirname(__DIR__) . '/Fixture/dev.yml');
 
         foreach ($content['devotional'] as $id => $data) {
             $topics = [];
@@ -35,7 +37,7 @@ class DevotionalLoader extends FixtureLoader
 
             $devotional = new Devotional(
                 new DevotionalId($id),
-                new Title($data['title']),
+                new Title($data['title'] . " (fixture)"),
                 new Content($data['content']),
                 $data['bibleReading'],
                 $data['audioUrl'] ? new Url($data['audioUrl']) : null,

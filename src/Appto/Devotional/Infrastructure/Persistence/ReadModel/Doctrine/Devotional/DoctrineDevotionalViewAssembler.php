@@ -24,7 +24,9 @@ class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
             $this->assembleTopicIds($devotional->topics()),
             $devotional->status()->value(),
             $devotional->authorId()->toString(),
-            $devotional->publisherId()->toString()
+            $devotional->publisherId()->toString(),
+            $devotional->createdAt()->toString(),
+            $devotional->updatedAt()->toString()
         );
     }
 
@@ -36,7 +38,7 @@ class DoctrineDevotionalViewAssembler implements DevotionalViewAssembler
     {
         return array_map(
             fn(TopicId $topicId) => $topicId->toString(),
-            $topics
+            array_values($topics)
         );
     }
 }
