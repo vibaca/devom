@@ -45,7 +45,7 @@ Feature: Update Devotional
     """
 
 
-  Scenario: An existing devotional
+  Scenario: Change title, passage, content and bibleReading
     When I send a PUT request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498" with body:
     """
     {
@@ -56,7 +56,7 @@ Feature: Update Devotional
         "reference": "reference"
       },
       "content": "content",
-      "bibleReading": "string",
+      "bibleReading": "Mateo 6:33",
       "audioUrl": "http://google.com",
       "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -77,7 +77,7 @@ Feature: Update Devotional
         "reference": "reference"
       },
       "content": "content",
-      "bibleReading": "string",
+      "bibleReading": "Mateo 6:33",
       "audioUrl": "http://google.com",
       "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",

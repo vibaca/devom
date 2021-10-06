@@ -7,6 +7,7 @@ namespace Appto\Devotional\Domain\Devotional;
 use Appto\Common\Domain\Serializable;
 use Appto\Common\Domain\Url\Url;
 use Appto\Common\Domain\DateTime\DateTime;
+use InvalidArgumentException;
 
 class DevotionalCreated extends DevotionalEvent implements Serializable
 {
@@ -28,7 +29,7 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
         DevotionalId $id,
         Title $title,
         Content $content,
-        ?string $bibleReading,
+        ?BibleReference $bibleReading,
         ?Url $audioUrl,
         AuthorId $authorId,
         PublisherId $publisherId,
@@ -74,10 +75,9 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             'createdAt',
         ];
         if (!empty(array_diff($fields, array_keys($data)))) {
-            throw new \InvalidArgumentException();
+            throw new InvalidArgumentException();
         }
 
-        $audioUrl = $data['audioUrl'] ? new Url($data['audioUrl']) : null;
         $passage = !empty($data['passageText']) && !empty($data['passageReference'])
             ? new Passage($data['passageText'], $data['passageReference'])
             : null;
@@ -91,8 +91,8 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             new DevotionalId($data['id']),
             new Title($data['title']),
             new Content($data['content']),
-            $data['bibleReading'],
-            $audioUrl,
+            $data['bibleReading'] ? new BibleReference($data['bibleReading']) : null,
+            $data['audioUrl'] ? new Url($data['audioUrl']) : null,
             new AuthorId($data['authorId']),
             new PublisherId($data['publisherId']),
             $passage,
@@ -112,7 +112,7 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             'id' => $this->id()->toString(),
             'title' => $this->title()->toString(),
             'content' => $this->content()->toString(),
-            'bibleReading' => $this->bibleReading(),
+            'bibleReading' => $this->bibleReading() ? $this->bibleReading()->toString() : null,
             'audioUrl' => $this->audioUrl() ? $this->audioUrl()->toString() : null,
             'authorId' => $this->authorId()->toString(),
             'publisherId' => $this->publisherId()->toString(),
@@ -144,7 +144,7 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
         return $this->content;
     }
 
-    public function bibleReading(): ?string
+    public function bibleReading(): ?BibleReference
     {
         return $this->bibleReading;
     }

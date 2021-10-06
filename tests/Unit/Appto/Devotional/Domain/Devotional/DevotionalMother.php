@@ -5,6 +5,7 @@ namespace Test\Unit\Appto\Devotional\Domain\Devotional;
 use Appto\Common\Infrastructure\PHPUnit\Mother;
 use Appto\Common\Infrastructure\PHPUnit\Mother\CollectionMother;
 use Appto\Common\Infrastructure\PHPUnit\Mother\UuidMother;
+use Appto\Devotional\Domain\Devotional\BibleReference;
 use Appto\Devotional\Domain\Devotional\Content;
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
@@ -32,13 +33,12 @@ class DevotionalMother extends Mother
             new DevotionalId($id),
             new Title($title),
             new Content($content),
-            $bibleReading,
+            $bibleReading ? new BibleReference($bibleReading) : null,
             $audioUrl ? new Url($audioUrl) : null,
             new AuthorId($authorId),
             new PublisherId($publisherId),
             $passage,
             $topics,
-            null,
             null
         );
     }

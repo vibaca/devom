@@ -6,6 +6,7 @@ namespace Appto\Devotional\Application\Command\Devotional;
 
 use Appto\Common\Application\Command\CommandHandler;
 use Appto\Common\Domain\DateTime\DateTime;
+use Appto\Devotional\Domain\Devotional\BibleReference;
 use Appto\Devotional\Domain\Devotional\Content;
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
@@ -37,7 +38,7 @@ class CreateDevotional implements CommandHandler
             new DevotionalId($command->devotionalId()),
             new Title($command->title()),
             new Content($command->content()),
-            $command->bibleReading(),
+            $command->bibleReading() ? new BibleReference($command->bibleReading()) : null,
             $command->audioUrl() ? new Url($command->audioUrl()) : null,
             new AuthorId($command->authorId()),
             new PublisherId($command->publisherId()),

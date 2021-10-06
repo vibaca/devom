@@ -31,7 +31,7 @@ class Devotional extends AggregateRoot
         DevotionalId $id,
         Title $title,
         Content $content,
-        ?string $bibleReading,
+        ?BibleReference $bibleReading,
         ?Url $audioUrl,
         AuthorId $authorId,
         PublisherId $publisherId,
@@ -119,6 +119,15 @@ class Devotional extends AggregateRoot
         $this->updateDate();
     }
 
+    public function changeBibleReading(BibleReference $reference): void
+    {
+        if ($this->bibleReading() && $this->bibleReading()->equals($reference)) {
+            return;
+        }
+        $this->bibleReading = $reference;
+        $this->updateDate();
+    }
+
     private function updateDate(): void
     {
         $this->updatedAt = DateTime::now();
@@ -165,8 +174,11 @@ class Devotional extends AggregateRoot
             $topics
         );
 
-        if ($this->audioUrl instanceof Nullable && $this->audioUrl->isNull()) {
+        if ($this->audioUrl instanceof Nullable && $this->audioUrl()->isNull()) {
             $this->audioUrl = null;
+        }
+        if ($this->bibleReading instanceof Nullable && $this->bibleReading()->isNull()) {
+            $this->bibleReading = null;
         }
     }
 
@@ -200,7 +212,7 @@ class Devotional extends AggregateRoot
         return $this->content;
     }
 
-    public function bibleReading(): ?string
+    public function bibleReading(): ?BibleReference
     {
         return $this->bibleReading;
     }
