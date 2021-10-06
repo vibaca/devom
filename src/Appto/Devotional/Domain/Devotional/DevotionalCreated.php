@@ -7,6 +7,7 @@ namespace Appto\Devotional\Domain\Devotional;
 use Appto\Common\Domain\Serializable;
 use Appto\Common\Domain\Url\Url;
 use Appto\Common\Domain\DateTime\DateTime;
+use InvalidArgumentException;
 
 class DevotionalCreated extends DevotionalEvent implements Serializable
 {
@@ -23,21 +24,19 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
     private $topics;
     private $status;
     private $createdAt;
-    private $updatedAt;
 
     public function __construct(
         DevotionalId $id,
         Title $title,
         Content $content,
-        ?string $bibleReading,
+        ?BibleReference $bibleReading,
         ?Url $audioUrl,
         AuthorId $authorId,
         PublisherId $publisherId,
         Passage $passage,
         ?array $topics,
         DevotionalStatus $status,
-        DateTime $createdAt,
-        DateTime $updatedAt
+        DateTime $createdAt
     ) {
         $this->id = $id;
         $this->title = $title;
@@ -50,7 +49,6 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
         $this->topics = $topics;
         $this->status = $status;
         $this->createdAt = $createdAt;
-        $this->updatedAt = $updatedAt;
 
         parent::__construct();
     }
@@ -75,13 +73,11 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             'topics',
             'status',
             'createdAt',
-            'updatedAt',
         ];
         if (!empty(array_diff($fields, array_keys($data)))) {
-            throw new \InvalidArgumentException();
+            throw new InvalidArgumentException();
         }
 
-        $audioUrl = $data['audioUrl'] ? new Url($data['audioUrl']) : null;
         $passage = !empty($data['passageText']) && !empty($data['passageReference'])
             ? new Passage($data['passageText'], $data['passageReference'])
             : null;
@@ -95,15 +91,14 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             new DevotionalId($data['id']),
             new Title($data['title']),
             new Content($data['content']),
-            $data['bibleReading'],
-            $audioUrl,
+            $data['bibleReading'] ? new BibleReference($data['bibleReading']) : null,
+            $data['audioUrl'] ? new Url($data['audioUrl']) : null,
             new AuthorId($data['authorId']),
             new PublisherId($data['publisherId']),
             $passage,
             $topics,
             new DevotionalStatus($data['status']),
             DateTime::fromString($data['createAt']),
-            DateTime::fromString($data['updatedAt']),
         );
     }
 
@@ -117,7 +112,7 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             'id' => $this->id()->toString(),
             'title' => $this->title()->toString(),
             'content' => $this->content()->toString(),
-            'bibleReading' => $this->bibleReading(),
+            'bibleReading' => $this->bibleReading() ? $this->bibleReading()->toString() : null,
             'audioUrl' => $this->audioUrl() ? $this->audioUrl()->toString() : null,
             'authorId' => $this->authorId()->toString(),
             'publisherId' => $this->publisherId()->toString(),
@@ -126,7 +121,6 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             'topics' => $topics,
             'status' => $this->status()->value(),
             'createdAt' => $this->createdAt()->toString(),
-            'updatedAt' => $this->updatedAt()->toString(),
         ];
     }
 
@@ -150,7 +144,7 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
         return $this->content;
     }
 
-    public function bibleReading(): ?string
+    public function bibleReading(): ?BibleReference
     {
         return $this->bibleReading;
     }
@@ -183,10 +177,5 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
     public function createdAt(): DateTime
     {
         return $this->createdAt;
-    }
-
-    public function updatedAt(): DateTime
-    {
-        return $this->updatedAt;
     }
 }

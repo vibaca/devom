@@ -22,8 +22,7 @@ Feature: Add Daily Devotional
       "topics": [
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
       ],
-      "createdAt": "2021-03-10T17:01:46+00:00",
-      "updatedAt": "2021-03-10T17:01:46+00:00"
+      "createdAt": "2021-03-10T17:01:46+00:00"
     }
     """
     # Then the response status code should be 201
@@ -44,8 +43,7 @@ Feature: Add Daily Devotional
       "topics": [
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
       ],
-      "createdAt": "2021-03-10T17:01:46+00:00",
-      "updatedAt": "2021-03-10T17:01:46+00:00"
+      "createdAt": "2021-03-10T17:01:46+00:00"
     }
     """
     # Then the response status code should be 201
@@ -66,8 +64,7 @@ Feature: Add Daily Devotional
       "topics": [
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
       ],
-      "createdAt": "2021-03-10T17:01:46+00:00",
-      "updatedAt": "2021-03-10T17:01:46+00:00"
+      "createdAt": "2021-03-10T17:01:46+00:00"
     }
     """
     # Then the response status code should be 201

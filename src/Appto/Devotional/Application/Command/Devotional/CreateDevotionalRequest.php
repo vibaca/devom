@@ -20,7 +20,6 @@ class CreateDevotionalRequest implements Command
     private $publisherId;
     private $topics;
     private $createdAt;
-    private $updatedAt;
 
     /**
      * @var null|TopicView[] $topics
@@ -35,8 +34,7 @@ class CreateDevotionalRequest implements Command
         string $publisherId,
         PassageView $passage,
         ?array $topics,
-        ?string $createdAt,
-        ?string $updatedAt
+        ?string $createdAt
     ) {
         $this->devotionalId = $devotionalId;
         $this->title = $title;
@@ -48,7 +46,6 @@ class CreateDevotionalRequest implements Command
         $this->publisherId = $publisherId;
         $this->topics = $topics;
         $this->createdAt = $createdAt;
-        $this->updatedAt = $updatedAt;
     }
 
     public function devotionalId(): string
@@ -102,10 +99,5 @@ class CreateDevotionalRequest implements Command
     public function createdAt(): ?string
     {
         return $this->createdAt;
-    }
-
-    public function updatedAt(): ?string
-    {
-        return $this->updatedAt;
     }
 }

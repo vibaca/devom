@@ -31,20 +31,15 @@ class Devotional extends AggregateRoot
         DevotionalId $id,
         Title $title,
         Content $content,
-        ?string $bibleReading,
+        ?BibleReference $bibleReading,
         ?Url $audioUrl,
         AuthorId $authorId,
         PublisherId $publisherId,
         Passage $passage,
         ?array $topics,
-        ?DateTime $createdAt = null,
-        ?DateTime $updatedAt = null
+        ?DateTime $createdAt = null
     ) {
         $createdAt = $createdAt ?? DateTime::now();
-        $updatedAt = $updatedAt ?? DateTime::now();
-        if ($updatedAt->lowerThan($createdAt)) {
-            throw new InvalidUpdatedDateException($updatedAt, $createdAt);
-        }
 
         $this->record(new DevotionalCreated(
             $id,
@@ -57,8 +52,7 @@ class Devotional extends AggregateRoot
             $passage,
             $topics,
             DevotionalStatus::created(),
-            $createdAt,
-            $updatedAt,
+            $createdAt
         ));
     }
 
@@ -74,11 +68,11 @@ class Devotional extends AggregateRoot
         $this->passage = $event->passage();
         $this->status = $event->status();
         $this->createdAt = $event->createdAt();
-        $this->updatedAt = $event->updatedAt();
+        $this->updatedAt = $event->createdAt();
 
         $this->topics = [];
         array_map(function (TopicId $topicId) {
-                $this->addTopic($topicId);
+            $this->topics[$topicId->value()] = $topicId;
         },
             $event->topics());
     }
@@ -89,7 +83,7 @@ class Devotional extends AggregateRoot
             return;
         }
         $this->topics[$topicId->value()] = $topicId;
-
+        $this->updateDate();
         //WIP: record TopicAdded
     }
 
@@ -122,6 +116,15 @@ class Devotional extends AggregateRoot
             return;
         }
         $this->content = $content;
+        $this->updateDate();
+    }
+
+    public function changeBibleReading(BibleReference $reference): void
+    {
+        if ($this->bibleReading() && $this->bibleReading()->equals($reference)) {
+            return;
+        }
+        $this->bibleReading = $reference;
         $this->updateDate();
     }
 
@@ -171,8 +174,11 @@ class Devotional extends AggregateRoot
             $topics
         );
 
-        if ($this->audioUrl instanceof Nullable && $this->audioUrl->isNull()) {
+        if ($this->audioUrl instanceof Nullable && $this->audioUrl()->isNull()) {
             $this->audioUrl = null;
+        }
+        if ($this->bibleReading instanceof Nullable && $this->bibleReading()->isNull()) {
+            $this->bibleReading = null;
         }
     }
 
@@ -206,7 +212,7 @@ class Devotional extends AggregateRoot
         return $this->content;
     }
 
-    public function bibleReading(): ?string
+    public function bibleReading(): ?BibleReference
     {
         return $this->bibleReading;
     }

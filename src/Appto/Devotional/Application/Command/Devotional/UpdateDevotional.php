@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Appto\Devotional\Application\Command\Devotional;
 
 use Appto\Common\Application\Command\CommandHandler;
+use Appto\Devotional\Domain\Devotional\BibleReference;
 use Appto\Devotional\Domain\Devotional\Content;
 use Appto\Devotional\Domain\Devotional\DevotionalRepository;
 use Appto\Devotional\Domain\Devotional\Passage;
@@ -35,6 +36,9 @@ class UpdateDevotional implements CommandHandler
         }
         $devotional->changePassage(new Passage($command->passage()->text(), $command->passage()->reference()));
         $devotional->changeContent(new Content($command->content()));
+        if ($command->bibleReading()) {
+            $devotional->changeBibleReading(new BibleReference($command->bibleReading()));
+        }
 
         $this->devotionalRepository->save($devotional);
     }

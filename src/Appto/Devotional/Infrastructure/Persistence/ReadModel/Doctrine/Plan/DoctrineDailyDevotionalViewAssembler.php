@@ -10,10 +10,11 @@ use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Plan\DailyDevotionalView;
 use Appto\Devotional\View\Plan\DailyDevotionalViewAssembler;
 use Appto\Devotional\View\Devotional\PassageView;
+use stdClass;
 
 class DoctrineDailyDevotionalViewAssembler implements DailyDevotionalViewAssembler
 {
-    public function assemble(\stdClass $dailyDevotional): DailyDevotionalView
+    public function assemble(stdClass $dailyDevotional): DailyDevotionalView
     {
         return new DailyDevotionalView(
             new DevotionalView(
@@ -21,7 +22,7 @@ class DoctrineDailyDevotionalViewAssembler implements DailyDevotionalViewAssembl
                 $dailyDevotional->title,
                 new PassageView($dailyDevotional->passageText, $dailyDevotional->passageReference),
                 $dailyDevotional->content,
-                $dailyDevotional->bibleReading,
+                $dailyDevotional->bibleReading ? $dailyDevotional->bibleReading : null,
                 $dailyDevotional->audioUrl ? $dailyDevotional->audioUrl : null,
                 $this->assembleTopicIds(json_decode($dailyDevotional->topics)),
                 (int)$dailyDevotional->status,

@@ -20,8 +20,7 @@ Feature: Add Topic
       "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "topics": [],
-      "createdAt": "2021-03-10T17:01:46+00:00",
-      "updatedAt": "2021-03-10T17:01:46+00:00"
+      "createdAt": "2021-03-10T17:01:46+00:00"
     }
     """
 
@@ -36,7 +35,7 @@ Feature: Add Topic
     """
     Then the response status code should be 201
     When I send a GET request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498"
-    Then the response content should be:
+    Then the response content contains:
     """
     {
       "id": "d90ee3c1-1ea8-48c7-a835-081704729498",
@@ -54,8 +53,7 @@ Feature: Add Topic
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
       ],
       "status": 100,
-      "createdAt": "2021-03-10T17:01:46+00:00",
-      "updatedAt": "2021-03-10T17:01:46+00:00"
+      "createdAt": "2021-03-10T17:01:46+00:00"
     }
     """
 
@@ -69,7 +67,7 @@ Feature: Add Topic
     """
     Then the response status code should be 201
     When I send a GET request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498"
-    Then the response content should be:
+    Then the response content contains:
     """
     {
       "id": "d90ee3c1-1ea8-48c7-a835-081704729498",
@@ -87,8 +85,7 @@ Feature: Add Topic
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
       ],
       "status": 100,
-      "createdAt": "2021-03-10T17:01:46+00:00",
-      "updatedAt": "2021-03-10T17:01:46+00:00"
+      "createdAt": "2021-03-10T17:01:46+00:00"
     }
     """
 
@@ -101,7 +98,7 @@ Feature: Add Topic
     """
     Then the response status code should be 201
     When I send a GET request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498"
-    Then the response content should be:
+    Then the response content contains:
     """
     {
       "id": "d90ee3c1-1ea8-48c7-a835-081704729498",
@@ -120,8 +117,7 @@ Feature: Add Topic
         "4fa85f64-5717-4562-b3fc-2c963f66afa6"
       ],
       "status": 100,
-      "createdAt": "2021-03-10T17:01:46+00:00",
-      "updatedAt": "2021-03-10T17:01:46+00:00"
+      "createdAt": "2021-03-10T17:01:46+00:00"
     }
     """
 
