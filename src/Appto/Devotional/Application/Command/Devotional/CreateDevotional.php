@@ -48,7 +48,6 @@ class CreateDevotional implements CommandHandler
                 }, $command->topics())
                 : [],
             $command->createdAt() ? DateTime::fromString($command->createdAt()) : null,
-            $command->updatedAt() ? DateTime::fromString($command->updatedAt()) : null
         );
 
         $this->uniqueDevotionalValidator->validate($devotional);

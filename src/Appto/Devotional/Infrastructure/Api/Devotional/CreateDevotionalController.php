@@ -73,7 +73,6 @@ class CreateDevotionalController extends BaseController
             new PassageView($body->passage->text, $body->passage->reference),
             $body->topics ??  null,
             $body->createdAt ?? null,
-            $body->updatedAt ?? null
         ));
 
         return new Response(null, Response::HTTP_CREATED);
@@ -93,7 +92,6 @@ class CreateDevotionalController extends BaseController
                 'publisherId' => new Assert\Required([new Assert\Uuid(), new Assert\NotBlank()]),
                 'topics' => new Assert\Optional([new Assert\Type(['type' => 'array'])]),
                 'createdAt' => new Assert\Optional([new Assert\Type(['type' => 'string'])]),
-                'updatedAt' => new Assert\Optional([new Assert\Type(['type' => 'string'])]),
             ]
         );
     }

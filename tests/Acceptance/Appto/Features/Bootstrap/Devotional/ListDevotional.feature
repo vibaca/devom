@@ -22,8 +22,7 @@ Feature: List devotionals
       "topics": [
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
       ],
-      "createdAt": "2021-03-10T17:01:46+00:00",
-      "updatedAt": "2021-03-10T17:01:46+00:00"
+      "createdAt": "2021-03-10T17:01:46+00:00"
     }
     """
     Given I send a POST request to "/devotionals" with body:
@@ -43,8 +42,7 @@ Feature: List devotionals
       "topics": [
         "3fa85f64-5717-4562-b3fc-2c963f66afa6"
       ],
-      "createdAt": "2021-03-10T17:01:46+00:00",
-      "updatedAt": "2021-03-10T17:01:46+00:00"
+      "createdAt": "2021-03-10T17:01:46+00:00"
     }
     """
     Given I send a POST request to "/devotionals" with body:
@@ -65,8 +63,7 @@ Feature: List devotionals
         "8fa85f64-5717-4562-b3fc-2c963f66afa6",
         "8da85f64-5717-4562-b3fc-2c963f66afa6"
       ],
-      "createdAt": "2021-03-10T17:01:46+00:00",
-      "updatedAt": "2021-03-10T17:01:46+00:00"
+      "createdAt": "2021-03-10T17:01:46+00:00"
     }
     """
 

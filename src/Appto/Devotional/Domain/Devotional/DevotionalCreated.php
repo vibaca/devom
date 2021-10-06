@@ -23,7 +23,6 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
     private $topics;
     private $status;
     private $createdAt;
-    private $updatedAt;
 
     public function __construct(
         DevotionalId $id,
@@ -36,8 +35,7 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
         Passage $passage,
         ?array $topics,
         DevotionalStatus $status,
-        DateTime $createdAt,
-        DateTime $updatedAt
+        DateTime $createdAt
     ) {
         $this->id = $id;
         $this->title = $title;
@@ -50,7 +48,6 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
         $this->topics = $topics;
         $this->status = $status;
         $this->createdAt = $createdAt;
-        $this->updatedAt = $updatedAt;
 
         parent::__construct();
     }
@@ -75,7 +72,6 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             'topics',
             'status',
             'createdAt',
-            'updatedAt',
         ];
         if (!empty(array_diff($fields, array_keys($data)))) {
             throw new \InvalidArgumentException();
@@ -103,7 +99,6 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             $topics,
             new DevotionalStatus($data['status']),
             DateTime::fromString($data['createAt']),
-            DateTime::fromString($data['updatedAt']),
         );
     }
 
@@ -126,7 +121,6 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
             'topics' => $topics,
             'status' => $this->status()->value(),
             'createdAt' => $this->createdAt()->toString(),
-            'updatedAt' => $this->updatedAt()->toString(),
         ];
     }
 
@@ -183,10 +177,5 @@ class DevotionalCreated extends DevotionalEvent implements Serializable
     public function createdAt(): DateTime
     {
         return $this->createdAt;
-    }
-
-    public function updatedAt(): DateTime
-    {
-        return $this->updatedAt;
     }
 }

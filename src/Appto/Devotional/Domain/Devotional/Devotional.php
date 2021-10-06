@@ -37,14 +37,9 @@ class Devotional extends AggregateRoot
         PublisherId $publisherId,
         Passage $passage,
         ?array $topics,
-        ?DateTime $createdAt = null,
-        ?DateTime $updatedAt = null
+        ?DateTime $createdAt = null
     ) {
         $createdAt = $createdAt ?? DateTime::now();
-        $updatedAt = $updatedAt ?? DateTime::now();
-        if ($updatedAt->lowerThan($createdAt)) {
-            throw new InvalidUpdatedDateException($updatedAt, $createdAt);
-        }
 
         $this->record(new DevotionalCreated(
             $id,
@@ -57,8 +52,7 @@ class Devotional extends AggregateRoot
             $passage,
             $topics,
             DevotionalStatus::created(),
-            $createdAt,
-            $updatedAt,
+            $createdAt
         ));
     }
 
@@ -74,11 +68,11 @@ class Devotional extends AggregateRoot
         $this->passage = $event->passage();
         $this->status = $event->status();
         $this->createdAt = $event->createdAt();
-        $this->updatedAt = $event->updatedAt();
+        $this->updatedAt = $event->createdAt();
 
         $this->topics = [];
         array_map(function (TopicId $topicId) {
-                $this->addTopic($topicId);
+            $this->topics[$topicId->value()] = $topicId;
         },
             $event->topics());
     }
@@ -89,7 +83,7 @@ class Devotional extends AggregateRoot
             return;
         }
         $this->topics[$topicId->value()] = $topicId;
-
+        $this->updateDate();
         //WIP: record TopicAdded
     }
 
