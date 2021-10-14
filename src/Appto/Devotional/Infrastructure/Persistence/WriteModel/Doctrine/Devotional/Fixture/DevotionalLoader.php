@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Devotional\Fixture;
 
+use Appto\Devotional\Domain\Devotional\BibleReference;
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalId;
 use Appto\Devotional\Domain\Devotional\Title;
@@ -39,7 +40,7 @@ class DevotionalLoader extends FixtureLoader
                 new DevotionalId($id),
                 new Title($data['title'] . " (fixture)"),
                 new Content($data['content']),
-                $data['bibleReading'],
+                $data['bibleReading'] ? new BibleReference($data['bibleReading']) : null,
                 $data['audioUrl'] ? new Url($data['audioUrl']) : null,
                 new AuthorId($data['authorId']),
                 new PublisherId($data['publisherId']),
