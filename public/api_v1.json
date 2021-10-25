@@ -299,7 +299,7 @@
                                 "schema": {
                                     "type": "array",
                                     "items": {
-                                        "$ref": "#/components/schemas/DevotionalView"
+                                        "$ref": "#/components/schemas/SearchDevotionalView"
                                     }
                                 }
                             }
@@ -942,8 +942,7 @@
                 "title": "SearchDevotional model",
                 "description": "SearchDevotional model",
                 "required": [
-                    "devotionalId",
-                    "plans"
+                    "devotional"
                 ],
                 "properties": {
                     "devotional": {
@@ -952,7 +951,7 @@
                     "plans": {
                         "type": "array",
                         "items": {
-                            "ref": null
+                            "$ref": "#/components/schemas/PlanView"
                         }
                     }
                 },
