@@ -11,7 +11,7 @@ use Appto\Devotional\View\Devotional\DevotionalView;
  * @OA\Schema(
  *     title="SearchDevotional model",
  *     description="SearchDevotional model",
- *     required={"devotionalId", "plans"},
+ *     required={"devotional"},
  *     @OA\Xml(
  *         name="SearchDevotionalView"
  *     )
@@ -27,7 +27,7 @@ class SearchDevotionalView implements View
 
     /**
      * @OA\Property()
-     * @var array|PlanView[]
+     * @var PlanView[]
      */
     public $plans;
 
@@ -44,6 +44,9 @@ class SearchDevotionalView implements View
         return $this->devotional;
     }
 
+    /**
+     * @return PlanView[]
+     */
     public function plans(): array
     {
         return $this->plans;

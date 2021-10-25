@@ -24,8 +24,8 @@ class ElasticDevotionalViewAssembler implements DevotionalViewAssembler
             100,
             $devotional['author'],
             $devotional['publisher'],
-            $devotional['createdAt'],
-            $devotional['updatedAt']
+            $devotional['createdAt'] ?? null,
+            $devotional['updatedAt'] ?? null
         );
     }
 }

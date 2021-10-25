@@ -4,26 +4,29 @@ declare(strict_types=1);
 
 namespace Appto\Devotional\Infrastructure\UI\CLI;
 
+use Appto\Devotional\Application\Query\Devotional\ListDevotional;
+use Appto\Devotional\Application\Query\Devotional\ListDevotionalRequest;
+use Appto\Devotional\Application\Query\Plan\FindPlan;
+use Appto\Devotional\Application\Query\Plan\FindPlanRequest;
+use Appto\Devotional\Domain\Plan\DevotionalId;
+use Appto\Devotional\Domain\Plan\YearlyPlan;
+use Appto\Devotional\View\Devotional\DevotionalView;
+use Appto\Devotional\View\Plan\YearlyPlanViewAssembler;
 use Elasticsearch\Client;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use Appto\Devotional\Application\Query\Plan\ListYearlyPlan;
-use Appto\Devotional\Application\Query\Plan\ListYearlyPlanRequest;
-use Appto\Devotional\View\Plan\YearlyPlanView;
-use Appto\Devotional\Application\Query\Plan\GetDailyDevotionals;
-use Appto\Devotional\Application\Query\Plan\GetDailyDevotionalsRequest;
 
 class FeedDevotionalsCommand extends Command
 {
     protected static $defaultName = 'app:feed:devotionals';
 
     private $client;
-    private $listYearlyPlan;
-    private $listDailyDevotionals;
+    private $findPlan;
+    private $listDevotionals;
+    private $planViewAssembler;
+    private $plans;
 
     /**
      * @var array
@@ -32,13 +35,15 @@ class FeedDevotionalsCommand extends Command
 
     public function __construct(
         Client $client,
-        ListYearlyPlan $listYearlyPlan,
-        GetDailyDevotionals $listDailyDevotionals,
+        FindPlan $findPlan,
+        ListDevotional $listDevotionals,
+        YearlyPlanViewAssembler $planViewAssembler,
         array $indexDefinition = ['index' => 'devotionals']
     ) {
         $this->client = $client;
-        $this->listYearlyPlan = $listYearlyPlan;
-        $this->listDailyDevotionals = $listDailyDevotionals;
+        $this->findPlan = $findPlan;
+        $this->listDevotionals = $listDevotionals;
+        $this->planViewAssembler = $planViewAssembler;
         $this->indexDefinition = $indexDefinition;
         parent::__construct(null);
     }
@@ -64,7 +69,7 @@ class FeedDevotionalsCommand extends Command
         $this->createIndex();
 
         $io->note('FEEDING INDEX....');
-        $this->feedData();
+        $this->feed();
 
         $io->success('FEEDING DONE');
 
@@ -74,42 +79,47 @@ class FeedDevotionalsCommand extends Command
     /**
      * Parse csv and feed the data to Elasticsearch.
      */
-    private function feedData(): void
+    private function feed(): void
     {
-        $plans = ($this->listYearlyPlan)(new ListYearlyPlanRequest());
+        $devotionals = ($this->listDevotionals)(new ListDevotionalRequest());
+        $this->plans = ($this->findPlan)(new FindPlanRequest());
 
-        foreach ($plans as $key => $plan) {
-            $this->indexDevotionals($plan);
+        foreach ($devotionals as $devotional) {
+            $this->indexDevotional($devotional);
         }
     }
 
-    private function indexDevotionals(YearlyPlanView $plan): void
+    private function indexDevotional(DevotionalView $devotional): void
     {
-        $dailyDevotionals = ($this->listDailyDevotionals)(new GetDailyDevotionalsRequest($plan->id));
 
-        foreach ($dailyDevotionals as $key => $dailyDevotional) {
-            $devotional = $dailyDevotional->devotional;
+        $data = [
+            'title' => $devotional->title,
+            'plan' => [],
+            'plans' => [],
+            'content' => $devotional->content,
+            'passage_text' => $devotional->passage->text,
+            'passage_reference' => $devotional->passage->reference,
+            'bible_reading' => $devotional->bibleReading,
+            'author' => 'Margarita Burt',
+            'publisher' => 'David y Margarita Burt',
+        ];
 
-            $doc = array_merge(
-                $this->indexDefinition,
-                [
-                    'id' => $devotional->id,
-                    'body' => [
-                        'title' => $devotional->title,
-                        'plan' => $plan->title,
-                        'plans' => [$plan],
-                        'content' => $devotional->content,
-                        'passage_text' => $devotional->passage->text,
-                        'passage_reference' => $devotional->passage->reference,
-                        'bible_reading' => $devotional->bibleReading,
-                        'author' => 'Margarita Burt',
-                        'publisher' => 'David y Margarita Burt',
-                    ]
-                ]
-            );
-
-            $this->client->index($doc);
+        /** @var YearlyPlan $plan */
+        foreach ($this->plans as $plan) {
+            if ($plan->dailyDevotional(new DevotionalId($devotional->id()))) {
+                $data['plan'][] = $plan->title()->toString();
+                $data['plans'][] = $this->planViewAssembler->assemble($plan);
+            }
         }
+
+        $doc = array_merge(
+            $this->indexDefinition,
+            [
+                'id' => $devotional->id,
+                'body' => $data,
+            ]
+        );
+        $this->client->index($doc);
     }
 
     /**
@@ -133,8 +143,8 @@ class FeedDevotionalsCommand extends Command
                                 "analyzer" => [
                                     "autocomplete" => [
                                         "tokenizer" => "autocomplete",
-                                        "filter" => ["lowercase"]
-                                    ]
+                                        "filter" => ["lowercase"],
+                                    ],
                                 ],
                                 "tokenizer" => [
                                     "autocomplete" => [
@@ -143,28 +153,28 @@ class FeedDevotionalsCommand extends Command
                                         "max_gram" => 20,
                                         "token_chars" => [
                                             "letter",
-                                            "digit"
-                                        ]
-                                    ]
-                                ]
-                            ]
+                                            "digit",
+                                        ],
+                                    ],
+                                ],
+                            ],
                         ],
                         "mappings" => [
                             "properties" => [
                                 "title" => [
                                     "type" => "text",
                                     "analyzer" => "autocomplete",
-                                    "search_analyzer" => "standard"
+                                    "search_analyzer" => "standard",
                                 ],
                                 "content" => [
                                     "type" => "text",
                                     "analyzer" => "autocomplete",
-                                    "search_analyzer" => "standard"
+                                    "search_analyzer" => "standard",
                                 ],
                                 "passage_text" => [
                                     "type" => "text",
                                     "analyzer" => "autocomplete",
-                                    "search_analyzer" => "standard"
+                                    "search_analyzer" => "standard",
                                 ],
                                 "passage_reference" => [
                                     "type" => "keyword",
@@ -179,21 +189,21 @@ class FeedDevotionalsCommand extends Command
                                 "plan" => [
                                     "type" => "text",
                                     "analyzer" => "autocomplete",
-                                    "search_analyzer" => "standard"
+                                    "search_analyzer" => "standard",
                                 ],
                                 "author" => [
                                     "type" => "text",
                                     "analyzer" => "autocomplete",
-                                    "search_analyzer" => "standard"
+                                    "search_analyzer" => "standard",
                                 ],
                                 "publisher" => [
                                     "type" => "text",
                                     "analyzer" => "autocomplete",
-                                    "search_analyzer" => "standard"
-                                ]
-                            ]
-                        ]
-                    ]
+                                    "search_analyzer" => "standard",
+                                ],
+                            ],
+                        ],
+                    ],
                 ]
             )
         );

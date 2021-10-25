@@ -92,7 +92,7 @@ class YearlyPlan
         throw new CannotRemoveDevotionalDoesNotTheLastException($devotionalId);
     }
 
-    private function dailyDevotional(DevotionalId $devotionalId): ?DailyDevotional
+    public function dailyDevotional(DevotionalId $devotionalId): ?DailyDevotional
     {
         return $this->dailyDevotionals[$devotionalId->toString()] ?? null;
     }
