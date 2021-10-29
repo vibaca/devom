@@ -6,11 +6,8 @@
                 <embedded name="devotionalId" class="Appto\Devotional\Domain\Plan\DevotionalId" use-column-prefix="false"/>
                 <embedded name="day" class="Appto\Devotional\Domain\Plan\Day" use-column-prefix="false"/>
 
-<!--                <id name="entityId" type="guid" >-->
-<!--                        <generator strategy="UUID"/>-->
-<!--                </id>-->
-                <id name="entityId" type="integer" >
-                        <generator strategy="AUTO"/>
+                <id name="entityId" type="guid" >
+                        <generator strategy="UUID"/>
                 </id>
         </entity>
 </doctrine-mapping>
