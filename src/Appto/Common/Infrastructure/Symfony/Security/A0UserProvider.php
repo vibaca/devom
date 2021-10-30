@@ -4,8 +4,6 @@ namespace Appto\Common\Infrastructure\Symfony\Security;
 
 use Auth0\JWTAuthBundle\Security\Auth0Service;
 use Auth0\JWTAuthBundle\Security\Core\JWTUserProviderInterface;
-use Symfony\Component\Intl\Exception\NotImplementedException;
-use Symfony\Component\Security\Core\User\UserProviderInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 
@@ -36,7 +34,8 @@ class A0UserProvider implements JWTUserProviderInterface
     }
     public function loadUserByUsername($username)
     {
-        throw new NotImplementedException('method not implemented');
+        return new A0User(null, []);
+//        throw new NotImplementedException('method not implemented');
     }
     public function getAnonymousUser()
     {
