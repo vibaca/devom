@@ -7,6 +7,7 @@ namespace Appto\Taxonomy\Infrastructure\Persistence\Doctrine\Category\Entity;
 use Appto\Taxonomy\Domain\Category\Category;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
+use Doctrine\ORM\UnitOfWork;
 
 class CategoryEntityRepository extends ServiceEntityRepository
 {
@@ -22,5 +23,10 @@ class CategoryEntityRepository extends ServiceEntityRepository
     {
         $this->getEntityManager()->persist($category);
         $this->getEntityManager()->flush($category);
+    }
+
+    public function isNew(Category $category): bool
+    {
+        return UnitOfWork::STATE_DETACHED == $this->getEntityManager()->getUnitOfWork()->getEntityState($category);
     }
 }

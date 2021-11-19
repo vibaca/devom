@@ -25,7 +25,7 @@ class UpdateDevotionalController extends BaseController
      * @Route(
      *     "/{id}",
      *     methods={"PUT"},
-     *     name="update_devotional"
+     *     name="update"
      * )
      *
      * @OA\Put(

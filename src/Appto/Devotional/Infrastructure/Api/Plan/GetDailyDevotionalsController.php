@@ -22,7 +22,7 @@ class GetDailyDevotionalsController
      * @Route(
      *     "/{id}/devotionals",
      *     methods={"GET"},
-     *     name="get_yearly_plan_daily_devotionals"
+     *     name="get_daily_devotionals"
      * )
      *
      * @OA\Get(

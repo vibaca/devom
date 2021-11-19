@@ -22,7 +22,7 @@ class RemoveDailyDevotionalController
      * @Route(
      *     "/{id}/devotionals/{devotionalId}",
      *     methods={"DELETE"},
-     *     name="RemoveDailyDevotional"
+     *     name="remove_daily_devotional"
      * )
      *
      * @OA\Delete(
