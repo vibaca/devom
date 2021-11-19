@@ -735,6 +735,52 @@
                         "description": "Not found"
                     }
                 }
+            },
+            "put": {
+                "tags": [
+                    "Taxonomy"
+                ],
+                "summary": "Update Category",
+                "description": "Update Category",
+                "operationId": "updateCategory",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of Category",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "request": "Category",
+                    "description": "Category object",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CategoryView"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success - No Content"
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not found"
+                    },
+                    "409": {
+                        "description": "Conflict"
+                    }
+                }
             }
         }
     },

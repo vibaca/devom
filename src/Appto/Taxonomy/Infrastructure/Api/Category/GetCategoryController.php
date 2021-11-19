@@ -22,7 +22,7 @@ class GetCategoryController
      * @Route(
      *     "/{id}",
      *     methods={"GET"},
-     *     name="get_one"
+     *     name="get"
      * )
      *
      * @OA\Get(

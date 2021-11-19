@@ -23,7 +23,7 @@ class RemoveDevotionalController extends AbstractController
      * @Route(
      *     "/{id}",
      *     methods={"DELETE"},
-     *     name="RemoveDevotional"
+     *     name="remove"
      * )
      *
      * @OA\Delete(

@@ -21,13 +21,16 @@ class DoctrineUniqueCategoryValidator implements UniqueCategoryValidator
     public function validate(Category $category): void
     {
         $qb = $this->repository->createQueryBuilder('c');
-        $qb->where('c.id.value = :categoryId')
-            ->orWhere(
-                $qb->expr()->eq('c.title.value', ':title'),
-            )
-            ->setParameter('categoryId', $category->id()->toString())
-            ->setParameter('title', $category->title()->toString())
-        ;
+
+        if ($this->repository->isNew($category)) {
+            $qb->where('c.id.value = :categoryId')
+                ->orWhere('c.title.value = :title');
+        } else {
+            $qb->where('c.id.value != :categoryId')
+                ->andWhere('c.title.value = :title');
+        }
+        $qb->setParameter('categoryId', $category->id()->toString())
+            ->setParameter('title', $category->title()->toString());
 
         $query = $qb->getQuery();
         /** @var Category $find */

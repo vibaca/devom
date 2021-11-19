@@ -22,7 +22,7 @@ class RemoveYearlyPlanController
      * @Route(
      *     "/{id}",
      *     methods={"DELETE"},
-     *     name="RemoveYearlyPlan"
+     *     name="remove"
      * )
      *
      * @OA\Delete(

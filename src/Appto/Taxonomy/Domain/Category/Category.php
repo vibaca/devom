@@ -37,6 +37,30 @@ class Category
         $this->subCategories->set($id, $subcategory);
     }
 
+    public function changeTitle(Title $title): void
+    {
+        if ($this->title->equals($title)) {
+            return;
+        }
+        $this->title = $title;
+    }
+
+    public function changeDescription(string $description): void
+    {
+        if ($this->description == $description) {
+            return;
+        }
+        $this->description = $description;
+    }
+
+    public function changePosition(NaturalNumber $position): void
+    {
+        if ($this->position->equals($position)) {
+            return;
+        }
+        $this->position = $position;
+    }
+
     public function id(): CategoryId
     {
         return $this->id;
