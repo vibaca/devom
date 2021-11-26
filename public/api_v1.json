@@ -615,6 +615,40 @@
                     }
                 }
             },
+            "put": {
+                "tags": [
+                    "YearlyPlan"
+                ],
+                "summary": "Update YearlyPlan",
+                "description": "Update YearlyPlan",
+                "operationId": "UpdateYearlyPlan",
+                "requestBody": {
+                    "request": "YearlyPlan",
+                    "description": "YearlyPlan object",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/YearlyPlanView"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    },
+                    "400": {
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "description": "Resource Not found"
+                    },
+                    "409": {
+                        "description": "Conflict"
+                    }
+                }
+            },
             "delete": {
                 "tags": [
                     "YearlyPlan"

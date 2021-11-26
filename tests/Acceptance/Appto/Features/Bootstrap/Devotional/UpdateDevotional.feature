@@ -113,10 +113,10 @@ Feature: Update Devotional
 
 
   Scenario Outline: With invalid values
-    When I send a POST request to "/devotionals" with body:
+    When I send a PUT request to "/devotionals/<id>" with body:
     """
     {
-      "id": <id>,
+      "id": "<id>",
       "title": <title>,
       "passage": {
           "text": <passage_text>,
@@ -136,14 +136,12 @@ Feature: Update Devotional
       | 0                                     | "title" | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
       | true                                  | "title" | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
       | null                                  | "title" | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
-      | ""                                    | "title" | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
-      |                                       | "title" | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
-      | "01ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| null    | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
-      | "02ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| 2.79    | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
-      | "03ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| false   | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
-      | "04ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| true    | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
-      | "05ee1f66-a940-4ff6-ad54-45cf09fe6a2b"|         | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
-      | "06ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "title" | "passage"    | "reference"       | "...."  | null          | null      |         | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
-      | "07ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "title" | "passage"    | "reference"       | "...."  | null          | null      | true    | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
-      | "08ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "title" | "passage"    | "reference"       | "...."  | null          | null      | 10      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
-      | "09ee1f66-a940-4ff6-ad54-45cf09fe6a2b"| "title" | "passage"    | "reference"       | "...."  | null          | null      |         | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
+      | 01ee1f66-a940-4ff6-ad54-45cf09fe6a2b  | null    | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
+      | 02ee1f66-a940-4ff6-ad54-45cf09fe6a2b  | 2.79    | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
+      | 03ee1f66-a940-4ff6-ad54-45cf09fe6a2b  | false   | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
+      | 04ee1f66-a940-4ff6-ad54-45cf09fe6a2b  | true    | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
+      | 05ee1f66-a940-4ff6-ad54-45cf09fe6a2b  |         | "passage"    | "reference"       | "...."  | null          | null      | []      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
+      | 06ee1f66-a940-4ff6-ad54-45cf09fe6a2b  | "title" | "passage"    | "reference"       | "...."  | null          | null      |         | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
+      | 07ee1f66-a940-4ff6-ad54-45cf09fe6a2b  | "title" | "passage"    | "reference"       | "...."  | null          | null      | true    | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
+      | 08ee1f66-a940-4ff6-ad54-45cf09fe6a2b  | "title" | "passage"    | "reference"       | "...."  | null          | null      | 10      | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |
+      | 09ee1f66-a940-4ff6-ad54-45cf09fe6a2b  | "title" | "passage"    | "reference"       | "...."  | null          | null      |         | "bd1a1c79-1cb4-47fd-8909-f94f4a48965f" | "cd31d6e5-4b7d-4051-8e9a-1ef9e56e32c6" |

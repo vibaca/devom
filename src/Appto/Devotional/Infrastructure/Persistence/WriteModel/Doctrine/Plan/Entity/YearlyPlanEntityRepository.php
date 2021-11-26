@@ -7,6 +7,7 @@ namespace Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\Plan\E
 use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
+use Doctrine\ORM\UnitOfWork;
 
 class YearlyPlanEntityRepository extends ServiceEntityRepository
 {
@@ -28,5 +29,10 @@ class YearlyPlanEntityRepository extends ServiceEntityRepository
     {
         $this->getEntityManager()->remove($yearlyPlan);
         $this->getEntityManager()->flush($yearlyPlan);
+    }
+
+    public function isNew(YearlyPlan $plan): bool
+    {
+        return UnitOfWork::STATE_DETACHED == $this->getEntityManager()->getUnitOfWork()->getEntityState($plan);
     }
 }

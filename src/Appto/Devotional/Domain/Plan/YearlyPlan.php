@@ -111,6 +111,38 @@ class YearlyPlan
         }
     }
 
+    public function changeTitle(Title $title): void
+    {
+        if ($this->title->equals($title)) {
+            return;
+        }
+        $this->title = $title;
+    }
+
+    public function changeDescription(string $description): void
+    {
+        if ($this->description == $description) {
+            return;
+        }
+        $this->description = $description;
+    }
+
+    public function changeTopic(TopicId $topicId): void
+    {
+        if ($this->topicId->equals($topicId)) {
+            return;
+        }
+        $this->topicId = $topicId;
+    }
+
+    public function changeCoverPhotoUrl(Url $coverPhotoUrl): void
+    {
+        if ($this->coverPhotoUrl() && $this->coverPhotoUrl()->equals($coverPhotoUrl)) {
+            return;
+        }
+        $this->coverPhotoUrl = $coverPhotoUrl;
+    }
+
     public function id(): PlanId
     {
         return $this->id;
