@@ -1,4 +1,4 @@
-@plan @get-yearly-plan
+@plan @get-plan
 Feature: Get YearlyPlan
   In order to get YearlyPlan on the platform
   As a reader

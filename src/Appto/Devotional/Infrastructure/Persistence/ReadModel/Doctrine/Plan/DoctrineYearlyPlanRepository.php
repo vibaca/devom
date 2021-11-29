@@ -8,6 +8,8 @@ use Appto\Common\Domain\Criteria\SearchCriteria;
 use Appto\Devotional\Domain\Plan\YearlyPlan;
 use Appto\Devotional\Domain\Plan\PlanNotFoundException;
 use Appto\Devotional\View\Plan\DailyDevotionalView;
+use Appto\Devotional\View\Plan\SummaryPlanView;
+use Appto\Devotional\View\Plan\SummaryPlanViewAssembler;
 use Appto\Devotional\View\Plan\YearlyPlanView;
 use Appto\Devotional\View\Plan\YearlyPlanViewAssembler;
 use Appto\Devotional\View\Plan\DailyDevotionalViewAssembler;
@@ -19,15 +21,18 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
     private $repository;
     private $yearlyPlanViewAssembler;
     private $dailyDevotionalViewAssembler;
+    private $summaryPlanViewAssembler;
 
     public function __construct(
         DoctrineYearlyPlanViewRepository $doctrineRepository,
         YearlyPlanViewAssembler $yearlyPlanViewAssembler,
-        DailyDevotionalViewAssembler $dailyDevotionalViewAssembler
+        DailyDevotionalViewAssembler $dailyDevotionalViewAssembler,
+        SummaryPlanViewAssembler $summaryPlanViewAssembler
     ) {
         $this->repository = $doctrineRepository;
         $this->yearlyPlanViewAssembler = $yearlyPlanViewAssembler;
         $this->dailyDevotionalViewAssembler = $dailyDevotionalViewAssembler;
+        $this->summaryPlanViewAssembler = $summaryPlanViewAssembler;
     }
 
     /**
@@ -74,6 +79,19 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
 
         return array_map(
             fn(YearlyPlan $yearlyPlan) => $this->yearlyPlanViewAssembler->assemble($yearlyPlan),
+            $plans
+        );
+    }
+
+    /**
+     * @return SummaryPlanView[]
+     */
+    public function allSummary(SearchCriteria $criteria): array
+    {
+        $plans = $this->repository->findAllByCriteria($criteria);
+
+        return array_map(
+            fn(YearlyPlan $yearlyPlan) => $this->summaryPlanViewAssembler->assemble($yearlyPlan),
             $plans
         );
     }

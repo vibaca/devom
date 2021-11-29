@@ -15,5 +15,6 @@ services:
 
     Appto\Devotional\View\Plan\YearlyPlanViewRepository: '@Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\DoctrineYearlyPlanRepository'
     Appto\Devotional\View\Plan\YearlyPlanViewAssembler: '@Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\DoctrineYearlyPlanViewAssembler'
+    Appto\Devotional\View\Plan\SummaryPlanViewAssembler: '@Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\DoctrineSummaryPlanViewAssembler'
     Appto\Devotional\View\Plan\DailyDevotionalViewAssembler: '@Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Plan\DoctrineDailyDevotionalViewAssembler'
     Appto\Devotional\View\Plan\DevotionalViewFinder: '@Appto\Devotional\Infrastructure\Persistence\ReadModel\Elastic\Plan\ElasticDevotionalViewFinder'

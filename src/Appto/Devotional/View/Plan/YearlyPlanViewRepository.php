@@ -22,4 +22,9 @@ interface YearlyPlanViewRepository
      * @return YearlyPlanView[]
      */
     public function all(SearchCriteria $criteria): array;
+
+    /**
+     * @return SummaryPlanView[]
+     */
+    public function allSummary(SearchCriteria $criteria): array;
 }
