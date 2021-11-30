@@ -675,6 +675,72 @@
                 }
             }
         },
+        "/yearly-plans/summary": {
+            "get": {
+                "tags": [
+                    "YearlyPlan"
+                ],
+                "summary": "List Summary Plans",
+                "description": "List Summary Plans",
+                "operationId": "listSummaryPlan",
+                "parameters": [
+                    {
+                        "name": "devotionalId",
+                        "in": "query",
+                        "description": "Filter by Devotional",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "authorId",
+                        "in": "query",
+                        "description": "Filter by Author",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "topicId",
+                        "in": "query",
+                        "description": "Filter by Topic",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "Filter by Status",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SummaryPlanView"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    }
+                }
+            }
+        },
         "/categories": {
             "get": {
                 "tags": [
@@ -1039,6 +1105,35 @@
                 "xml": {
                     "name": "SearchDevotionalView"
                 }
+            },
+            "SummaryPlanView": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/YearlyPlanView"
+                    },
+                    {
+                        "title": "SummaryPlan model",
+                        "description": "YearlyPlan model",
+                        "required": [
+                            "id",
+                            "title",
+                            "description",
+                            "topicId",
+                            "authorId",
+                            "publisherId",
+                            "numDevotionals"
+                        ],
+                        "properties": {
+                            "numDevotionals": {
+                                "type": "integer"
+                            }
+                        },
+                        "type": "object",
+                        "xml": {
+                            "name": "summaryPlanView"
+                        }
+                    }
+                ]
             },
             "YearlyPlanView": {
                 "title": "YearlyPlan model",
