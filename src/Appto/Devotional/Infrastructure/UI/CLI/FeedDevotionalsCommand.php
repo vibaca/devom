@@ -81,11 +81,15 @@ class FeedDevotionalsCommand extends Command
      */
     private function feed(): void
     {
-        $devotionals = ($this->listDevotionals)(new ListDevotionalRequest());
+        $limit = 100;
+        $resp = ($this->listDevotionals)(new ListDevotionalRequest($limit, 0));
         $this->plans = ($this->findPlan)(new FindPlanRequest());
-
-        foreach ($devotionals as $devotional) {
-            $this->indexDevotional($devotional);
+        $pages = ceil($resp->meta()->total() / $resp->meta()->limit());
+        for ($i = 0; $i < $pages; $i++) {
+            $resp = ($this->listDevotionals)(new ListDevotionalRequest($limit, $limit * $i));
+            foreach ($resp->items() as $devotional) {
+                $this->indexDevotional($devotional);
+            }
         }
     }
 

@@ -35,6 +35,24 @@ class ListDevotionalController extends BaseController
      *     description="List devotional",
      *     operationId="listDevotional",
      *     @OA\Parameter(
+     *          name="limit",
+     *          in="query",
+     *          description="Pagination limit",
+     *          @OA\Schema(
+     *              type="integer",
+     *              format="int"
+     *          )
+     *     ),
+     *     @OA\Parameter(
+     *          name="offset",
+     *          in="query",
+     *          description="Pagination offset",
+     *          @OA\Schema(
+     *              type="integer",
+     *              format="int"
+     *          )
+     *     ),
+     *     @OA\Parameter(
      *          name="authorId",
      *          in="query",
      *          description="Filter by Author",
@@ -64,30 +82,42 @@ class ListDevotionalController extends BaseController
      *     @OA\Response(
      *         response=200,
      *         description="Success",
-     *         @OA\JsonContent(
-     *             type="array",
-     *             @OA\Items(ref="#/components/schemas/DevotionalView")
-     *         )
+     *         @OA\JsonContent(ref="#/components/schemas/PaginatedItemsView")
      *     )
      * )
      */
     public function __invoke(Request $request, ListDevotional $listDevotional)
     {
-        $filters = $request->query->all();
+        $params = $request->query->all();
         $this->ensureValid(
-            $filters,
+            $params,
             $this->constraint()
         );
-
-        return new JsonResponse($listDevotional(new ListDevotionalRequest($filters)), Response::HTTP_OK);
+        $defaultPagination = ['limit' => 100,'offset' => 0];
+        $filters = array_diff($params, $defaultPagination);
+        $pagination = array_merge($defaultPagination, $params);
+        return new JsonResponse(
+            $listDevotional(
+                new ListDevotionalRequest(
+                    (int)$pagination['limit'],
+                    (int)$pagination['offset'],
+                    $filters
+                )
+            ),
+            Response::HTTP_OK
+        );
     }
 
     private function constraint(): Assert\Collection
     {
-        return new Assert\Collection([
-                                         'status' => new Assert\Optional([new Assert\Positive()]),
-                                         'authorId' => new Assert\Optional([new Assert\NotBlank(), new Assert\Uuid()]),
-                                         'topicId' => new Assert\Optional([new Assert\NotBlank(), new Assert\Uuid()])
-                                     ]);
+        return new Assert\Collection(
+            [
+                'limit' => new Assert\Optional([new Assert\Positive(), new Assert\Type(['type' => 'numeric'])]),
+                'offset' => new Assert\Optional([new Assert\PositiveOrZero(), new Assert\Type(['type' => 'numeric'])]),
+                'status' => new Assert\Optional([new Assert\Positive()]),
+                'authorId' => new Assert\Optional([new Assert\NotBlank(), new Assert\Uuid()]),
+                'topicId' => new Assert\Optional([new Assert\NotBlank(), new Assert\Uuid()])
+            ]
+        );
     }
 }

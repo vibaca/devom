@@ -7,8 +7,9 @@ namespace Appto\Devotional\Application\Query\Devotional;
 use Appto\Common\Application\Query\QueryHandler;
 use Appto\Common\Domain\Criteria\Filter;
 use Appto\Common\Domain\Criteria\SearchCriteria;
-use Appto\Devotional\View\Devotional\DevotionalView;
+use Appto\Common\Domain\Pagination\Pagination;
 use Appto\Devotional\View\Devotional\DevotionalViewRepository;
+use Appto\Devotional\View\Devotional\PaginatedItemsView;
 
 class ListDevotional implements QueryHandler
 {
@@ -19,12 +20,12 @@ class ListDevotional implements QueryHandler
         $this->repository = $repository;
     }
 
-    /**
-     * @return DevotionalView[]
-     */
-    public function __invoke(ListDevotionalRequest $query): array
+    public function __invoke(ListDevotionalRequest $query): PaginatedItemsView
     {
-        return $this->repository->all($this->buildSearchCriteria($query->filters()));
+        return $this->repository->search(
+            $this->buildSearchCriteria($query->filters()),
+            new Pagination($query->limit(), $query->offset())
+        );
     }
 
     private function buildSearchCriteria(array $filters): SearchCriteria
