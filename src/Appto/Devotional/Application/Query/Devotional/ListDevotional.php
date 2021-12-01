@@ -8,8 +8,8 @@ use Appto\Common\Application\Query\QueryHandler;
 use Appto\Common\Domain\Criteria\Filter;
 use Appto\Common\Domain\Criteria\SearchCriteria;
 use Appto\Common\Domain\Pagination\Pagination;
+use Appto\Common\View\PaginatedView;
 use Appto\Devotional\View\Devotional\DevotionalViewRepository;
-use Appto\Devotional\View\Devotional\PaginatedItemsView;
 
 class ListDevotional implements QueryHandler
 {
@@ -20,7 +20,7 @@ class ListDevotional implements QueryHandler
         $this->repository = $repository;
     }
 
-    public function __invoke(ListDevotionalRequest $query): PaginatedItemsView
+    public function __invoke(ListDevotionalRequest $query): PaginatedView
     {
         return $this->repository->search(
             $this->buildSearchCriteria($query->filters()),

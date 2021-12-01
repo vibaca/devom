@@ -2,9 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Appto\Devotional\View\Devotional;
-
-use Appto\Common\View\View;
+namespace Appto\Common\View;
 
 /**
  * @author  Alfredo Melendres <alfredo.melendres@gmail.com>
@@ -38,7 +36,8 @@ class PaginatedMetaView implements View
      */
     public $offset;
 
-    public function __construct(int $total, int $limit, int $offset) {
+    public function __construct(int $total, int $limit, int $offset)
+    {
         $this->total = $total;
         $this->limit = $limit;
         $this->offset = $offset;

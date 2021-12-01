@@ -80,6 +80,24 @@
                 "operationId": "listDevotional",
                 "parameters": [
                     {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Pagination limit",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "description": "Pagination offset",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int"
+                        }
+                    },
+                    {
                         "name": "authorId",
                         "in": "query",
                         "description": "Filter by Author",
@@ -113,10 +131,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/DevotionalView"
-                                    }
+                                    "$ref": "#/components/schemas/PaginatedView"
                                 }
                             }
                         }
@@ -886,6 +901,52 @@
     },
     "components": {
         "schemas": {
+            "PaginatedMetaView": {
+                "title": "Paginated Meta Model",
+                "description": "Paginated Meta model",
+                "required": [
+                    "total",
+                    "offset",
+                    "limit"
+                ],
+                "properties": {
+                    "total": {
+                        "type": "integer"
+                    },
+                    "limit": {
+                        "type": "integer"
+                    },
+                    "offset": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "PaginatedMetaView"
+                }
+            },
+            "PaginatedView": {
+                "title": "Paginated view model",
+                "description": "Paginated view model",
+                "required": [
+                    "meta",
+                    "items"
+                ],
+                "properties": {
+                    "meta": {
+                        "$ref": "#/components/schemas/PaginatedMetaView"
+                    },
+                    "items": {
+                        "description": "items",
+                        "type": "array",
+                        "items": {}
+                    }
+                },
+                "type": "object",
+                "xml": {
+                    "name": "PaginatedView"
+                }
+            },
             "AddTopicRequest": {
                 "title": "AddTopicRequest model",
                 "description": "AddTopicRequest model",

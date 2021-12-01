@@ -7,29 +7,29 @@ namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotio
 use Appto\Common\Domain\Criteria\SearchCriteria;
 use Appto\Common\Domain\Pagination\Pagination;
 use Appto\Common\Domain\Pagination\PaginationMeta;
+use Appto\Common\View\PaginatedAssembler;
+use Appto\Common\View\PaginatedView;
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalNotFoundException;
 use Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional\Entity\DoctrineDevotionalEntityRepository;
 use Appto\Devotional\View\Devotional\DevotionalView;
 use Appto\Devotional\View\Devotional\DevotionalViewAssembler;
 use Appto\Devotional\View\Devotional\DevotionalViewRepository;
-use Appto\Devotional\View\Devotional\PaginatedItemsView;
-use Appto\Devotional\View\Devotional\PaginatedItemsViewAssembler;
 
 class DoctrineDevotionalViewRepository implements DevotionalViewRepository
 {
     private $repository;
     private $devotionalViewAssembler;
-    private $paginatedItemsViewAssembler;
+    private $paginatedViewAssembler;
 
     public function __construct(
         DoctrineDevotionalEntityRepository $doctrineRepository,
         DevotionalViewAssembler $devotionalViewAssembler,
-        PaginatedItemsViewAssembler $paginatedItemsViewAssembler
+        PaginatedAssembler $paginatedViewAssembler
     ) {
         $this->repository = $doctrineRepository;
         $this->devotionalViewAssembler = $devotionalViewAssembler;
-        $this->paginatedItemsViewAssembler = $paginatedItemsViewAssembler;
+        $this->paginatedViewAssembler = $paginatedViewAssembler;
     }
 
     public function find(string $id): ?DevotionalView
@@ -60,7 +60,7 @@ class DoctrineDevotionalViewRepository implements DevotionalViewRepository
         );
     }
 
-    public function search(SearchCriteria $criteria, Pagination $pagination): PaginatedItemsView
+    public function search(SearchCriteria $criteria, Pagination $pagination): PaginatedView
     {
         $devotionals = $this->repository->findByCriteria($criteria, $pagination);
 
@@ -70,7 +70,7 @@ class DoctrineDevotionalViewRepository implements DevotionalViewRepository
         );
         $total = $this->repository->total($criteria);
 
-        return $this->paginatedItemsViewAssembler->assemble(
+        return $this->paginatedViewAssembler->assemble(
             new PaginationMeta($total, $pagination),
             $items
         );

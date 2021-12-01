@@ -82,7 +82,7 @@ class ListDevotionalController extends BaseController
      *     @OA\Response(
      *         response=200,
      *         description="Success",
-     *         @OA\JsonContent(ref="#/components/schemas/PaginatedItemsView")
+     *         @OA\JsonContent(ref="#/components/schemas/PaginatedView")
      *     )
      * )
      */
