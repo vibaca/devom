@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional;
 
 use Appto\Common\Domain\Criteria\SearchCriteria;
+use Appto\Common\Domain\Pagination\Pagination;
+use Appto\Common\Domain\Pagination\PaginationMeta;
+use Appto\Common\View\PaginatedAssembler;
+use Appto\Common\View\PaginatedView;
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Appto\Devotional\Domain\Devotional\DevotionalNotFoundException;
 use Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotional\Entity\DoctrineDevotionalEntityRepository;
@@ -16,14 +20,16 @@ class DoctrineDevotionalViewRepository implements DevotionalViewRepository
 {
     private $repository;
     private $devotionalViewAssembler;
-
+    private $paginatedViewAssembler;
 
     public function __construct(
         DoctrineDevotionalEntityRepository $doctrineRepository,
-        DevotionalViewAssembler $devotionalViewAssembler
+        DevotionalViewAssembler $devotionalViewAssembler,
+        PaginatedAssembler $paginatedViewAssembler
     ) {
         $this->repository = $doctrineRepository;
         $this->devotionalViewAssembler = $devotionalViewAssembler;
+        $this->paginatedViewAssembler = $paginatedViewAssembler;
     }
 
     public function find(string $id): ?DevotionalView
@@ -51,6 +57,22 @@ class DoctrineDevotionalViewRepository implements DevotionalViewRepository
         return array_map(
             fn(Devotional $devotional) => $this->devotionalViewAssembler->assemble($devotional),
             $devotionals
+        );
+    }
+
+    public function search(SearchCriteria $criteria, Pagination $pagination): PaginatedView
+    {
+        $devotionals = $this->repository->findByCriteria($criteria, $pagination);
+
+        $items = array_map(
+            fn(Devotional $devotional) => $this->devotionalViewAssembler->assemble($devotional),
+            $devotionals
+        );
+        $total = $this->repository->total($criteria);
+
+        return $this->paginatedViewAssembler->assemble(
+            new PaginationMeta($total, $pagination),
+            $items
         );
     }
 }

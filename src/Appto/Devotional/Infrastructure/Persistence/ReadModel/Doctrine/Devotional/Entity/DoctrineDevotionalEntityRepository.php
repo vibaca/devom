@@ -6,9 +6,11 @@ namespace Appto\Devotional\Infrastructure\Persistence\ReadModel\Doctrine\Devotio
 
 use Appto\Common\Domain\Criteria\Filter;
 use Appto\Common\Domain\Criteria\SearchCriteria;
+use Appto\Common\Domain\Pagination\Pagination;
 use Appto\Devotional\Domain\Devotional\Devotional;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
+use Doctrine\ORM\QueryBuilder;
 
 class DoctrineDevotionalEntityRepository extends ServiceEntityRepository
 {
@@ -20,12 +22,37 @@ class DoctrineDevotionalEntityRepository extends ServiceEntityRepository
         parent::__construct($registry, Devotional::class);
     }
 
+    public function total(SearchCriteria $criteria): int
+    {
+        $qb = $this->createQueryBuilder('d')
+            ->select("count(d.id.value) as total");
+        $qb = $this->filterQB($criteria, $qb);
+
+        $query = $qb->getQuery();
+        return (int)$query->getSingleScalarResult();
+    }
+
     /**
      * @return Devotional[]
      */
-    public function findAllByCriteria(SearchCriteria $criteria): array
+    public function findByCriteria(SearchCriteria $criteria, Pagination $pagination): array
     {
-        $qb = $this->createQueryBuilder('d');
+        $qb = $this->createQueryBuilder('d')
+            ->orderBy('d.createdAt.dateTime', 'DESC');
+
+        $qb = $this->filterQB($criteria, $qb);
+
+        $qb->setFirstResult($pagination->offset())
+            ->setMaxResults($pagination->limit())
+            ;
+
+        $query = $qb->getQuery();
+        return $query->execute();
+    }
+
+    private function filterQB(SearchCriteria $criteria, QueryBuilder $qb = null): QueryBuilder
+    {
+        $qb = $qb ?? $this->createQueryBuilder('d');
 
         /** @var Filter $filter */
         foreach ($criteria->filters() as $filter) {
@@ -50,6 +77,15 @@ class DoctrineDevotionalEntityRepository extends ServiceEntityRepository
             }
         }
 
+        return $qb;
+    }
+
+    /**
+     * @return Devotional[]
+     */
+    public function findAllByCriteria(SearchCriteria $criteria): array
+    {
+        $qb = $this->filterQB($criteria);
         $query = $qb->getQuery();
         return $query->execute();
     }
