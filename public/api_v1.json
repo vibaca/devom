@@ -123,6 +123,15 @@
                             "type": "integer",
                             "format": "int"
                         }
+                    },
+                    {
+                        "name": "title",
+                        "in": "query",
+                        "description": "Search by title",
+                        "schema": {
+                            "type": "string",
+                            "format": "string"
+                        }
                     }
                 ],
                 "responses": {

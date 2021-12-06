@@ -79,6 +79,15 @@ class ListDevotionalController extends BaseController
      *              format="int"
      *          )
      *     ),
+     *     @OA\Parameter(
+     *          name="title",
+     *          in="query",
+     *          description="Search by title",
+     *          @OA\Schema(
+     *              type="string",
+     *              format="string"
+     *          )
+     *     ),
      *     @OA\Response(
      *         response=200,
      *         description="Success",
@@ -116,7 +125,8 @@ class ListDevotionalController extends BaseController
                 'offset' => new Assert\Optional([new Assert\PositiveOrZero(), new Assert\Type(['type' => 'numeric'])]),
                 'status' => new Assert\Optional([new Assert\Positive()]),
                 'authorId' => new Assert\Optional([new Assert\NotBlank(), new Assert\Uuid()]),
-                'topicId' => new Assert\Optional([new Assert\NotBlank(), new Assert\Uuid()])
+                'topicId' => new Assert\Optional([new Assert\NotBlank(), new Assert\Uuid()]),
+                'title' => new Assert\Optional([new Assert\NotBlank()])
             ]
         );
     }

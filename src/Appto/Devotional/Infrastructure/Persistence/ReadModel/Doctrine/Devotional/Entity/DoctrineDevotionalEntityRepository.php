@@ -66,13 +66,15 @@ class DoctrineDevotionalEntityRepository extends ServiceEntityRepository
                     ->setParameter('status', $filter->value());
                     break;
                 case 'title':
-                    $qb->andWhere('d.title.value = :title')
-                    ->setParameter('title', $filter->value());
+                    $title = strtoupper($filter->value());
+                    $qb->andWhere("upper(d.title.value) LIKE '%$title%'");
                     break;
                 case 'topicId':
-                    //WIP
-                    $qb->andWhere('d.topics LIKE :topicId%')
-                        ->setParameter('topicId', $filter->value());
+                    $topicId = $filter->value();
+                    $qb->andWhere("JSON_TEXT(d.topics) LIKE '%$topicId%'")
+//                    $qb->andWhere("CAST(d.topics AS TEXT) LIKE '%$topicId%'")
+//                    $qb->andWhere("(d.topics::JSONB ? '$topicId') = true")
+                    ;
                     break;
             }
         }

@@ -14,7 +14,12 @@
         <embedded name="status" class="Appto\Devotional\Domain\Devotional\DevotionalStatus" use-column-prefix="false"/>
         <embedded name="authorId" class="Appto\Devotional\Domain\Devotional\AuthorId" use-column-prefix="false"/>
         <embedded name="publisherId" class="Appto\Devotional\Domain\Devotional\PublisherId" use-column-prefix="false"/>
-        <field name="topics"  type="json" nullable="true"/>
+<!--        <field name="topics" type="json" nullable="true"/>-->
+        <field name="topics" type="json" nullable="true">
+            <options>
+                <option name="jsonb">true</option>
+            </options>
+        </field>
         <embedded name="createdAt" class="Appto\Common\Domain\DateTime\DateTime"/>
         <embedded name="updatedAt" class="Appto\Common\Domain\DateTime\DateTime"/>
 
