@@ -11,7 +11,6 @@ doctrine:
         naming_strategy: doctrine.orm.naming_strategy.underscore
         auto_mapping: true
         mappings:
-
             common:
                 type: xml
                 dir: "%kernel.project_dir%/src/Appto/Common/Infrastructure/Persistence/Doctrine/Mapping"
@@ -35,3 +34,7 @@ doctrine:
                 dir: "%kernel.root_dir%/../../../../Appto/Taxonomy/Infrastructure/Persistence/Doctrine/Category/Entity/Mapping"
                 prefix: Appto\Taxonomy\Domain
                 is_bundle: false
+
+        dql:
+            string_functions:
+                JSON_TEXT: Appto\Devotional\Infrastructure\Persistence\WriteModel\Doctrine\AST\Functions\JSONText

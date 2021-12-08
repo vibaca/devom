@@ -67,7 +67,7 @@ Feature: List devotionals
     }
     """
 
-  Scenario: Out offset
+  Scenario: Out offset Pagination
     When I send a GET request to "/devotionals?limit=2&offset=4"
     Then the response status code should be 200
     """
@@ -264,33 +264,41 @@ Feature: List devotionals
     }
     """
 
-
-#  Scenario: Filtered by topic
-#    When I send a GET request to "/devotionals?topicId=8da85f64-5717-4562-b3fc-2c963f66afa6"
-#    Then the response status code should be 200
-#    And the response content should be:
-#    """
-#    [
-#      {
-#        "id": "03735589-e799-458c-af99-27b38d97b458",
-#        "title": "string 03",
-#        "passage": {
-#          "text": "string",
-#          "reference": "string"
-#        },
-#        "content": "string",
-#        "bibleReading": "string",
-#        "audioUrl": "http://apto.dev",
-#        "authorId": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
-#        "publisherId": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
-#        "topics": [
-#          "8fa85f64-5717-4562-b3fc-2c963f66afa6",
-#          "8da85f64-5717-4562-b3fc-2c963f66afa6"
-#        ],
-#        "status": 100
-#      }
-#    ]
-#    """
+  Scenario: Filtered by topic
+    When I send a GET request to "/devotionals?topicId=8da85f64-5717-4562-b3fc-2c963f66afa6"
+    Then the response status code should be 200
+    And the response content should be:
+    """
+    {
+      "meta": {
+        "total": 1,
+        "limit": 100,
+        "offset": 0
+      },
+      "items": [
+        {
+          "id": "03735589-e799-458c-af99-27b38d97b458",
+          "title": "string 03",
+          "passage": {
+            "text": "string",
+            "reference": "string"
+          },
+          "content": "string",
+          "bibleReading": "string",
+          "audioUrl": "http://apto.dev",
+          "authorId": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
+          "publisherId": "7fa85f64-5717-4562-b3fc-2c963f66afa6",
+          "topics": [
+            "8fa85f64-5717-4562-b3fc-2c963f66afa6",
+            "8da85f64-5717-4562-b3fc-2c963f66afa6"
+          ],
+          "status": 100,
+          "createdAt": "2021-03-10T17:01:46+00:00",
+          "updatedAt": "2021-03-10T17:01:46+00:00"
+        }
+      ]
+    }
+    """
 
 
   Scenario Outline: With invalid pagination
