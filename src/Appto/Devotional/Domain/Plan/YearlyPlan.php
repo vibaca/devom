@@ -8,7 +8,6 @@ use Appto\Devotional\Domain\Devotional\TopicId;
 use Appto\Devotional\Domain\Devotional\AuthorId;
 use Appto\Devotional\Domain\Devotional\PublisherId;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
-use Appto\Devotional\Domain\Plan\Exception\CannotRemoveDevotionalDoesNotTheLastException;
 use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
 use Appto\Common\Domain\Nullable;
 use Appto\Common\Domain\Url\Url;
@@ -89,7 +88,15 @@ class YearlyPlan
             return;
         }
 
-        throw new CannotRemoveDevotionalDoesNotTheLastException($devotionalId);
+        $dailyDevotional = $this->dailyDevotional($devotionalId);
+        unset($this->dailyDevotionals[$devotionalId->toString()]);
+
+        /** @var DailyDevotional $item */
+        foreach ($this->dailyDevotionals as $idx => $item) {
+            if ($item->day()->greaterThan($dailyDevotional->day())) {
+                $this->dailyDevotionals[$idx] = new DailyDevotional($item->devotionalId(), $item->day()->decrement());
+            }
+        }
     }
 
     public function dailyDevotional(DevotionalId $devotionalId): ?DailyDevotional

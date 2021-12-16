@@ -2,19 +2,13 @@
 
 namespace Test\Unit\Appto\Devotional\Domain\Plan;
 
-use Appto\Common\Domain\DateTime\Year;
 use Appto\Common\Infrastructure\PHPUnit\Mother\UuidMother;
 use Appto\Common\Infrastructure\PHPUnit\UnitTest;
 use Appto\Devotional\Domain\Plan\DailyDevotionalNotFoundException;
 use Appto\Devotional\Domain\Plan\DevotionalId;
-use Appto\Devotional\Domain\Plan\Title;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
-use Appto\Devotional\Domain\Plan\Exception\CannotRemoveDevotionalDoesNotTheLastException;
 use Appto\Devotional\Domain\Plan\Exception\InvalidDevotionalDayException;
-use Appto\Devotional\Domain\Plan\PlanId;
 use Appto\Devotional\Domain\Plan\PlanStatus;
-use Appto\Devotional\Domain\Plan\YearlyPlan;
-use Appto\Common\Domain\Url\Url;
 
 class YearlyPlanTest extends UnitTest
 {
@@ -75,17 +69,20 @@ class YearlyPlanTest extends UnitTest
         self::assertEquals(2, \count($plan->dailyDevotionals()));
     }
 
-    public function testFailsRemoveANonLastDailyDevotional(): void
+    public function testSuccessfullyRemoveTheFirstDevotional(): void
     {
-        $this->expectException(CannotRemoveDevotionalDoesNotTheLastException::class);
-
         $plan = YearlyPlanMother::random();
-        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 1);
         $devotionalId = UuidMother::random(DevotionalId::class);
-        $plan->addDailyDevotional($devotionalId, 2);
+        $plan->addDailyDevotional($devotionalId, 1);
+        $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 2);
         $plan->addDailyDevotional(UuidMother::random(DevotionalId::class), 3);
 
         $plan->removeDailyDevotional($devotionalId);
+
+        self::assertNull($plan->dailyDevotional($devotionalId));
+        self::assertEquals(2, \count($plan->dailyDevotionals()));
+        $dailyDevotionals = $plan->dailyDevotionals();
+        self::assertEquals(1, array_shift($dailyDevotionals)->day()->value());
     }
 
     public function testFailsRemoveANonExistingDailyDevotional(): void

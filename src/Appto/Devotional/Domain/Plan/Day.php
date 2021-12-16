@@ -19,4 +19,9 @@ class Day extends IntegerValueObject
     {
         return new Day($this->value + $days);
     }
+
+    public function decrement(): Day
+    {
+        return new Day($this->value - 1);
+    }
 }
