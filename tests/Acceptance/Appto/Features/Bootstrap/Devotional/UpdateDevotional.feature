@@ -88,6 +88,55 @@ Feature: Update Devotional
     """
 
 
+  Scenario: Change topics
+    When I send a PUT request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498" with body:
+    """
+    {
+      "id": "d90ee3c1-1ea8-48c7-a835-081704729498",
+      "title": "title",
+      "passage": {
+        "text": "passage text",
+        "reference": "reference"
+      },
+      "content": "content",
+      "bibleReading": "Mateo 6:33",
+      "audioUrl": "http://google.com",
+      "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "topics": [
+        "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "4fa85f64-5717-4562-b3fc-2c963f66afa6"
+      ]
+    }
+    """
+    Then the response status code should be 204
+    And the response should be empty
+    When I send a "GET" request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498"
+    Then the response status code should be 200
+    And the response content contains:
+    """
+    {
+      "id": "d90ee3c1-1ea8-48c7-a835-081704729498",
+      "title": "title",
+      "passage": {
+        "text": "passage text",
+        "reference": "reference"
+      },
+      "content": "content",
+      "bibleReading": "Mateo 6:33",
+      "audioUrl": "http://google.com",
+      "authorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "publisherId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "topics": [
+        "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "4fa85f64-5717-4562-b3fc-2c963f66afa6"
+      ],
+      "status": 100,
+      "createdAt": "2021-03-10T17:01:46+00:00"
+    }
+    """
+
+
   Scenario: An existing title
     When I send a PUT request to "/devotionals/d90ee3c1-1ea8-48c7-a835-081704729498" with body:
     """
