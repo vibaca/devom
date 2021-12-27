@@ -1,10 +1,10 @@
 @plan @create-plan
 Feature: Create a new yearly plan
-  In order to have yearlyplans on the platform
+  In order to have plans on the platform
   As a Publisher
-  I want to create a new yearly plan
+  I want to create a new plan
 
-  Scenario: A valid non existing yearly plan
+  Scenario: A valid non existing plan
     Given I send a POST request to "/yearly-plans" with body:
     """
     {
@@ -30,7 +30,8 @@ Feature: Create a new yearly plan
         "coverPhotoUrl": null,
         "topicId": "2025f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
-        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"
+        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "status": 201
     }
     """
 

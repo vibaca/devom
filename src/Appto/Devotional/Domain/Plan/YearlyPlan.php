@@ -44,6 +44,28 @@ class YearlyPlan
         $this->dailyDevotionals = [];
     }
 
+    public function unpublish(): void
+    {
+        if ($this->status()->isPublished()) {
+            $this->status = PlanStatus::unpublished();
+            return;
+        }
+        throw new CannotUnpublishPlanException($this);
+    }
+
+    public function publish(): void
+    {
+        if (
+            $this->status()->isCreated()
+            || $this->status()->isUnpublished()
+        ) {
+            $this->status = PlanStatus::published();
+            return;
+        }
+
+        throw new CannotPublishPlanException($this);
+    }
+
     public function addDailyDevotional(DevotionalId $devotionalId, ?int $day = null): void
     {
         $dailyDevotional = new DailyDevotional($devotionalId, $day ? new Day($day) : $this->nextDay());

@@ -31,6 +31,7 @@ class SummaryPlanView extends YearlyPlanView
         string $publisherId,
         string $topicId,
         ?string $coverPhotoUrl,
+        int $status,
         int $numDevotionals
     ) {
         parent::__construct(
@@ -40,7 +41,8 @@ class SummaryPlanView extends YearlyPlanView
             $authorId,
             $publisherId,
             $topicId,
-            $coverPhotoUrl
+            $coverPhotoUrl,
+            $status
         );
         $this->numDevotionals = $numDevotionals;
     }

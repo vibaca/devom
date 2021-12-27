@@ -8,18 +8,39 @@ use Appto\Common\Domain\IntegerValueObject;
 
 class PlanStatus extends IntegerValueObject
 {
-    private const CREATED = 100;
-    private const PUBLISHED = 300;
-    private const REMOVED = 400;
+    private const CREATED = 201;
+    private const PUBLISHED = 202;
+    private const UNPUBLISHED = 204;
+    private const REMOVED = 404;
 
     public function isPublished(): bool
     {
         return self::PUBLISHED == $this->value;
     }
 
+    public function isUnpublished(): bool
+    {
+        return self::UNPUBLISHED == $this->value;
+    }
+
+    public function isCreated(): bool
+    {
+        return self::CREATED == $this->value;
+    }
+
+    public function isRemoved(): bool
+    {
+        return self::REMOVED == $this->value;
+    }
+
     public static function published(): self
     {
         return new PlanStatus(self::PUBLISHED);
+    }
+
+    public static function unpublished(): self
+    {
+        return new PlanStatus(self::UNPUBLISHED);
     }
 
     public static function created(): self

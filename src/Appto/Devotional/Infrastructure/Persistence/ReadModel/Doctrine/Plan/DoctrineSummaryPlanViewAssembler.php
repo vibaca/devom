@@ -20,6 +20,7 @@ class DoctrineSummaryPlanViewAssembler implements SummaryPlanViewAssembler
             $yearlyPlan->publisherId()->toString(),
             $yearlyPlan->topicId()->toString(),
             $yearlyPlan->coverPhotoUrl() ? $yearlyPlan->coverPhotoUrl()->toString() : null,
+            $yearlyPlan->status()->value(),
             count($yearlyPlan->dailyDevotionals())
         );
     }

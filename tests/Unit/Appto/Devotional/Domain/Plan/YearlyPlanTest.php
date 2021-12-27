@@ -4,6 +4,8 @@ namespace Test\Unit\Appto\Devotional\Domain\Plan;
 
 use Appto\Common\Infrastructure\PHPUnit\Mother\UuidMother;
 use Appto\Common\Infrastructure\PHPUnit\UnitTest;
+use Appto\Devotional\Domain\Plan\CannotPublishPlanException;
+use Appto\Devotional\Domain\Plan\CannotUnpublishPlanException;
 use Appto\Devotional\Domain\Plan\DailyDevotionalNotFoundException;
 use Appto\Devotional\Domain\Plan\DevotionalId;
 use Appto\Devotional\Domain\Plan\Exception\DevotionalIdAlreadyExistsException;
@@ -18,6 +20,38 @@ class YearlyPlanTest extends UnitTest
 
         self::assertEmpty($plan->dailyDevotionals());
         self::assertEquals(PlanStatus::created(), $plan->status());
+    }
+
+    public function testPublish(): void
+    {
+        $plan = YearlyPlanMother::random();
+        $plan->publish();
+        self::assertEquals(PlanStatus::published(), $plan->status());
+    }
+
+    public function testFailsPublishPublishedPlan(): void
+    {
+        $this->expectException(CannotPublishPlanException::class);
+
+        $plan = YearlyPlanMother::random();
+        $plan->publish();
+        $plan->publish();
+    }
+
+    public function testUnpublish(): void
+    {
+        $plan = YearlyPlanMother::random();
+        $plan->publish();
+        $plan->unpublish();
+        self::assertEquals(PlanStatus::unpublished(), $plan->status());
+    }
+
+    public function testFailsUnpublishANonPublishedPlan(): void
+    {
+        $this->expectException(CannotUnpublishPlanException::class);
+
+        $plan = YearlyPlanMother::random();
+        $plan->unpublish();
     }
 
     public function testAddDailyDevotionalSuccess(): void

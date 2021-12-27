@@ -1,6 +1,6 @@
 @plan @update-plan
-Feature: Update a new plan
-  In order to edit plans on the platform
+Feature: Update plan
+  In order to update a plan on the platform
   As a Publisher
   I want to update a plan
 
@@ -57,7 +57,8 @@ Feature: Update a new plan
         "coverPhotoUrl": "http://domain.com/cover.jpg",
         "topicId": "2025f730-f0f2-460e-9090-c8850f63be45",
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9b8",
-        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8"
+        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "status": 201
     }
     """
 

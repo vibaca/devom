@@ -41,6 +41,8 @@ Feature: List Summary Plan
         "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"  
      }
     """
+    Given I send a POST request to "/yearly-plans/8f30ed42-367b-46eb-acfd-bee455ad8cfc/publish"
+
     Given I send a POST request to "/devotionals" with body:
     """
     {
@@ -119,6 +121,7 @@ Feature: List Summary Plan
         "topicId": "2070f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9a4",
         "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b7",
+        "status": 201,
         "numDevotionals": 2
       },
       {
@@ -129,6 +132,7 @@ Feature: List Summary Plan
         "topicId": "2071f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
         "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "status": 201,
         "numDevotionals": 1
       },
       {
@@ -139,6 +143,7 @@ Feature: List Summary Plan
         "topicId": "2072f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
         "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "status": 202,
         "numDevotionals": 0
       }
     ]

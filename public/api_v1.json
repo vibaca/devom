@@ -765,6 +765,78 @@
                 }
             }
         },
+        "/yearly-plans/{id}/publish": {
+            "post": {
+                "tags": [
+                    "YearlyPlan"
+                ],
+                "summary": "Publish Plan",
+                "description": "Publish Plan",
+                "operationId": "PublishPlan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of Plan",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Success"
+                    },
+                    "400": {
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "description": "Conflict"
+                    }
+                }
+            }
+        },
+        "/yearly-plans/{id}/unpublish": {
+            "post": {
+                "tags": [
+                    "YearlyPlan"
+                ],
+                "summary": "Unpublish Plan",
+                "description": "Unpublish Plan",
+                "operationId": "UnpublishPlan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of Plan",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Success"
+                    },
+                    "400": {
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "description": "Conflict"
+                    }
+                }
+            }
+        },
         "/categories": {
             "get": {
                 "tags": [
@@ -1243,6 +1315,9 @@
                     "publisherId": {
                         "type": "string",
                         "format": "uuid"
+                    },
+                    "status": {
+                        "type": "integer"
                     }
                 },
                 "type": "object",
