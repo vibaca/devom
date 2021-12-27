@@ -68,6 +68,12 @@ class YearlyPlanView implements View
      */
     public $publisherId;
 
+    /**
+     * @OA\Property()
+     * @var integer
+     */
+    public $status;
+
     public function __construct(
         string $id,
         string $title,
@@ -75,7 +81,8 @@ class YearlyPlanView implements View
         string $authorId,
         string $publisherId,
         string $topicId,
-        ?string $coverPhotoUrl
+        ?string $coverPhotoUrl,
+        int $status
     ) {
         $this->id = $id;
         $this->title = $title;
@@ -84,6 +91,7 @@ class YearlyPlanView implements View
         $this->authorId = $authorId;
         $this->publisherId = $publisherId;
         $this->coverPhotoUrl = $coverPhotoUrl;
+        $this->status = $status;
     }
 
     public function id(): string
@@ -119,5 +127,10 @@ class YearlyPlanView implements View
     public function publisherId(): string
     {
         return $this->publisherId;
+    }
+
+    public function status(): int
+    {
+        return $this->status;
     }
 }

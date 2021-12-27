@@ -1,8 +1,8 @@
 @plan @list-plan
-Feature: List YearlyPlan
-  In order to list YearlyPlans on the platform
+Feature: List Plan
+  In order to list Plans on the platform
   As a reader
-  I want to list YearlyPlans
+  I want to list Plans
 
   Background:
     Given I send a POST request to "/yearly-plans" with body:
@@ -41,9 +41,10 @@ Feature: List YearlyPlan
         "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"  
      }
     """
+    Given I send a POST request to "/yearly-plans/8f30ed42-367b-46eb-acfd-bee455ad8cfc/publish"
 
 
-  Scenario: A YearlyPlan list
+  Scenario: list plans
     When I send a GET request to "/yearly-plans"
     Then the response status code should be 200
     And the response content should be:
@@ -56,7 +57,8 @@ Feature: List YearlyPlan
         "coverPhotoUrl": null,
         "topicId": "2070f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9a4",
-        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b7"
+        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b7",
+        "status": 201
       },
       {
         "id": "7f30ed42-367b-46eb-acfd-bee455ad8cfc",
@@ -65,7 +67,8 @@ Feature: List YearlyPlan
         "coverPhotoUrl": null,
         "topicId": "2071f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
-        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"
+        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "status": 201
       },
       {
         "id": "8f30ed42-367b-46eb-acfd-bee455ad8cfc",
@@ -74,7 +77,8 @@ Feature: List YearlyPlan
         "coverPhotoUrl": null,
         "topicId": "2072f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
-        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"
+        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "status": 202
       }
     ]
     """
@@ -93,7 +97,8 @@ Feature: List YearlyPlan
         "coverPhotoUrl": null,
         "topicId": "2071f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
-        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"
+        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "status": 201
       },
       {
         "id": "8f30ed42-367b-46eb-acfd-bee455ad8cfc",
@@ -102,7 +107,8 @@ Feature: List YearlyPlan
         "coverPhotoUrl": null,
         "topicId": "2072f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
-        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"
+        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "status": 202
       }
     ]
     """    
@@ -121,13 +127,34 @@ Feature: List YearlyPlan
         "coverPhotoUrl": null,
         "topicId": "2071f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
-        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"
+        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "status": 201
       }
     ]
     """    
 
 
-  Scenario: filtered by author and year
+  Scenario: filtered by status
+    When I send a GET request to "/yearly-plans?status=202"
+    Then the response status code should be 200
+    And the response content should be:
+    """
+    [
+      {
+        "id": "8f30ed42-367b-46eb-acfd-bee455ad8cfc",
+        "title": "plan 2072",
+        "description": "plan description...",
+        "coverPhotoUrl": null,
+        "topicId": "2072f630-f0f2-460e-9090-c8850f63be45",
+        "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
+        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "status": 202
+      }
+    ]
+    """
+
+
+  Scenario: filtered by author and topicId
     When I send a GET request to "/yearly-plans?authorId=a50616e6-cae3-42d1-aa43-d3606b70d9a5&topicId=2071f630-f0f2-460e-9090-c8850f63be45"
     Then the response status code should be 200
     And the response content should be:
@@ -140,7 +167,8 @@ Feature: List YearlyPlan
         "coverPhotoUrl": null,
         "topicId": "2071f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a50616e6-cae3-42d1-aa43-d3606b70d9a5",
-        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8"
+        "publisherId": "b80616e6-cae3-42d1-aa43-d3606b70d9b8",
+        "status": 201
       }
     ]
     """    
@@ -189,7 +217,8 @@ Feature: List YearlyPlan
         "coverPhotoUrl": null,
         "topicId": "2070f630-f0f2-460e-9090-c8850f63be45",
         "authorId": "a40616e6-cae3-42d1-aa43-d3606b70d9a4",
-        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b7"  
+        "publisherId": "b70616e6-cae3-42d1-aa43-d3606b70d9b7",
+        "status": 201
       }
     ]
     """    
