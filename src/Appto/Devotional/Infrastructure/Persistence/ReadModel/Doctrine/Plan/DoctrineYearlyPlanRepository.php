@@ -76,9 +76,8 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
     public function all(SearchCriteria $criteria): array
     {
         $plans = $this->repository->findAllByCriteria($criteria);
-
         return array_map(
-            fn(YearlyPlan $yearlyPlan) => $this->yearlyPlanViewAssembler->assemble($yearlyPlan),
+            fn($yearlyPlan) => $this->yearlyPlanViewAssembler->assemble($yearlyPlan[0]),
             $plans
         );
     }
@@ -91,7 +90,10 @@ class DoctrineYearlyPlanRepository implements YearlyPlanViewRepository
         $plans = $this->repository->findAllByCriteria($criteria);
 
         return array_map(
-            fn(YearlyPlan $yearlyPlan) => $this->summaryPlanViewAssembler->assemble($yearlyPlan),
+            fn($yearlyPlan) => $this->summaryPlanViewAssembler->assemble(
+                $yearlyPlan[0],
+                intval($yearlyPlan['numDailyDevotionals'])
+            ),
             $plans
         );
     }

@@ -82,6 +82,8 @@ class YearlyPlan
 
     private function lastDailyDevotional(): ?DailyDevotional
     {
+        $this->doctrineCollectionToIndexedArray();
+
         $dailyDevotional = end($this->dailyDevotionals);
         return $dailyDevotional ? $dailyDevotional : null;
     }
@@ -123,20 +125,28 @@ class YearlyPlan
 
     public function dailyDevotional(DevotionalId $devotionalId): ?DailyDevotional
     {
+        $this->doctrineCollectionToIndexedArray();
         return $this->dailyDevotionals[$devotionalId->toString()] ?? null;
     }
 
     public function doctrinePostLoad(): void
     {
+        if ($this->coverPhotoUrl instanceof Nullable && $this->coverPhotoUrl->isNull()) {
+            $this->coverPhotoUrl = null;
+        }
+    }
+
+    private function doctrineCollectionToIndexedArray(): void
+    {
+        if (is_array($this->dailyDevotionals)) {
+            return;
+        }
+
         $items = $this->dailyDevotionals;
         $this->dailyDevotionals = [];
         /** @var DailyDevotional $item */
         foreach ($items as $item) {
             $this->dailyDevotionals[$item->devotionalId()->toString()] = $item;
-        }
-
-        if ($this->coverPhotoUrl instanceof Nullable && $this->coverPhotoUrl->isNull()) {
-            $this->coverPhotoUrl = null;
         }
     }
 

@@ -47,7 +47,8 @@ Feature: List Plan
   Scenario: list plans
     When I send a GET request to "/yearly-plans"
     Then the response status code should be 200
-    And the response content should be:
+#    And the response content should be:
+    And the response content contains:
     """
     [
        {
