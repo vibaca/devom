@@ -11,5 +11,7 @@ parameters:
         - '#Call to an undefined method .*::shouldNotReceive#'
         - '#Parameter .*MockInterface given.#'
         - '#.*was not matched in reported errors.#'
+        - '#Unreachable statement - code above always terminates.#'
+
     excludes_analyse:
         - src/Migrations

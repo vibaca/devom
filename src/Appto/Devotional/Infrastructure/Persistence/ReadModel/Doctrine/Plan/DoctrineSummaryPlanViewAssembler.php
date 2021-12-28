@@ -10,7 +10,7 @@ use Appto\Devotional\View\Plan\SummaryPlanViewAssembler;
 
 class DoctrineSummaryPlanViewAssembler implements SummaryPlanViewAssembler
 {
-    public function assemble(YearlyPlan $yearlyPlan): SummaryPlanView
+    public function assemble(YearlyPlan $yearlyPlan, int $numDailyDevotionals): SummaryPlanView
     {
         return new SummaryPlanView(
             $yearlyPlan->id()->toString(),
@@ -21,7 +21,7 @@ class DoctrineSummaryPlanViewAssembler implements SummaryPlanViewAssembler
             $yearlyPlan->topicId()->toString(),
             $yearlyPlan->coverPhotoUrl() ? $yearlyPlan->coverPhotoUrl()->toString() : null,
             $yearlyPlan->status()->value(),
-            count($yearlyPlan->dailyDevotionals())
+            $numDailyDevotionals
         );
     }
 }

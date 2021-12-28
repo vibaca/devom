@@ -13,7 +13,7 @@
         <embedded name="authorId" class="Appto\Devotional\Domain\Devotional\AuthorId" use-column-prefix="false"/>
         <embedded name="publisherId" class="Appto\Devotional\Domain\Devotional\PublisherId" use-column-prefix="false"/>
 
-        <many-to-many field="dailyDevotionals" target-entity="Appto\Devotional\Domain\Plan\DailyDevotional" fetch="EAGER" orphan-removal="true">
+        <many-to-many field="dailyDevotionals" target-entity="Appto\Devotional\Domain\Plan\DailyDevotional" orphan-removal="true">
             <cascade><cascade-all/></cascade>
             <join-table name="dev_yearly_plan_daily_devotionals">
                 <join-columns>

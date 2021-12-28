@@ -92,7 +92,11 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
      */
     public function findAllByCriteria(SearchCriteria $criteria): array
     {
-        $qb = $this->createQueryBuilder('p');
+        $qb = $this->createQueryBuilder('p')
+                ->addSelect('count(dd.day.value) as numDailyDevotionals')
+                ->leftJoin('p.dailyDevotionals', 'dd')
+                ->groupBy('p.id.value')
+        ;
 
         /** @var Filter $filter */
         foreach ($criteria->filters() as $filter) {
@@ -102,8 +106,7 @@ class DoctrineYearlyPlanViewRepository extends ServiceEntityRepository
                     ->setParameter('status', $filter->value());
                     break;
                 case 'devotionalId':
-                    $qb->leftJoin('p.dailyDevotionals', 'dd')
-                    ->andWhere('dd.devotionalId.value = :devotionalId')
+                    $qb->andWhere('dd.devotionalId.value = :devotionalId')
                     ->setParameter('devotionalId', $filter->value());
                     break;
                 case 'authorId':
