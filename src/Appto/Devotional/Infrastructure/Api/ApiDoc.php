@@ -31,7 +31,7 @@
  *      description="Appto Devotional API Mocking",
  *      @OA\ServerVariable(
  *          serverVariable="server",
- *          enum={"https://proservant-staging.herokuapp.com", "http://localhost:8030"},
+ *          enum={"https://devom-dev.herokuapp.com", "http://localhost:8030"},
  *          default="http://localhost:8030"
  *      )
  * )
