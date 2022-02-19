@@ -1,0 +1,13 @@
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    auth0_user_provider:
+        class: Appto\Common\Infrastructure\Symfony\Security\User\WebServiceUserProvider
+        arguments: [ "@jwt_auth.auth0_service" ]
+
+    Appto\Common\Infrastructure\Symfony\Security\:
+        resource: '%kernel.project_dir%/src/Appto/Common/Infrastructure/Symfony/Security/**/*{Authenticator}.php'
+        autoconfigure: true
